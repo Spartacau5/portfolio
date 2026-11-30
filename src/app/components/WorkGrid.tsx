@@ -12,8 +12,8 @@ import { KalshiCover } from './KalshiCover';
 import { MeritonCover } from './MeritonCover';
 import { StandardCharteredCover } from './StandardCharteredCover';
 import { analytics } from './GoogleAnalytics';
-import { SHOW_TASHVI } from '../lib/flags';
-import { CARD_LINES, CARD_DELAY_MS, SITE_LINES } from '../lib/buddyLines';
+import { SHOW_TASHVI, SHOW_CLIENT_WORK } from '../lib/flags';
+import { CARD_LINES, CARD_DELAY_MS, SITE_LINES, MORE_LINES } from '../lib/buddyLines';
 import { ExpandableChip, type ExpandableChipHandle } from './ExpandableChip';
 import { ChipTrail, type ChipTrailHandle } from './ChipTrail';
 import { ScrollReveal } from './ScrollReveal';
@@ -25,6 +25,7 @@ const GRADIENTS = {
   arrive: 'linear-gradient(180deg, #FFCEFE 0%, #FFF0FF 100%)',
   tashvi: 'linear-gradient(180deg, #F8EDC7 0%, #EDF9EE 100%)',
   jnj: 'linear-gradient(180deg, #FEDBD3 0%, #FFF9ED 100%)',
+  hypex: 'linear-gradient(180deg, #D6D7FE 0%, #F1F0FE 100%)',
 };
 
 // Entrance animation — matches the More page header (staggered rise + un-blur).
@@ -190,6 +191,8 @@ export function WorkGrid() {
           <CatAnimation />
         </div>
         <div className="wg-grid">
+        {SHOW_CLIENT_WORK && (
+        <>
         {/* Kalshi: case study not yet written, title line is placeholder */}
         <ScrollReveal as="article" className="wg-card" delay={0}>
           <div
@@ -248,6 +251,8 @@ export function WorkGrid() {
             tag="Design Engineering"
           />
         </ScrollReveal>
+        </>
+        )}
 
         {/* ZoomInfo */}
         <ScrollReveal as="article" className="wg-card" delay={0.06}>
@@ -355,6 +360,35 @@ export function WorkGrid() {
             tag="UX/UI Design"
           />
         </ScrollReveal>
+
+        {/* HYPEX: back on home while the client cards are hidden */}
+        {!SHOW_CLIENT_WORK && (
+        <ScrollReveal as="article" className="wg-card" delay={0.06}>
+          <Link
+            href="/work/hypex"
+            className="wg-cover"
+            style={{ background: GRADIENTS.hypex }}
+            data-cursor-label="View Case Study"
+            data-buddy={MORE_LINES.hypex}
+            data-buddy-delay={CARD_DELAY_MS}
+            aria-label="HYPEX case study"
+            onClick={() => analytics.trackCaseStudyView('HYPEX')}
+          >
+            <Image
+              src="/images/hypex-mockup.png"
+              alt="HYPEX"
+              width={500}
+              height={400}
+              className="wg-cover-img wg-cover-img--hypex"
+            />
+          </Link>
+          <Meta
+            title="HYPEX"
+            sub="Led marketing and design efforts for an NFT-based trading game."
+            tag="UI Design"
+          />
+        </ScrollReveal>
+        )}
         </div>
       </div>
     </div>

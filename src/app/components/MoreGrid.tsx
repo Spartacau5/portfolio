@@ -8,7 +8,7 @@ import { MusicPlayer } from './MusicPlayer';
 import { LazyMount } from './LazyMount';
 import { analytics } from './GoogleAnalytics';
 import { ScrollReveal } from './ScrollReveal';
-import { SHOW_TASHVI } from '../lib/flags';
+import { SHOW_TASHVI, SHOW_CLIENT_WORK } from '../lib/flags';
 import { FleetLogoLoop } from './FleetLogoLoop';
 import { CARD_LINES, CARD_DELAY_MS, MORE_LINES } from '../lib/buddyLines';
 
@@ -21,6 +21,7 @@ const GRAD = {
   sinai: 'linear-gradient(180deg, #BFF0FF 0%, #EBEFF9 100%)',
   microsoft: 'linear-gradient(180deg, #F8F3C7 0%, #EBEFF9 100%)',
   hypex: 'linear-gradient(180deg, #D6D7FE 0%, #F1F0FE 100%)',
+  avatars: 'linear-gradient(180deg, #FEDBD3 0%, #FFF9ED 100%)',
   photo: 'linear-gradient(180deg, #E9ECEF 0%, #F5F6F8 100%)',
   fleet: 'linear-gradient(180deg, #D6EBFE 0%, #D6E0DC 100%)',
 };
@@ -92,7 +93,26 @@ export function MoreGrid() {
           <CatAnimation />
         </div>
         <div className="mg-grid">
-        {/* Row 1 — two wide: client case studies */}
+        {/* Row 1 — two wide. HYPEX lives on home while client work is hidden; UnstableML holds its slot. */}
+        {!SHOW_CLIENT_WORK ? (
+        <ScrollReveal as="article" className="mg-card mg-span-3">
+          <a
+            href="https://www.unstableml.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mg-cover"
+            style={{ background: GRAD.avatars }}
+            data-cursor-label="View Website"
+            aria-label="UnstableML — view website"
+            onClick={() => analytics.trackCaseStudyView('UnstableML')}
+          >
+            <div className="mg-cover-inner mg-cover-inner--contain">
+              <video src="/images/more/ai-avatars-opt.mp4" autoPlay muted loop playsInline preload="metadata" aria-hidden="true" />
+            </div>
+          </a>
+          <Meta title="UnstableML" sub="Designed an AI workflow enabling content creators to generate AI avatars." tag="AI Tool" />
+        </ScrollReveal>
+        ) : (
         <ScrollReveal as="article" className="mg-card mg-span-3">
           <Link
             href="/work/hypex"
@@ -114,6 +134,7 @@ export function MoreGrid() {
           </Link>
           <Meta title="HYPEX" sub="Led marketing and design efforts for an NFT-based trading game." tag="UI Design" />
         </ScrollReveal>
+        )}
 
         {/* EasyPark — moved here from Work for now; case study not yet published */}
         <ScrollReveal as="article" className="mg-card mg-span-3">
