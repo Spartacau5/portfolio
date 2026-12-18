@@ -65,16 +65,17 @@
 .ov-root a:focus-visible { outline: 2px solid var(--ov-accent); outline-offset: 3px; }
 
 /* 1 hero */
-.ov-hero { display: grid; grid-template-columns: 5fr 7fr; align-items: center; gap: clamp(32px, 4vw, 72px); overflow: hidden; }
+.ov-hero { display: grid; align-content: center; justify-content: start; }
 .ov-hero-copy { display: grid; gap: clamp(18px, 2.8vh, 30px); }
 .ov-name { display: flex; align-items: center; gap: 12px; font-size: 17px; font-weight: 500; }
 .ov-name img { height: 48px; width: auto; }
 .ov-root .ov-creds { display: grid; grid-template-columns: 0.7fr 1.2fr 1.1fr; gap: 18px; padding-top: clamp(16px, 2.6vh, 26px); border-top: 1px solid var(--pr-line); }
 .ov-creds dt { font-size: 16px; }
 .ov-root .ov-creds dd { font-size: 13.5px; line-height: 1.35; color: var(--pr-muted); margin-top: 3px; }
-.ov-hero-art { position: relative; margin-right: calc(-1 * var(--pr-gutter) - 5vw); }
-.ov-hero-main { width: 100%; border-radius: 14px; box-shadow: var(--ov-shadow); }
-.ov-hero-art .ov-hero-front { position: absolute; left: -5%; bottom: -9%; width: 34%; border-radius: 12px; box-shadow: var(--ov-shadow); }
+
+.ov-root .ov-hero .ov-h1 { max-width: 12ch; font-size: clamp(46px, 7vw, 120px); }
+.ov-hero .ov-creds { max-width: 620px; }
+.ov-root .ov-cat { bottom: 2px; }
 
 /* 2 bring */
 .ov-bring-grid { display: grid; grid-template-columns: 1.75fr 1fr; gap: clamp(28px, 4vw, 72px); align-items: stretch; }
@@ -182,12 +183,10 @@
   .ov-slide + .ov-slide { border-top: 1px solid var(--pr-line); }
   .ov-count { top: 14px; padding: 4px 10px; border-radius: 7px; background: rgba(249, 250, 251, 0.94); }
   .ov-hero, .ov-bring-grid, .ov-split, .ov-foot, .ov-flow, .ov-roles, .ov-build-low, .ov-tashvi, .ov-close, .ov-bento { grid-template-columns: minmax(0, 1fr); }
-  .ov-hero { padding-top: 28px; }
+  .ov-hero { min-height: 100dvh; padding-top: 28px; padding-bottom: 150px; align-content: start; }
   .ov-split { gap: 14px; }
   .ov-foot { gap: 16px; }
   .ov-root .ov-creds { grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
-  .ov-hero-art { margin: 0 -40px 24px 0; }
-  .ov-hero-art .ov-hero-front { left: 0; width: 44%; bottom: -26px; }
   .ov-rows li { grid-template-columns: 1fr; gap: 9px; padding: 15px 0; }
   .ov-root a.ov-cite { padding: 7px 12px 7px 7px; }
   .ov-card, .ov-card--trust, .ov-card--know { grid-column: auto; grid-template-columns: minmax(0, 1fr); }

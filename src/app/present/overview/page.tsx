@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useRef } from 'react';
+import CatAnimation from '../../components/CatAnimation';
 import '../present.css';
 import './overview.css';
 
@@ -204,9 +205,8 @@ export default function OverviewDeck() {
             </div>
           </dl>
         </div>
-        <div className="ov-hero-art ov-in">
-          <img className="ov-hero-main" src={`${IMG}/ekko-insight.webp`} alt="Ekko: a policy explained for one organization, with its timeline" />
-          <img className="ov-hero-front" src={`${IMG}/zi-sources.webp`} alt="ZoomInfo: reasons to reach out, each linked to its source" />
+        <div className="pr-cat ov-cat">
+          <CatAnimation trigger="hover" hideTooltip />
         </div>
       </section>
 
