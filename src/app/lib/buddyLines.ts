@@ -25,6 +25,8 @@ export const CARD_LINES = {
     'One of my first big projects, right out of school. I redesigned how J&J presents its ESG and DEI reports, and **90% of testers** preferred the new navigation. High stakes, a lot of data, and I learned a ton.',
   easypark:
     'Fun twist on this one: I set out to validate a parking planner for fleet managers, and the research said drivers had the bigger problem. So we paused the MVP and went wider. Sometimes the win is not building it.',
+  ballKnowledge:
+    'My friends and I play trivia games on FaceTime every Saturday, so I built us one. Give a **rarer answer**, score a better goal. Yes, there’s a scorpion kick.',
 } as const;
 
 /** Cards only speak once the cursor rests on them, so sweeping across the grid stays quiet. */

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useLenis } from 'lenis/react';
@@ -14,13 +14,15 @@ import { scrollToTop } from '@/app/lib/lenisScroll';
  * scroll the runway it shrinks — centered first, then lifting to a top anchor —
  * and the page content rises to meet it flush.
  *
+ * Pass `children` to reuse the same shrink with other artwork (Ball Knowledge).
+ *
  * Driven entirely from scrollY (no sticky), so positioning is deterministic:
  *  - `runway` is the scroll distance the shrink consumes.
  *  - A power-curve `shape` (no flat tail) keeps the card visibly shrinking until
  *    it docks, so the content arrives exactly as it settles — no dead space.
  *  - `.arrive-hero-track` reserves the settled height + runway + a small gap.
  */
-export function ArriveHero() {
+export function ArriveHero({ children }: { children?: ReactNode }) {
     const router = useRouter();
     const lenis = useLenis();
     const trackRef = useRef<HTMLDivElement>(null);
@@ -165,6 +167,8 @@ export function ArriveHero() {
     return (
         <div className="arrive-hero-track" ref={trackRef}>
             <div className="arrive-hero-card" ref={cardRef}>
+                {children ?? (
+                <>
                 <video
                     src="/images/arrive-hero.mp4"
                     autoPlay
@@ -186,6 +190,8 @@ export function ArriveHero() {
                         Making cities more liveable
                     </div>
                 </div>
+                </>
+                )}
             </div>
 
             {/* Close button — visible while the video fills the screen, fades on scroll */}

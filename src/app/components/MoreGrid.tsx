@@ -10,6 +10,7 @@ import { analytics } from './GoogleAnalytics';
 import { ScrollReveal } from './ScrollReveal';
 import { SHOW_TASHVI, SHOW_CLIENT_WORK } from '../lib/flags';
 import { FleetLogoLoop } from './FleetLogoLoop';
+import { BallKnowledgeScene } from './BallKnowledgeScene';
 import { CARD_LINES, CARD_DELAY_MS, MORE_LINES } from '../lib/buddyLines';
 
 // V4 MORE page. Header + subtext animate in smoothly on entry (rise + blur
@@ -93,9 +94,25 @@ export function MoreGrid() {
           <CatAnimation />
         </div>
         <div className="mg-grid">
-        {/* Row 1 — two wide. HYPEX lives on home while client work is hidden; UnstableML holds its slot. */}
+        {/* Row 1 — three columns */}
+        <ScrollReveal as="article" className="mg-card mg-span-2">
+          <Link
+            href="/work/ball-knowledge"
+            className="mg-cover mg-cover--bleed"
+            data-cursor-label="View Case Study"
+            data-buddy={CARD_LINES.ballKnowledge}
+            data-buddy-delay={CARD_DELAY_MS}
+            aria-label="Ball Knowledge case study"
+            onClick={() => analytics.trackCaseStudyView('Ball Knowledge')}
+          >
+            <BallKnowledgeScene />
+          </Link>
+          <Meta title="Ball Knowledge" sub="Designed and built a soccer trivia game where rarer answers score better goals." tag="Game Design" />
+        </ScrollReveal>
+
+        {/* HYPEX lives on home while client work is hidden; UnstableML holds its slot. */}
         {!SHOW_CLIENT_WORK ? (
-        <ScrollReveal as="article" className="mg-card mg-span-3">
+        <ScrollReveal as="article" className="mg-card mg-span-2">
           <a
             href="https://www.unstableml.com/"
             target="_blank"
@@ -113,7 +130,7 @@ export function MoreGrid() {
           <Meta title="UnstableML" sub="Designed an AI workflow enabling content creators to generate AI avatars." tag="AI Tool" />
         </ScrollReveal>
         ) : (
-        <ScrollReveal as="article" className="mg-card mg-span-3">
+        <ScrollReveal as="article" className="mg-card mg-span-2">
           <Link
             href="/work/hypex"
             className="mg-cover"
@@ -137,7 +154,7 @@ export function MoreGrid() {
         )}
 
         {/* EasyPark — moved here from Work for now; case study not yet published */}
-        <ScrollReveal as="article" className="mg-card mg-span-3">
+        <ScrollReveal as="article" className="mg-card mg-span-2">
           <div
             className="mg-cover"
             style={{ background: GRAD.fleet, cursor: 'default' }}

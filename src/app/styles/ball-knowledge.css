@@ -1,0 +1,186 @@
+/* ============================================================
+   BALL KNOWLEDGE — case study and work card
+   ============================================================ */
+
+/* ---- Title art: sized in container units, so it scales with the shrinking hero and the card ---- */
+.bk-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+  background: #0d1f4f url('/images/ball-knowledge/stadium.webp') 50% 62% / cover no-repeat;
+}
+.bk-scene-inner { position: absolute; inset: 0; --u: min(1cqh, 0.62cqw); }
+.bk-scene-player {
+  position: absolute;
+  bottom: calc(var(--u) * 5);
+  left: 50%;
+  height: calc(var(--u) * 62);
+  width: auto;
+  max-width: none;
+  transform: translateX(calc(-50% + var(--x) * var(--u)));
+}
+.bk-scene-player--0 { --x: -58; height: calc(var(--u) * 56); bottom: calc(var(--u) * 9); }
+.bk-scene-player--1 { --x: 58; height: calc(var(--u) * 56); bottom: calc(var(--u) * 9); }
+.bk-scene-player--2 { --x: 31; height: calc(var(--u) * 60); bottom: calc(var(--u) * 6); }
+.bk-scene-player--3 { --x: -31; height: calc(var(--u) * 60); bottom: calc(var(--u) * 6); }
+.bk-scene-player--4 { --x: 0; height: calc(var(--u) * 64); bottom: calc(var(--u) * 2); }
+.bk-scene-logo {
+  position: absolute;
+  top: calc(var(--u) * 5);
+  left: 50%;
+  width: calc(var(--u) * 52);
+  max-width: none;
+  height: auto;
+  transform: translateX(-50%);
+}
+/* Tall screens: three players, and the group sits in the lower half */
+@container (max-aspect-ratio: 1 / 1) {
+  .bk-scene-inner { --u: min(0.62cqh, 1.12cqw); }
+  .bk-scene-player--0, .bk-scene-player--1 { display: none; }
+  .bk-scene-player--2, .bk-scene-player--3, .bk-scene-player--4 { margin-bottom: 14cqh; }
+  .bk-scene-logo { top: 14cqh; width: calc(var(--u) * 74); }
+}
+
+/* ---- Figures ---- */
+.bk-cs .arrive-cs-block-figure { margin-top: 0.75rem; margin-bottom: 0.75rem; border-radius: 0; }
+.bk-panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: clamp(16px, 3vw, 40px);
+  padding: clamp(20px, 4vw, 48px);
+  background: #e8eefb;
+}
+.bk-panel--2, .bk-panel--3 { grid-template-columns: none; }
+.bk-phone { margin: 0; width: 100%; max-width: 270px; }
+.bk-phone video, .bk-phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 390 / 844;
+  object-fit: cover;
+  border: 4px solid #0b1530;
+  background: #0b1530;
+}
+.bk-phone figcaption, .bk-shot figcaption {
+  margin-top: 0.75rem;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #59636e;
+}
+.bk-phone figcaption strong, .bk-shot figcaption strong { color: #32404f; font-weight: 600; }
+.bk-directions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.bk-shot { margin: 0; }
+.bk-shot button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.bk-shot img { display: block; width: 100%; height: auto; }
+.bk-directions .bk-shot img { aspect-ratio: 16 / 9; object-fit: cover; }
+.bk-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.bk-sheets { display: grid; grid-template-columns: 1.78fr 1fr; background: #000; }
+.bk-sheets img { width: 100%; height: 100%; object-fit: contain; }
+.bk-note { font-size: 12px; line-height: 1.55; color: #59636e; margin: 0; }
+.bk-cs .bk-quote-q {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(16px, 1.6vw, 20px);
+  line-height: 1.3;
+  letter-spacing: -0.012em;
+  color: #32404f;
+  margin: 0.5rem 0 0;
+}
+.bk-cs .zi-sol-subhead { margin: 1.5rem 0 0; scroll-margin-top: 110px; }
+.bk-cs .cta-button { display: inline-block; align-self: flex-start; text-decoration: none; }
+.bk-cs-cta { margin-top: 2rem; text-align: left; }
+
+/* ---- Lists of facts: goal levels, pack history, coins ---- */
+.bk-rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid #e5e7eb; }
+.bk-rows li {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #59636e;
+}
+.bk-rows b { color: #32404f; font-weight: 600; }
+.bk-rows .content-link { display: inline; color: #32404f; text-decoration: underline; text-underline-offset: 2px; }
+.bk-rows .content-link::after { display: none; }
+
+/* ---- Try the mechanic ---- */
+.bk-demo { padding: clamp(20px, 3vw, 32px); background: #e8eefb; }
+.bk-demo-q { font-family: var(--font-display); font-weight: 600; font-size: 20px; color: #111; margin: 0 0 1rem; }
+.bk-demo-answers { display: flex; flex-wrap: wrap; gap: 8px; }
+.bk-demo-answers button {
+  min-height: 40px;
+  padding: 0 14px;
+  font: 500 13px var(--font-sans);
+  color: #32404f;
+  background: #fff;
+  border: 1px solid #c9d3e6;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.bk-demo-answers button:hover { border-color: #32404f; }
+.bk-demo-answers button.is-on { background: #16337f; border-color: #16337f; color: #fff; }
+.bk-demo-answers button:focus-visible { outline: 2px solid #16337f; outline-offset: 2px; }
+.bk-demo-scale { position: relative; height: 6px; margin: 1.6rem 8px 0; background: #c9d3e6; }
+.bk-demo-scale i {
+  position: absolute;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  background: #ffc531;
+  border: 3px solid #16337f;
+  transition: left 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+.bk-demo-ends { display: flex; justify-content: space-between; margin-top: 0.7rem; font-size: 11px; color: #59636e; }
+.bk-demo-out { min-height: 2.6em; margin: 0.8rem 0 0; font-size: 13px; line-height: 1.5; color: #59636e; }
+.bk-demo-out strong { color: #111; }
+
+/* ---- The daily games we started with ---- */
+.bk-tiles { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 28px 40px; padding: 28px 20px; background: #f3f4f6; }
+.bk-tiles > div { text-align: center; }
+.bk-tiles span { display: block; margin-top: 0.9rem; font-size: 12px; color: #59636e; }
+.bk-board { display: grid; gap: 4px; justify-content: center; }
+.bk-board--5 { grid-template-columns: repeat(5, 30px); }
+.bk-board--4 { grid-template-columns: repeat(4, 30px); }
+.bk-board b {
+  display: grid;
+  place-items: center;
+  height: 30px;
+  font: 600 14px var(--font-sans);
+  color: #fff;
+  animation: bk-hop 4.5s ease-in-out infinite;
+}
+.bk-board .is-green { background: #3f8a4c; }
+.bk-board .is-yellow { background: #a37a12; }
+.bk-board .is-grey { background: #6b7280; }
+.bk-board .is-ink { background: #1f2937; }
+.bk-board .is-line { background: #fff; color: #1f2937; box-shadow: inset 0 0 0 1px #9ca3af; }
+.bk-board .is-gap { background: none; animation: none; }
+@keyframes bk-hop { 0%, 12%, 100% { transform: none; } 6% { transform: translateY(-7px); } }
+
+/* ---- Media still to come (shown while developing only) ---- */
+@media (max-width: 768px) {
+  .bk-directions { grid-template-columns: 1fr; }
+  .bk-sheets { grid-template-columns: 1fr; }
+  .bk-strip { display: flex; overflow-x: auto; }
+  .bk-strip .bk-shot { flex: 0 0 38%; }
+  /* phones: swipe sideways instead of shrinking the game until it cannot be read */
+  .bk-panel--2, .bk-panel--3 { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
+  .bk-panel--2 .bk-phone, .bk-panel--3 .bk-phone { flex: 0 0 68%; scroll-snap-align: center; }
+  .bk-rows li { grid-template-columns: 84px 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bk-board b { animation: none; }
+  .bk-demo-scale i { transition: none; }
+}
+/* Between phone and wide desktop there is no room to break out to the right: stop at the column edge */
+@media (min-width: 769px) and (max-width: 1280px) {
+  .bk-cs .arrive-cs-block-figure { margin-left: -198px; width: calc(100% + 198px); }
+}
