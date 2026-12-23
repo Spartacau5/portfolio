@@ -19,8 +19,19 @@ export function ScrollReveal({
   const reduce = useReducedMotion();
   const Tag = as === 'article' ? motion.article : motion.div;
 
+  // The server always sends the hidden state, so it has to be cleared here too:
+  // without it the cards never show for anyone who prefers reduced motion.
   if (reduce) {
-    return <Tag className={className}>{children}</Tag>;
+    return (
+      <Tag
+        className={className}
+        initial={{ opacity: 0, y: 24, filter: 'blur(6px)' }}
+        animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+        transition={{ duration: 0 }}
+      >
+        {children}
+      </Tag>
+    );
   }
 
   return (

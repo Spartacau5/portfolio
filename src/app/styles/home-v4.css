@@ -377,8 +377,15 @@ button.wg-cover { appearance: none; -webkit-appearance: none; font: inherit; tex
 
 /* HYPEX mockup runs a touch small on the gradient — scale it up to fill more */
 .wg-cover-img--hypex {
-  transform: scale(1.24);
-  transform-origin: center center;
+  /* sized against the card, not its padding, so it fills the same amount
+     at every width and never runs off the edge */
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 84%;
+  height: auto;
+  max-width: none;
+  max-height: none;
 }
 
 /* ---- Meta under the card ----
@@ -435,8 +442,13 @@ button.wg-cover { appearance: none; -webkit-appearance: none; font: inherit; tex
      so the shadow hugs the actual content instead of the rectangular box */
   filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.22));
 }
-.wg-jnj-back { width: 62%; right: 2%; top: 5%; }
-.wg-jnj-front { width: 58%; left: 2%; bottom: 5%; }
+.wg-cover .wg-jnj-stack { position: absolute; inset: 7% 6%; width: auto; height: auto; }
+.wg-jnj-back { width: 47%; right: 0; top: 0; }
+.wg-jnj-front { width: 70%; left: 0; bottom: 0; }
+
+/* ---- Kalshi and Meriton: the case study's opening scene ---- */
+.wg-cover--story { padding: 0; }
+.wg-cover--story .st-cover { position: absolute; inset: 0; }
 
 /* ---- Arrive brand marquee ---- */
 .wg-marquee {

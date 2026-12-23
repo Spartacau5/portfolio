@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tally prototype</title>
+    <link rel="icon" href="./favicon.svg" />
+    <meta name="robots" content="noindex" />
+    <script>
+      // The demo is set in early November 2026, so due dates always make sense.
+      ;(function () {
+        document.documentElement.dataset.theme = /[?&]theme=dark/.test(location.search) ? "dark" : "light"
+        var Real = Date
+        var shift = new Real(2026, 10, 5, 14, 20).getTime() - Real.now()
+        window.Date = class extends Real {
+          constructor() {
+            if (arguments.length) super(...arguments)
+            else super(Real.now() + shift)
+          }
+          static now() {
+            return Real.now() + shift
+          }
+        }
+      })()
+    </script>
+    <script type="module" crossorigin src="./assets/index-DbOkOEdx.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-oNUt-ZAX.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

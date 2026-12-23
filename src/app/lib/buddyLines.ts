@@ -10,9 +10,9 @@
 
 export const CARD_LINES = {
   kalshi:
-    'I’m building this one right now. Kalshi’s finance team was paying invoices by hand, so I made them an agent that does the busywork and shows its math. Proof of concept in **two weeks**, and it won us the contract.',
+    'Kalshi’s finance team was working through payment emails by hand, so I designed an agent that does the busywork and asks when it isn’t sure. Two weeks from first idea to pitch, and it **won us the contract**.',
   meriton:
-    'Meriton’s invoice problems kept bouncing between finance and sales over email. I designed an agentic workspace right inside Teams, so review, PO matching and the back-and-forth all live in one place.',
+    'Meriton’s invoice problems kept bouncing between finance and sales over email. I designed an agentic workspace right inside MS Teams, so review, PO matching and the back-and-forth all live in one place.',
   standardChartered:
     'An AI co-advisor for the bank’s relationship managers: six agents behind one conversation that preps them for client meetings and coaches them live. It just got approved for a **15-person pilot**, which I’m pretty proud of.',
   zoominfo:
@@ -67,7 +67,7 @@ export const SITE_LINES = {
   khanda:
     'That’s the Khanda, a symbol of my Sikh faith. It keeps me grounded in **Chardi Kala**: staying positive and optimistic, no matter what.',
   footer:
-    'Yep, all of it. Designed in Figma, built in Next.js, by me. The head following you around was the fun part.',
+    'Yep, all of it. Designed in Figma, coded in Next.js, by me. The head following you around was the fun part.',
 } as const;
 
 /** Fits the Connect line in exactly two rows (measured in the site font). */
@@ -126,6 +126,139 @@ export const CASE_LINES = {
     'My favorite part was the co-design sessions. Seeing teachers shape their own AI assistant beat any idea we walked in with.',
 } as const;
 
+/** One thought per picture in the short Kalshi story. */
+export const KALSHI_STORY = {
+  day: 'The more I listened, the less it was about paying people. It was the emails around it.',
+  sorts: 'The question I kept coming back to was what we actually need a person for.',
+} as const;
+
+/** What he says while the two recordings play: the idea behind each part, not the steps on screen. Times are seconds into the video. */
+export const KALSHI_FILM = [
+  { at: 0.4, say: 'Every invoice lands in one shared inbox. The team can open any email and see how Tally is handling it.' },
+  { at: 4, phoneAt: 4.6, say: 'Tally reads the email and the PDF to understand what’s being asked, then checks it against Ramp.' },
+  { at: 8, phoneAt: 9, say: 'It’s connected to Ramp, so once everything matches, it can create the bill there itself.' },
+  { at: 11.4, phoneAt: 15.6, say: 'Then it replies from the team’s own Gmail, so the creator knows the invoice arrived.' },
+];
+/** Why Tally isn't an add-on, one line per frame. Times are seconds into the loop. */
+export const KALSHI_ADDON = [
+  { at: 0.4, say: 'Gmelius sorted their emails, but someone still had to act on every one. Its AI features never got set up.' },
+  { at: 8.6, say: 'An add-on is at the mercy of Gmail. Any layout change could break it, and we’d need a team just to keep fixing it.' },
+  { at: 17.1, say: 'Tally comes fully integrated with the tools they already use, set up and ready to go.' },
+];
+
+/** Words a visitor might not know. He explains them on hover; the ones with a link also go there. */
+export const KALSHI_TERMS = {
+  kalshi: {
+    say: 'Kalshi lets people trade on what happens next. Will it rain tomorrow? Will the Fed cut rates? Every market is a **yes or no** question.',
+    href: 'https://kalshi.com',
+  },
+  creators: {
+    say: 'People with an audience on places like X, Instagram and TikTok. Kalshi asks them to post about an upcoming event, like an election. They agree on a rate, make the posts, then send an invoice.',
+  },
+  ap: {
+    say: 'The people who pay a company’s bills. **AP** for short. They make sure an invoice is real, correct and approved before any money moves.',
+  },
+  ramp: {
+    say: 'Ramp is a tool for finance teams. It handles company cards, approves bills and pays them. Here, it’s where the money actually goes out.',
+    href: 'https://ramp.com',
+  },
+  research: {
+    say: 'At least five one-hour calls: what their day looks like, what slows them down, and what none of their tools cover yet.',
+  },
+  gmelius: {
+    say: 'Gmelius is an add-on that sits inside Gmail. It turns one address into a **shared inbox**, so a team can tag emails, leave notes and hand them to each other. It has AI assistants too.',
+    href: 'https://gmelius.com',
+  },
+  owner: {
+    say: 'The person at Kalshi who works with that creator. They know what was agreed, so accounts payable has to go and ask them.',
+  },
+  rules: {
+    say: 'Things the team has already decided, like what counts as a signature or a duplicate. Same question, same answer, every time.',
+  },
+  azure: {
+    say: 'Azure is Microsoft’s cloud. It’s where the behind-the-scenes part of Tally runs. That was our developers. What you see, and how it behaves, was me.',
+    href: 'https://azure.microsoft.com',
+  },
+  lookalike: {
+    say: 'It’s a common scam. Pretend to be someone the company already pays, then ask them to change the bank details.',
+  },
+  priya: {
+    say: 'Priya is the one who works with Lena, so she’s the one who’d know. She’s made up, like everyone else in these screens.',
+  },
+  w9: {
+    say: 'A **W-9**. It’s the US tax form a company needs from the people it pays, and it has to be properly signed.',
+  },
+  target: {
+    say: 'It’s an estimate. We gathered the different kinds of requests their team gets, and worked out how much of that we believe Tally can automate.',
+  },
+  spec: {
+    say: 'A spec tells developers what to build, and it’s usually a long document. This one you can click through.',
+  },
+  nuaav: {
+    say: 'Nuaav is an engineering consultancy. I did this project with them. Fun fact: I also designed the Nuaav website.',
+    href: 'https://www.nuaav.com',
+  },
+} satisfies Record<string, { say: string; href?: string }>;
+
+/** What he says beside the prototype's scenario list, and as each scenario plays. One entry per button, in order. */
+export const KALSHI_GUIDE = {
+  selector: '.side-children.tour button',
+  status: '.parsing-steps li.done, .as-hero, .action-bar',
+  hello: 'You can click through any of these. Each one is a different kind of email.',
+  pick: 7,
+  nudge: 'Try **No PDF** next. Leo typed the invoice into an email.',
+  lines: [
+    'This is a typical invoice. The team can open it and see how Tally handles it.',
+    'People often ask about the same payment more than once. Tally reads all of those emails together.',
+    'Some questions aren’t for accounts payable. This one is about a contract.',
+    'This invoice is for someone who isn’t in Ramp yet, so there’s some setup first.',
+    'A known creator is writing from a new address. It could be real, or it could be a scam.',
+    'This invoice is missing details the team needs before it can be paid.',
+    'This looks like a creator they know, but the address is one letter off.',
+    'Sometimes there’s no PDF, just the details typed into an email.',
+    'Duplicates are common. This creator sent an invoice again, with a change.',
+  ],
+  cues: [
+    [
+      ['On it: send', 'Everything matches, and Tally is connected to Ramp, so it creates the bill there itself.'],
+      ['Handled', 'It also replied from the team’s Gmail, to confirm the invoice arrived.'],
+    ],
+    [
+      ['ping Priya', 'It can see in Ramp that the payment needs an approval, so it asks that person in Slack.'],
+      ['Waiting on Priya', 'The creator gets an update right away, and another once it’s approved.'],
+      ['Handled', 'All seven emails end up with one clear answer.'],
+    ],
+    [
+      ['send Priya', 'Tally finds the person who manages the partnership, and sends them a draft reply in Slack.'],
+      ['Reply to Lena', 'Once they send it, the reply goes out on the same email thread.'],
+    ],
+    [
+      ['who gets paid', 'Tally checks with someone who knows them, then starts their setup in Ramp.'],
+      ['Waiting on Nina', 'The creator finishes the setup, and Tally keeps track of it in the meantime.'],
+      ['Handled', 'Once that’s done, the invoice goes through like any other.'],
+    ],
+    [
+      ['confirm the new address', 'So Tally checks with the address already on file before it does anything else.'],
+      ['send TG-224', 'It’s confirmed, so the bill goes into Ramp and the creator gets a reply.'],
+    ],
+    [
+      ['ask Sam', 'Tally asks for all of them in one reply, so there’s less back and forth.'],
+      ['hand-signed', 'The new form is signed by hand, which Tally can’t verify. That part goes to a person.'],
+    ],
+    [
+      ['Not fraud', 'Tally treats it as likely fraud. It holds the email, doesn’t reply, and leaves the decision to a person.'],
+    ],
+    [
+      ['Matching leo', 'Tally turns those details into an invoice the team can check.'],
+      ['create the bill', 'From there it’s the usual flow: a bill in Ramp, then a reply from the team’s Gmail.'],
+    ],
+    [
+      ['flag HL-0917', 'Tally finds the original in Ramp, so it doesn’t get paid twice.'],
+      ['ask Harper', 'The extra work still needs paying, so it asks for a separate invoice for that.'],
+    ],
+  ] as [string, string][][],
+};
+
 /** Case studies wait a bit longer: commentary should feel like a treat, not a pop-up. */
 export const CASE_DELAY_MS = '600';
 
@@ -157,3 +290,25 @@ export const RECOMMENDATION_MORE = {
     'He presented research plans to EasyPark leadership, has been navigating uncertainty within the client’s roadmap, and confidently conducting user interviews, all without missing a beat. Glad to have you on the team!',
   amir: 'I’ve had the privilege of working closely with Arpit for nearly two years, and I wholeheartedly recommend him as an exceptional UX/UI designer. His collaborative nature, strong communication skills, and deadline-oriented approach make him an invaluable asset to any team.',
 } as const;
+
+/** Meriton: what he says while the recording plays. Times are seconds into the video. */
+export const MERITON_FILM = [
+  { at: 0.4, say: 'Supplier emails land in MARS. It opens the invoice and reads every line.' },
+  { at: 6.7, phoneAt: 7.1, say: 'Then it puts the invoice next to the purchase order, and marks the lines that don’t match.' },
+  { at: 11, phoneAt: 12.2, say: 'Two lines are off, and no document says why. So it asks the person in sales who made the deal.' },
+  { at: 16, phoneAt: 17.2, say: 'Priya answers right in MS Teams. There’s nothing new to log into, and nothing to forward.' },
+  { at: 21.4, phoneAt: 23.9, say: 'Her answer is back on the invoice, and finance makes the final call.' },
+];
+/** Why it lives in MS Teams. Times are seconds into the loop. */
+export const MERITON_VIEWS = [
+  { at: 0.4, say: 'Finance gets the whole invoice, because checking invoices is their day.' },
+  { at: 5.4, say: 'Sales gets one question, with just enough to answer it.' },
+  { at: 10.2, say: 'It’s the same invoice, so the answer shows up for finance right away.' },
+];
+export const MERITON_TERMS = {
+  mars: { say: 'It stands for **M**eriton **A**gentic **R**econciliation **S**ystem. Reconciliation just means checking that what you’re billed matches what you ordered.' },
+  meriton: { say: 'They connect the companies that make heating and cooling equipment with the people who put it in buildings.' },
+  po: { say: 'That’s a **purchase order**, or PO. It’s the record of what was agreed, and at what price.' },
+  sales: { say: 'They agree the deal with the supplier, sometimes over the phone. So they know things the paperwork doesn’t.' },
+  limit: { say: 'A few cents of rounding isn’t worth anyone’s time. Finance decides how big a difference has to be before it’s worth a question.' },
+} satisfies Record<string, { say: string; href?: string }>;

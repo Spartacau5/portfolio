@@ -28,9 +28,9 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Arpit Ahluwalia's Portfolio",
-  description: "Strategic Designer based in Brooklyn blending aesthetics, creativity, and usability in my solutions. Here's all my creative work ranging from design strategy, UX/UI, graphic design, photography, music production, and more.",
-  keywords: ["UX Design", "UI Design", "Strategic Design", "Product Design", "Portfolio", "Arpit Ahluwalia"],
+  title: "Arpit Ahluwalia | Design Engineer",
+  description: "Design engineer in New York City. I scope, design and build AI-powered products for complex workflows.",
+  keywords: ["Design Engineer", "Design Engineering", "Product Design", "Product Management", "AI Products", "UX Design", "New York City", "Portfolio", "Arpit Ahluwalia"],
   authors: [{ name: "Arpit Ahluwalia" }],
   icons: {
     icon: [
@@ -49,8 +49,8 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    title: "Arpit Ahluwalia's Portfolio",
-    description: "Strategic Designer based in Brooklyn blending aesthetics, creativity, and usability in my solutions.",
+    title: "Arpit Ahluwalia | Design Engineer",
+    description: "Design engineer in New York City. I scope, design and build AI-powered products for complex workflows.",
     url: "https://www.arpitahluwalia.com/",
     siteName: "Arpit Ahluwalia",
     images: [
@@ -58,14 +58,14 @@ export const metadata: Metadata = {
         url: "https://www.arpitahluwalia.com/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Arpit Ahluwalia - Portfolio",
+        alt: "Arpit Ahluwalia, design engineer in New York City",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Arpit Ahluwalia's Portfolio",
-    description: "Strategic Designer based in Brooklyn blending aesthetics, creativity, and usability in my solutions.",
+    title: "Arpit Ahluwalia | Design Engineer",
+    description: "Design engineer in New York City. I scope, design and build AI-powered products for complex workflows.",
     images: ["https://www.arpitahluwalia.com/og-image.png"],
   },
 };
@@ -95,7 +95,7 @@ export default function RootLayout({
         <ScrollEnhancements />
         <footer className="site-footer">
           <div className="site-footer__mono site-footer__credit" data-buddy={SITE_LINES.footer}>
-            Designed &amp; built in Brooklyn
+            Designed &amp; built in New York City
           </div>
           <div className="site-footer__mono site-footer__links">
             <a className="site-footer__link" href="mailto:arpit.ahluwalia1@gmail.com" aria-label="Email Arpit Ahluwalia">Email</a>

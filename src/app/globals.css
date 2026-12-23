@@ -3615,9 +3615,9 @@ body {
   }
   .site-footer__mono {
     font-size: 11px;
-    letter-spacing: 0.05em;
+    letter-spacing: 0;
   }
-  .site-footer__credit { flex-shrink: 1; min-width: 0; }
+  .site-footer__credit { flex-shrink: 1; min-width: 0; white-space: nowrap; }
   .site-footer__links {
     gap: 14px;
     flex-shrink: 0;

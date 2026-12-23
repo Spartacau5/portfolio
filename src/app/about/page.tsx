@@ -26,15 +26,15 @@ const TABS: { key: string; label: string; header: ReactNode }[] = [
   {
     key: 'all',
     label: 'For All',
-    header: 'I’m a designer who cares about creating beautiful things that help people.',
+    header: 'I’m a designer turned engineer who cares about building beautiful things that help people.',
   },
   {
     key: 'recruiters',
     label: 'Recruiters',
     header: (
       <>
-        I’m a product designer with 5 years of experience across B2B SaaS, mobility, and healthcare,
-        at companies large and small.
+        I’m a designer turned engineer with 5 years in product across B2B SaaS, mobility, and healthcare.
+        I scope products, design them, and code them.
         <span className="ab-title-break">I’m actively looking for a new role.</span>
       </>
     ),
@@ -44,7 +44,7 @@ const TABS: { key: string; label: string; header: ReactNode }[] = [
     label: 'Design Leads',
     header: (
       <>
-        I take pride in my craft, and love mentoring earlier career designers (currently mentoring
+        I take pride in my craft, from the first sketch to the shipped code, and love mentoring earlier career designers (currently mentoring
         through <ExtLink href="https://growth.aigany.org/amp/">AIGA NY</ExtLink>). I develop cross
         functional partnerships, and thrive in complex, ambiguous environments.
       </>
@@ -54,20 +54,20 @@ const TABS: { key: string; label: string; header: ReactNode }[] = [
     key: 'fellow-designers',
     label: 'Designers',
     header:
-      'I’m a systems thinker with a high bar for quality. From process to pixels, I’ll collaborate with you, learn from you, and help make something we’re proud of.',
+      'I’m a systems thinker with a high bar for quality. From process to pixels to code, I’ll collaborate with you, learn from you, and help make something we’re proud of.',
   },
   {
     key: 'product-managers',
     label: 'Product Managers',
     header:
-      'I bring end-to-end product acumen, from vision and strategy to discovery and delivery. I’ll partner closely with you to generate the highest impact possible.',
+      'I’ve worn the product hat too. I interview users, shape requirements, own scope, and pitch the work to leadership. I’ll partner closely with you to generate the highest impact possible.',
   },
   {
     key: 'engineers',
     label: 'Engineers',
     header: (
       <>
-        I’m {'{highly_technical}'} and while (I’m ≠ engineer) I know my way /around &amp; can speak
+        I’m {'{designer => engineer}'}: I design in code, build the front end, and can speak
         “fluently” with you; I built (<ExtLink href="https://arpitahluwalia.com">this.site</ExtLink>) from
         scratch{SHOW_TASHVI && <> + (<ExtLink href="https://tashvi.ai">this.one</ExtLink>)</>} &amp;&amp; (
         <ExtLink href="https://www.unstableml.com">this.too</ExtLink>).
@@ -88,8 +88,8 @@ const INTRO = [
     body: 'That means managing up and down, aligning stakeholders, and initiating design-led work without explicit mandate. I speak product and engineering fluently and frame decisions in terms of trade-offs and opportunity costs.\n\nGood design isn’t just “users love it” — it’s design that moves the business forward.',
   },
   {
-    lead: 'I thrive in different contexts.',
-    body: 'Lean startups meant tight budgets and immovable deadlines. B2B Enterprise meant complex design restrictions. Global platforms meant balancing regional nuance with scale.\n\nDifferent constraints surface different solutions. I look for patterns that transfer and stay flexible about what needs to be solved fresh.',
+    lead: 'I design it, then I build it.',
+    body: 'I started in design and moved into engineering, because the best way to test an idea is to make it work. I build working prototypes in code, so people can click through a product instead of imagining it.\n\nIt keeps me honest about scope, and developers get a working spec instead of a stack of screens.',
   },
 ];
 

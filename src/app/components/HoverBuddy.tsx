@@ -14,6 +14,8 @@
  *   data-buddy-width="380" wider bubble for this element (px)
  *   data-buddy-meta="…"    small right-aligned note beside the name (e.g. "My manager at ZoomInfo")
  *   data-buddy-color="#…"  backing color behind the cutout (Arpit's is peach)
+ *   data-buddy-scene="…"   narration for a whole section: said once when the cursor settles there,
+ *                          then he leaves by himself. A data-buddy inside it still wins.
  * In the text, **double asterisks** make bold (never wraps mid-phrase) and a
  * newline character breaks the line.
  *
@@ -26,9 +28,9 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useAnimate, useReducedMotion } from 'framer-motion';
 
-const HEAD_SRC = '/images/buddy/arpit-head.png';
+export const HEAD_SRC = '/images/buddy/arpit-head.png';
 
-const HEAD = 44; // head diameter, px
+export const HEAD = 44; // head diameter, px
 const GAP_X = 14; // head offset from the cursor tip
 const GAP_Y = 18;
 const GAP_BOOST = 10; // extra room when the cursor dot grows (over [data-cursor-label])
@@ -46,6 +48,11 @@ const RESIZE = { type: 'spring', stiffness: 520, damping: 42 } as const;
 
 const HIDE_GRACE_MS = 140; // forgiveness when the pointer slips between targets
 const TYPE_START_MS = 130; // let the box land before words appear
+const SCENE_DELAY_MS = 700; // narration waits until you've actually stopped on a section
+const SCENE_READ_MS = 45; // per character, how long a narrated line stays after it's typed
+/** Narration never lands on top of what someone is reading or using. */
+const sceneAt = (hit: Element | null | undefined) =>
+  hit?.closest('p, li, button, a, iframe, video, input') ? null : hit?.closest<HTMLElement>('[data-buddy-scene]') ?? null;
 const CPS = 85; // characters per second for a fresh line (~0.7s for 60 chars)
 const CPS_FAST = 150; // quicker for rapid follow-ups (e.g. pet streaks)
 
@@ -79,7 +86,7 @@ function markVisited() {
   }
 }
 
-type Line = {
+export type Line = {
   id: number;
   key: string;
   text: string;
@@ -98,7 +105,7 @@ function parseRich(text: string) {
   return { runs, plain: runs.map((r) => r.text).join('') };
 }
 
-const typeMs = (text: string) => TYPE_START_MS + (parseRich(text).plain.length / CPS) * 1000;
+export const typeMs = (text: string) => TYPE_START_MS + (parseRich(text).plain.length / CPS) * 1000;
 
 /** "down there to your right", relative to the cursor. */
 function directionTo(el: HTMLElement, px: number, py: number): string {
@@ -139,7 +146,10 @@ export function HoverBuddy() {
   const gapBoost = useRef(0);
   const scriptTimers = useRef<number[]>([]);
   const scripting = useRef(false);
+  const away = useRef(false); // busy guiding someone through a prototype (PrototypeGuide)
   const nextId = useRef(0);
+  const spokenScenes = useRef(new WeakSet<HTMLElement>());
+  const sceneTimer = useRef<number | null>(null);
 
   // Hover devices only — touch has no cursor to follow.
   useEffect(() => {
@@ -235,6 +245,11 @@ export function HoverBuddy() {
       }
     };
 
+    const clearScene = () => {
+      if (sceneTimer.current !== null) window.clearTimeout(sceneTimer.current);
+      sceneTimer.current = null;
+    };
+
     const stopScript = () => {
       scriptTimers.current.forEach((t) => window.clearTimeout(t));
       scriptTimers.current = [];
@@ -250,6 +265,7 @@ export function HoverBuddy() {
 
     const say = (el: HTMLElement, text: string) => {
       stopScript(); // whatever you hover beats the greeting
+      clearScene();
       markVisited(); // they've met the buddy for real, so next time it's "welcome back"
       currentEl.current = el;
       appear();
@@ -278,6 +294,7 @@ export function HoverBuddy() {
     // lets the next card speak once the old one lets go.
     const hide = () => {
       clearHide();
+      clearScene();
       stopScript();
       currentEl.current = null;
       visibleRef.current = false;
@@ -289,8 +306,12 @@ export function HoverBuddy() {
       if (!pointer.current.inside) return;
       const hit = document.elementFromPoint(pointer.current.x, pointer.current.y);
       gapBoost.current = hit?.closest('[data-cursor-label]') ? GAP_BOOST : 0;
-      const el = hit?.closest<HTMLElement>('[data-buddy]') ?? null;
-      const text = el?.dataset.buddy?.trim();
+      const direct = hit?.closest<HTMLElement>('[data-buddy]') ?? null;
+      const scene = direct || away.current ? null : sceneAt(hit); // hovering a word still works while he's busy elsewhere
+      // Narration is said once, and never talks over the greeting.
+      const sceneReady = scene && (scene === currentEl.current || (!spokenScenes.current.has(scene) && !scripting.current));
+      const el = direct ?? (sceneReady ? scene : null);
+      const text = (direct ? direct.dataset.buddy : el?.dataset.buddyScene)?.trim();
 
       if (el && text) {
         if (el === currentEl.current) {
@@ -298,7 +319,7 @@ export function HoverBuddy() {
           cancelPending();
           return;
         }
-        const delay = Number(el.dataset.buddyDelay) || 0;
+        const delay = direct ? Number(el.dataset.buddyDelay) || 0 : SCENE_DELAY_MS;
         if (!delay) {
           clearHide();
           cancelPending();
@@ -313,11 +334,16 @@ export function HoverBuddy() {
             pendingTimer.current = null;
             pendingEl.current = null;
             const { x, y, inside } = pointer.current;
-            const still = inside && document.elementFromPoint(x, y)?.closest('[data-buddy]') === el;
-            const line = el.dataset.buddy?.trim();
-            if (still && line) {
+            const under = inside ? document.elementFromPoint(x, y) : null;
+            const still = (under?.closest('[data-buddy]') ?? sceneAt(under)) === el;
+            const line = (el.dataset.buddy ?? el.dataset.buddyScene)?.trim();
+            if (still && line && (direct || !scripting.current)) {
               clearHide();
               say(el, line);
+              if (!direct) {
+                spokenScenes.current.add(el);
+                sceneTimer.current = window.setTimeout(hide, typeMs(line) + 1200 + line.length * SCENE_READ_MS);
+              }
             }
           }, delay);
         }
@@ -335,7 +361,7 @@ export function HoverBuddy() {
 
     // ---- Greeting: say hi wherever the cursor is, then point at the hint ----
     const runGreeting = () => {
-      if (visibleRef.current || !pointer.current.inside) return; // already hovering something
+      if (visibleRef.current || !pointer.current.inside || away.current) return; // already hovering something
       scripting.current = true;
       appear();
 
@@ -397,6 +423,13 @@ export function HoverBuddy() {
       hide();
     };
 
+    const onAway = (e: Event) => {
+      away.current = (e as CustomEvent<boolean>).detail;
+      if (!away.current) return;
+      cancelPending();
+      hide();
+    };
+
     // Smooth scroll moves content under a still pointer.
     const onScroll = () => hitTest();
 
@@ -404,9 +437,11 @@ export function HoverBuddy() {
     document.documentElement.addEventListener('mouseleave', onLeave);
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('blur', onLeave);
+    window.addEventListener('buddy:away', onAway);
     return () => {
       clearHide();
       cancelPending();
+      clearScene();
       stopScript();
       if (raf.current !== null) cancelAnimationFrame(raf.current);
       raf.current = null;
@@ -414,6 +449,7 @@ export function HoverBuddy() {
       document.documentElement.removeEventListener('mouseleave', onLeave);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('blur', onLeave);
+      window.removeEventListener('buddy:away', onAway);
     };
   }, [enabled]);
 
@@ -448,6 +484,14 @@ export function HoverBuddy() {
   useEffect(() => {
     if (!line) setTalking(false);
   }, [line]);
+
+  // Anyone else borrowing his head goes quiet while he answers a hover.
+  const speaking = !!line;
+  useEffect(() => {
+    if (!speaking) return;
+    window.dispatchEvent(new CustomEvent(SPEAKING, { detail: true }));
+    return () => { window.dispatchEvent(new CustomEvent(SPEAKING, { detail: false })); };
+  }, [speaking]);
 
   if (!enabled) return null;
 
@@ -531,21 +575,58 @@ export function HoverBuddy() {
   );
 }
 
+const SPEAKING = 'buddy:speaking';
+
+/** True while the head at the cursor is talking, so there is only ever one of him. */
+export function useBuddySpeaking() {
+  const [speaking, setSpeaking] = useState(false);
+  useEffect(() => {
+    const on = (e: Event) => setSpeaking((e as CustomEvent<boolean>).detail);
+    window.addEventListener(SPEAKING, on);
+    return () => window.removeEventListener(SPEAKING, on);
+  }, []);
+  return speaking;
+}
+
+/** His head on its own: pops in, and sways while he talks. */
+export function TalkingHead({ talking, still }: { talking: boolean; still: boolean }) {
+  const sway = talking && !still;
+  return (
+    <motion.div
+      className="hb-head-pop"
+      initial={still ? { opacity: 0 } : { opacity: 0, scale: 0.3 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ type: 'spring', stiffness: 420, damping: 26 }}
+    >
+      <motion.div
+        className="hb-head"
+        animate={sway ? { rotate: [0, -6, 5, -4, 0], y: [0, -1.5, 0, -1, 0] } : { rotate: 0, y: 0 }}
+        transition={sway ? { duration: 0.7, repeat: Infinity, ease: 'easeInOut' } : { type: 'spring', stiffness: 260, damping: 20 }}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={HEAD_SRC} alt="" draggable={false} />
+      </motion.div>
+    </motion.div>
+  );
+}
+
 /**
  * One speech bubble. Every character is laid out up front (invisible until
  * revealed), so the box knows its final size immediately: it animates to that
  * size, then the words fade in one by one.
  */
-function Bubble({
+export function Bubble({
   line,
   onLeft,
   reduceMotion,
   onTalking,
+  maxWidth = line.width,
 }: {
   line: Line;
   onLeft: boolean;
   reduceMotion: boolean;
   onTalking: (talking: boolean) => void;
+  maxWidth?: number;
 }) {
   const innerRef = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState<{ w: number; h: number } | null>(null);
@@ -563,7 +644,9 @@ function Bubble({
     return () => ro.disconnect();
   }, []);
 
-  // Steady, time-based reveal (each character fades in via CSS).
+  // Steady, time-based reveal (each character fades in via CSS). It depends on what the line
+  // says, not the object, so a parent re-rendering never starts the same line over.
+  const { id, text, fast } = line;
   useEffect(() => {
     if (reduceMotion) {
       setTyped(total);
@@ -571,8 +654,8 @@ function Bubble({
     }
     setTyped(0);
     let frame = 0;
-    const cps = line.fast ? CPS_FAST : CPS;
-    const start = performance.now() + (line.fast ? 40 : TYPE_START_MS);
+    const cps = fast ? CPS_FAST : CPS;
+    const start = performance.now() + (fast ? 40 : TYPE_START_MS);
     const tick = (now: number) => {
       const n = Math.max(0, Math.min(total, Math.floor(((now - start) / 1000) * cps)));
       setTyped(n);
@@ -580,7 +663,7 @@ function Bubble({
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [line, total, reduceMotion]);
+  }, [id, text, fast, total, reduceMotion]);
 
   const done = typed >= total;
   useEffect(() => {
@@ -603,7 +686,7 @@ function Bubble({
       <div
         ref={innerRef}
         className="hb-bubble-inner"
-        style={line.width ? { maxWidth: line.width } : undefined}
+        style={maxWidth ? { maxWidth } : undefined}
       >
         {line.who && (
           <div className="hb-who">

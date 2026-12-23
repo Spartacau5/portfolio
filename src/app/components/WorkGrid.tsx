@@ -8,11 +8,12 @@ import CatAnimation from './CatAnimation';
 import { ZoomInfoLogoLoop } from './ZoomInfoLogoLoop';
 import { TashviLogoLoop } from './TashviLogoLoop';
 import { ArriveLogoMarquee } from './ArriveLogoMarquee';
+import '../styles/story.css';
 import { KalshiCover } from './KalshiCover';
-import { MeritonCover } from './MeritonCover';
+import { MeritonCard } from '../work/meriton/Cover';
 import { StandardCharteredCover } from './StandardCharteredCover';
 import { analytics } from './GoogleAnalytics';
-import { SHOW_TASHVI, SHOW_CLIENT_WORK } from '../lib/flags';
+import { SHOW_TASHVI, SHOW_CLIENT_WORK, SHOW_STORIES } from '../lib/flags';
 import { CARD_LINES, CARD_DELAY_MS, SITE_LINES, MORE_LINES } from '../lib/buddyLines';
 import { ExpandableChip, type ExpandableChipHandle } from './ExpandableChip';
 import { ChipTrail, type ChipTrailHandle } from './ChipTrail';
@@ -21,6 +22,8 @@ import { ScrollReveal } from './ScrollReveal';
 // V4 landing (WORK). Case-study cards: squared gradient cover with the
 // project title / subtitle / tag always visible below it.
 const GRADIENTS = {
+  kalshi: '#00D395',
+  meriton: 'linear-gradient(180deg, #FFD3BD 0%, #FFF5EE 100%)',
   zoominfo: 'linear-gradient(180deg, #BFF0FF 0%, #EBEFF9 100%)',
   arrive: 'linear-gradient(180deg, #FFCEFE 0%, #FFF0FF 100%)',
   tashvi: 'linear-gradient(180deg, #F8EDC7 0%, #EDF9EE 100%)',
@@ -121,7 +124,7 @@ function Meta({ title, sub, tag }: { title: string; sub: string; tag: string }) 
 
 export function WorkGrid() {
   const afterDesignerTrail = useRef<ChipTrailHandle>(null);
-  const afterBrooklynTrail = useRef<ChipTrailHandle>(null);
+  const afterCityTrail = useRef<ChipTrailHandle>(null);
   const designerChip = useRef<ExpandableChipHandle>(null);
 
   useEffect(() => {
@@ -158,7 +161,7 @@ export function WorkGrid() {
           I&apos;m a
           <ExpandableChip
             ref={designerChip}
-            label="Product Designer"
+            label="Design Engineer"
             icon="❁"
             expandedText=" turning complex problems into products people can actually use."
             expandedTextMobile=" turning complex problems into usable products."
@@ -168,20 +171,20 @@ export function WorkGrid() {
           <ChipTrail ref={afterDesignerTrail}>
             based in
             <ExpandableChip
-              label="Brooklyn, New York"
+              label="New York City"
               icon="🗽"
               iconMono
               expandedText=" Go Knicks! ♕"
               endSymbol=""
-              onTrailBounce={(phase) => afterBrooklynTrail.current?.bounce(phase)}
+              onTrailBounce={(phase) => afterCityTrail.current?.bounce(phase)}
             />
-            <ChipTrail ref={afterBrooklynTrail} className="wg-chip-trail--status">
+            <ChipTrail ref={afterCityTrail} className="wg-chip-trail--status">
               <AvailabilityStatus />
             </ChipTrail>
           </ChipTrail>
         </motion.p>
         <motion.p className="wg-tagline" variants={introItem}>
-          I design and build AI-powered experiences for complex enterprise workflows.
+          I scope, design and build AI-powered products for complex enterprise workflows.
         </motion.p>
       </motion.header>
 
@@ -191,49 +194,53 @@ export function WorkGrid() {
           <CatAnimation />
         </div>
         <div className="wg-grid">
-        {SHOW_CLIENT_WORK && (
+        {SHOW_STORIES && (
         <>
-        {/* Kalshi: case study not yet written, title line is placeholder */}
         <ScrollReveal as="article" className="wg-card" delay={0}>
-          <div
-            className="wg-cover"
-            style={{ background: '#00D395', cursor: 'default' }}
-            data-cursor-label="Locked — case study in progress"
-          data-buddy={CARD_LINES.kalshi}
-          data-buddy-delay={CARD_DELAY_MS}
+          <Link
+            href="/work/kalshi"
+            className="wg-cover wg-cover--story"
+            style={{ background: GRADIENTS.kalshi }}
+            data-cursor-label="View Case Study"
+            data-buddy={CARD_LINES.kalshi}
+            data-buddy-delay={CARD_DELAY_MS}
+            aria-label="Kalshi case study"
+            onClick={() => analytics.trackCaseStudyView('Kalshi')}
           >
             <KalshiCover />
-          </div>
+          </Link>
           <Meta
             title="Kalshi"
-            sub="Case study in progress."
+            sub="Won a six-figure contract by designing an agentic platform built to run a payments inbox for a multibillion-dollar business across Gmail, Ramp, and Slack."
             tag="Design Engineering"
           />
         </ScrollReveal>
 
-        {/* Meriton: case study not yet written, title line is placeholder */}
         <ScrollReveal as="article" className="wg-card" delay={0.06}>
-          <div
-            className="wg-cover"
-            style={{ background: '#FFFFFF', border: 'none', cursor: 'default' }}
-            data-cursor-label="Locked — case study in progress"
-          data-buddy={CARD_LINES.meriton}
-          data-buddy-delay={CARD_DELAY_MS}
+          <Link
+            href="/work/meriton"
+            className="wg-cover wg-cover--story"
+            style={{ background: GRADIENTS.meriton }}
+            data-cursor-label="View Case Study"
+            data-buddy={CARD_LINES.meriton}
+            data-buddy-delay={CARD_DELAY_MS}
+            aria-label="Meriton case study"
+            onClick={() => analytics.trackCaseStudyView('Meriton')}
           >
-            <MeritonCover />
-            {/* The card's usual faint edge, on top so it sits over both white and orange. */}
-            <span
-              aria-hidden="true"
-              style={{ position: 'absolute', inset: 0, border: '1px solid rgba(0, 0, 0, 0.05)', pointerEvents: 'none' }}
-            />
-          </div>
+            <div className="st-cover st--meriton"><MeritonCard /></div>
+          </Link>
           <Meta
             title="Meriton"
-            sub="Case study in progress."
+            sub="Designed a platform for six AI agents working together inside MS Teams, built to check and reconcile thousands of invoices for a billion-dollar HVAC network."
             tag="Design Engineering"
           />
         </ScrollReveal>
 
+        </>
+        )}
+
+        {SHOW_CLIENT_WORK && (
+        <>
         {/* Standard Chartered: case study not yet written, title line is placeholder */}
         <ScrollReveal as="article" className="wg-card" delay={0}>
           <div
@@ -338,20 +345,8 @@ export function WorkGrid() {
             onClick={() => analytics.trackCaseStudyView('Johnson & Johnson')}
           >
             <div className="wg-jnj-stack">
-              <Image
-                src="/images/jnj-report.png"
-                alt="J&J Health for Humanity Report"
-                width={880}
-                height={720}
-                className="wg-jnj-back"
-              />
-              <Image
-                src="/images/jnj-dei.png"
-                alt="J&J Diversity, Equity & Inclusion Impact Review"
-                width={840}
-                height={620}
-                className="wg-jnj-front"
-              />
+              <Image src="/images/jnj-card-menu.webp" alt="J&J Health for Humanity Report, with the reporting menu open" width={411} height={383} className="wg-jnj-back" />
+              <Image src="/images/jnj-card-homepage.webp" alt="J&J Diversity, Equity & Inclusion Impact Review" width={735} height={594} className="wg-jnj-front" />
             </div>
           </Link>
           <Meta
@@ -375,10 +370,10 @@ export function WorkGrid() {
             onClick={() => analytics.trackCaseStudyView('HYPEX')}
           >
             <Image
-              src="/images/hypex-mockup.png"
+              src="/images/hypex-card.png"
               alt="HYPEX"
-              width={500}
-              height={400}
+              width={960}
+              height={567}
               className="wg-cover-img wg-cover-img--hypex"
             />
           </Link>
