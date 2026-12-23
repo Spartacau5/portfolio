@@ -1,413 +1,128 @@
-'use client';
-
-import { useState } from 'react';
+import '@/app/styles/kalshi.css';
+import '@/app/styles/story-past.css';
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import Image from 'next/image';
-import { useScrollDepthTracking, useTimeOnPage } from '@/app/hooks/useAnalytics';
-import { WhatArriveDoes } from './WhatArriveDoes';
-import { ArriveHero } from './ArriveHero';
-import { VisionWalkthrough } from './VisionWalkthrough';
-import { SignalSynthesis } from './SignalSynthesis';
-import { SalesWorkshop, SalesLeadershipWorkshop } from './SalesWorkshop';
-import { Synthesis } from './Synthesis';
-import { VisionReactions } from './VisionReactions';
-import { PreviewModal, type PreviewContent } from './PreviewModal';
-import { CaseStudyNav, type CaseStudyNavItem } from '@/app/components/CaseStudyNav';
-import { Lightbox, useLightbox } from '@/app/components/Lightbox';
-import { ScrollToTopButton } from '@/app/components/ScrollToTopButton';
-import { CASE_LINES, CASE_DELAY_MS } from '@/app/lib/buddyLines';
+import { Chapter, Film, Step, Steps, Story } from '@/app/components/story/Story';
+import { Term } from '@/app/components/story/Term';
+import { ARRIVE_TERMS as TERMS } from '@/app/lib/buddyLines';
+import { Board, Grades, Hero, Threads } from './Scenes';
 
-// One Process step. Always expanded: numbered header, then its content.
-function ProcessStep({
-    id,
-    num,
-    title,
-    children,
-}: {
-    id: string;
-    num: number;
-    title: React.ReactNode;
-    children: React.ReactNode;
-}) {
-    return (
-        <div id={id} className="arrive-cs-accordion-item is-open">
-            <div className="arrive-cs-accordion-summary arrive-cs-accordion-summary--static">
-                <span className="arrive-cs-accordion-num">{num}</span>
-                <span className="arrive-cs-accordion-title">{title}</span>
-            </div>
-            <div className="arrive-cs-accordion-content">{children}</div>
-        </div>
-    );
-}
+const description = 'How customer interviews and three workshops turned two regional plans into one two-year roadmap for Arrive.';
 
-// Process step ids, in order — shared by the steps and the nav's sub-items.
-const PROCESS_STEPS = [
-    { id: 'process-initial', label: 'Initial Concept' },
-    { id: 'process-product', label: 'Kickoff with Product' },
-    { id: 'process-product-again', label: 'Workshop #1: Product (again)' },
-    { id: 'process-sales', label: 'Workshop #2: Sales' },
-    { id: 'process-sales-leadership', label: 'Workshop #3: Sales Leadership' },
-    { id: 'process-synthesis', label: 'Synthesis' },
-];
+export const metadata: Metadata = {
+    title: 'Arrive | Arpit Ahluwalia',
+    description,
+    openGraph: { title: 'Arrive | Arpit Ahluwalia', description },
+};
 
-// Solution flow steps — ids live on the VisionWalkthrough step blocks.
-const SOLUTION_STEPS = [
-    { id: 'solution-browse', label: 'Browse' },
-    { id: 'solution-onboard', label: 'Onboard' },
-    { id: 'solution-configure', label: 'Configure' },
-    { id: 'solution-analyze', label: 'Analyze' },
-];
-
-const NAV_ITEMS: CaseStudyNavItem[] = [
-    { id: 'overview', label: 'Overview' },
-    { id: 'problem', label: 'Problem' },
-    { id: 'strategy', label: 'Strategy' },
-    { id: 'process', label: 'Process', children: PROCESS_STEPS },
-    { id: 'solution', label: 'Solution', children: SOLUTION_STEPS },
-    { id: 'impact', label: 'Impact' },
-];
+const SCREEN: [number, number] = [1144, 804];
 
 export default function ArrivePage() {
-    // Analytics tracking
-    useScrollDepthTracking();
-    useTimeOnPage();
-
-    // Preview modal state — null when closed.
-    const [preview, setPreview] = useState<PreviewContent | null>(null);
-
-    // Click-to-enlarge image lightbox.
-    const { lightboxSrc, lightboxGallery, openLightbox, closeLightbox } = useLightbox();
-
     return (
-        <>
-        <div className="case-study-page arrive-cs">
-            {/* Spacer for fixed header */}
-            <div className="h-24"></div>
-
-            {/* Hero — fills the screen on load, shrinks into place on scroll */}
-            <ArriveHero />
-
-            {/* Sticky section nav — reveals once the hero docks (see CSS). */}
-            <CaseStudyNav items={NAV_ITEMS} />
-
-            {/* Intro */}
-            <section className="arrive-cs-intro">
-                {/* Section header — eyebrow tag + title */}
-                <header className="arrive-cs-header">
-                    <p className="arrive-cs-eyebrow">Craft X Arrive &bull; Contract</p>
-                    <h1 className="arrive-cs-heading">The future of mobility solutions</h1>
-                </header>
-
-                <p className="arrive-cs-lead">
-                    How I turned fragmented divisional goals into one shared 2-year B2B roadmap for a
-                    global mobility platform across 90+ countries.
+        <Story
+            theme="arrive"
+            facts={[
+                ['Role', ['UX researcher and strategist']],
+                ['Timeline', ['July to December 2025']],
+                ['With', [<><Term key="craft" info={TERMS.craft}>Craft</Term>, for Arrive</>]],
+                ['Result', [<><strong>One roadmap</strong> for the US and EU</>]],
+            ]}
+        >
+            <Hero />
+            <Chapter lead title="Helping Arrive agree on what to build next">
+                <p>
+                    <Term info={TERMS.arrive}>Arrive</Term> is the company behind parking apps like EasyPark, ParkMobile
+                    and RingGo, in more than 90 countries. It grew by buying six companies in four years, so its US and EU
+                    teams each had their own plan.
                 </p>
+                <p>
+                    They brought in Craft, the agency I was contracting with, to work out where their{' '}
+                    <Term info={TERMS.business}>business product</Term> should go next.
+                </p>
+                <p>
+                    I interviewed 25+ customers and ran three workshops with product, sales and leadership.{' '}
+                    <strong>Together, we turned all of it into one two-year roadmap.</strong>
+                </p>
+            </Chapter>
 
-                {/* Project meta — Role / Timeline / Team / Skills */}
-                <div className="arrive-cs-info">
-                    <div className="arrive-cs-info-block">
-                        <span className="arrive-cs-info-label">ROLE</span>
-                        <p className="arrive-cs-info-value">UX Researcher &amp; Strategist</p>
-                    </div>
-                    <div className="arrive-cs-info-block">
-                        <span className="arrive-cs-info-label">TIMELINE</span>
-                        <p className="arrive-cs-info-value">July – Dec 2025</p>
-                    </div>
-                    <div className="arrive-cs-info-block">
-                        <span className="arrive-cs-info-label">TEAM</span>
-                        <p className="arrive-cs-info-value">2 Researchers, 2 Designers</p>
-                    </div>
-                    <div className="arrive-cs-info-block">
-                        <span className="arrive-cs-info-label">SKILLS</span>
-                        <p className="arrive-cs-info-value">
-                            User Research, Strategy, Interviewing, Workshop Facilitation
-                        </p>
-                    </div>
-                    <div className="arrive-cs-info-block arrive-cs-info-block--wide">
-                        <span className="arrive-cs-info-label">MY CONTRIBUTION</span>
-                        <p className="arrive-cs-info-value">
-                            Led research synthesis and facilitated three workshops with senior
-                            stakeholders. Two designers (Kieran, Bri) built the vision prototype from my
-                            flow-by-flow recommendations.
-                        </p>
-                    </div>
-                </div>
-            </section>
+            <Chapter title="First, I asked them to grade their own product">
+                <p>
+                    Before we talked about the future, I asked seven people on the product team to give their platform a
+                    letter grade. Nobody gave it an A or a B. One person gave it an F.
+                </p>
+                <p>
+                    <strong>The average was a D+.</strong> So everyone agreed it had to change. They just didn&apos;t agree
+                    on how.
+                </p>
+            </Chapter>
+            <Grades />
 
-            {/* What Arrive does / What you see — animated capability card */}
-            <section className="arrive-cs-section arrive-cs-section--card">
-                <WhatArriveDoes />
-            </section>
+            <Chapter title="Three workshops kept landing on the same ideas">
+                <p>
+                    I&apos;d already spent months talking to drivers, dispatchers and the admins who manage parking for a
+                    company, for <Link href="/work/fleet-management">another Arrive project</Link>. I turned that into a
+                    first version of the vision, and took it to each team to pull apart.
+                </p>
+                <p>
+                    Product, sales and leadership care about very different things.{' '}
+                    <strong>Still, every idea here came up in at least two of the three.</strong>
+                </p>
+            </Chapter>
+            <Threads />
 
-            {/* Biz Context */}
-            <section id="overview" className="arrive-cs-block arrive-cs-block--no-divider">
-                <h2 className="arrive-cs-block-label">Context</h2>
-                <div className="arrive-cs-block-body">
-                    <p className="arrive-cs-block-text">
-                        Arrive (formerly EasyPark Group) is a global mobility platform across 90+
-                        countries and 20,000+ cities — the parent of EasyPark, ParkMobile, Flowbird,
-                        RingGo, and Parkopedia, assembled by{' '}
-                        <button
-                            type="button"
-                            className="content-link arrive-cs-inline-link"
-                            onClick={() =>
-                                setPreview({
-                                    type: 'browser',
-                                    url: 'https://arrive.com/en/about/about-us#brands',
-                                })
-                            }
-                        >
-                            acquiring six major mobility companies
-                            <svg className="content-link-arrow" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3.5 2.5H9.5V8.5M9.5 2.5L2.5 9.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
-                        </button>{' '}
-                        in just four years.
-                    </p>
-                </div>
-            </section>
+            <Chapter title="Agreeing on ideas is easy. Choosing is harder">
+                <p>
+                    I gave sales ten ideas and asked them to decide what we must have, and what could wait. Then I took
+                    their board to sales leaders in North America and Europe, and asked what they&apos;d change.
+                </p>
+                <p>
+                    EV charging moved up, because in Europe it&apos;s expected. Parking limits came off, until we&apos;d
+                    asked more customers. <strong>That gave both regions one list.</strong>
+                </p>
+            </Chapter>
+            <Board />
 
-            {/* The Problem */}
-            <section id="problem" className="arrive-cs-block">
-                <h2 className="arrive-cs-block-label">Problem</h2>
-                <div className="arrive-cs-block-body">
-                    <p className="arrive-cs-block-text">
-                        That speed left the org fragmented — companies, sectors, and markets pulling
-                        in different directions, with no clear roadmap for where B2B was heading. They
-                        had the technology and the market. What they lacked was a product practice:
-                        the feedback loops, rapid research, and design-led discovery that turn a hunch
-                        into the right bet. Arrive brought in{' '}
-                        <a
-                            href="https://www.madebycraft.co"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="content-link"
-                        >
-                            Craft
-                            <svg className="content-link-arrow" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3.5 2.5H9.5V8.5M9.5 2.5L2.5 9.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
-                        </a>{' '}
-                        (the agency I was contracting with as a UX researcher) to pressure-test where
-                        B2B should go — and that&apos;s where I came in.
-                    </p>
-                </div>
-            </section>
+            <Chapter part title="A roadmap you can click through">
+                <p>
+                    We turned that list into a prototype, so every team could look at the same thing and react to it. It
+                    follows a company from finding a plan to saving money on it.
+                </p>
+                <p>
+                    I planned the flow and wrote the recommendations for each step. Kieran and Bri, the designers on our
+                    team, designed the final screens.
+                </p>
+            </Chapter>
+            <Steps>
+                <Step n={1} title="Browse: find the right plan" note="It suggests a plan based on your size and industry, and makes the prices easy to compare.">
+                    <Film later size={SCREEN} src="/images/arrive/browse" label="ParkMobile for Business: comparing three plans and creating an account" />
+                </Step>
+                <Step n={2} title="Onboard: set it up yourself" note="Add drivers from a file, connect the expense tool you already use, and you’re ready to go.">
+                    <Film later size={SCREEN} src="/images/arrive/onboard" label="Setting up an account: uploading drivers, connecting SAP Concur and choosing parking rules" />
+                </Step>
+                <Step n={3} title="Configure: go beyond parking" note="One card for parking, fuel and car washes, with a spending limit for each driver.">
+                    <Film later size={SCREEN} src="/images/arrive/configure" label="Issuing mobility cards to drivers from the dashboard, then looking at telematics" />
+                </Step>
+                <Step n={4} title="Analyze: know what to do next" note="It points out unusual parking and avoidable fines, then suggests how to fix them.">
+                    <Film later size={SCREEN} src="/images/arrive/analyze" label="Reports that show spending, unusual parking patterns and fines that could be avoided" />
+                </Step>
+            </Steps>
 
-            {/* Strategy */}
-            <section id="strategy" className="arrive-cs-block">
-                <h2 className="arrive-cs-block-label">Strategy</h2>
-                <div className="arrive-cs-block-body">
-                    {/* Methodology — two kinds of signal converging into one strategy */}
-                    <figure className="arrive-cs-method">
-                        <h3 className="arrive-cs-method-title">
-                            Combine internal insights with external signals.
-                        </h3>
-                        <SignalSynthesis />
-                    </figure>
-                    <p className="arrive-cs-block-text">
-                        The vision was only credible if it triangulated two kinds of truth: what
-                        customers do, and what the people closest to them know. I gathered both, then
-                        distilled them into one picture the whole org could react to. Across the US and
-                        EU, I ran three structured workshops to build, pressure-test, and refine
-                        Arrive&apos;s 2-year vision — aligning on success criteria and prioritizing what
-                        delivers the most customer and business value.
-                    </p>
-                </div>
-            </section>
-
-            {/* Process */}
-            <section id="process" className="arrive-cs-block">
-                <h2 className="arrive-cs-block-label">Process</h2>
-                <div className="arrive-cs-block-body arrive-cs-accordion">
-                    <ProcessStep id="process-initial" num={1} title="Initial Concept">
-                            <p className="arrive-cs-block-text">
-                                As part of my engagement with Arrive, I&apos;d spent months researching
-                                for another project which led me to talk with drivers, dispatchers, and
-                                B2B admins — the three personas Arrive wishes to serve.{' '}
-                                <Link href="/work/fleet-management" className="content-link">
-                                    (You can check out that work here)
-                                    <svg className="content-link-arrow" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3.5 2.5H9.5V8.5M9.5 2.5L2.5 9.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
-                                </Link>
-                                .
-                            </p>
-                            <p className="arrive-cs-block-text">
-                                I designed the initial end-to-end flow for the vision, highlighting the
-                                decision-making moments that guide prospects toward the right product:
-                            </p>
-                            <p className="arrive-cs-block-text">
-                                <strong>Browse → Onboard → Analyze → Configure</strong>
-                            </p>
-                            <div className="arrive-cs-flow-videos">
-                                {[
-                                    { label: 'Browse', src: '/images/vision-flow-browse.mp4' },
-                                    { label: 'Onboard', src: '/images/vision-flow-onboard.mp4' },
-                                    { label: 'Analyze', src: '/images/vision-flow-analyze.mp4' },
-                                    { label: 'Configure', src: '/images/vision-flow-configure.mp4' },
-                                ].map((v) => (
-                                    <figure className="arrive-cs-flow-video" key={v.label}>
-                                        <video src={v.src} autoPlay muted loop playsInline />
-                                        <figcaption>{v.label}</figcaption>
-                                    </figure>
-                                ))}
-                            </div>
-                    </ProcessStep>
-
-                    <ProcessStep id="process-product" num={2} title="Kickoff with Product">
-                            <p className="arrive-cs-block-text">
-                                Worked with product managers to stress test the vision against what was
-                                technically feasible and where the roadmap was already heading,
-                                surfacing the bets worth making first.
-                            </p>
-                            <p className="arrive-cs-figure-caption">
-                                Before we started, I asked Arrive&apos;s product team to grade their
-                                existing B2B platform
-                            </p>
-                            <div className="arrive-cs-block-figure">
-                                <Image
-                                    src="/images/grade-platform-before.png"
-                                    alt="Senior product leadership grading the platform"
-                                    width={2112}
-                                    height={895}
-                                    className="arrive-cs-block-figure-img"
-                                    style={{ cursor: 'zoom-in' }}
-                                    onClick={() => openLightbox('/images/grade-platform-before.png')}
-                                />
-                            </div>
-                            <p className="arrive-cs-block-text">
-                                I then divided up each product manager to take part of their domain and
-                                write stickies identifying gaps, opportunities, and enhancements across
-                                the in-progress story.
-                            </p>
-                            <div className="arrive-cs-block-figure">
-                                <Image
-                                    src="/images/story-so-far-votes.png"
-                                    alt="Product managers' stickies identifying gaps, opportunities, and enhancements across the in-progress story"
-                                    width={7835}
-                                    height={3858}
-                                    className="arrive-cs-block-figure-img"
-                                    style={{ cursor: 'zoom-in' }}
-                                    onClick={() => openLightbox('/images/story-so-far-votes.png')}
-                                />
-                            </div>
-                            <p className="arrive-cs-block-text">
-                                I then facilitated a Mellow 4&apos;s (Crazy 8&apos;s would be too much
-                                in the timeframe we had) exercise to help the product team articulate
-                                their chosen part of the story. I reinforced that the goal is to focus
-                                on <strong>what</strong> is included, not <strong>how</strong> it is
-                                included (e.g., the layout of the sketches don&apos;t matter nearly as
-                                much as what you decide to show within the sketch itself).
-                            </p>
-                            <div className="arrive-cs-block-figure">
-                                <Image
-                                    src="/images/mellow-4s.webp"
-                                    alt="Mellow 4's sketching exercise with the product team"
-                                    width={13156}
-                                    height={7348}
-                                    className="arrive-cs-block-figure-img"
-                                    style={{ cursor: 'zoom-in' }}
-                                    onClick={() => openLightbox('/images/mellow-4s.webp')}
-                                />
-                            </div>
-                            <p className="arrive-cs-block-text">
-                                We then spent time as a team hearing out the ideas and discussing which
-                                ones to focus on as we iterate and polish the vision.
-                            </p>
-                    </ProcessStep>
-
-                    <ProcessStep id="process-product-again" num={3} title="Workshop #1: Product (again)">
-                            <p className="arrive-cs-block-text">
-                                Design team worked on developing a high-fidelity vision and we
-                                reconvened with the product team to get feedback through another
-                                workshop which I led. The goal was to understand:
-                            </p>
-                            <ul className="arrive-cs-block-list">
-                                <li>What feels most valuable from a customer perspective</li>
-                                <li>What might not land as intended</li>
-                                <li>What opportunities stand out</li>
-                            </ul>
-                            <figure className="arrive-cs-block-figure arrive-cs-figma">
-                                <iframe
-                                    src="https://embed.figma.com/design/iI0FkkDfReJGaEVDbXDbZA/Craft---My-Work?node-id=6-60613&viewport=0,36055,0.11&embed-host=share"
-                                    title="High-fidelity vision walkthrough — scroll through the full Figma frame"
-                                    className="arrive-cs-figma-frame"
-                                    allowFullScreen
-                                />
-                                <figcaption className="arrive-cs-pdf-caption">
-                                    Figma 101: Try holding CTRL (Windows) or CMD (Mac) and + or - to zoom in/out. Hold Space and Click to move around the frame.
-                                </figcaption>
-                            </figure>
-                    </ProcessStep>
-
-                    <ProcessStep id="process-sales" num={4} title="Workshop #2: Sales">
-                        <SalesWorkshop />
-                    </ProcessStep>
-
-                    <ProcessStep id="process-sales-leadership" num={5} title="Workshop #3: Sales Leadership">
-                        <SalesLeadershipWorkshop />
-                    </ProcessStep>
-
-                    <ProcessStep id="process-synthesis" num={6} title="Synthesis">
-                        <div data-buddy={CASE_LINES.arriveFavorite} data-buddy-delay={CASE_DELAY_MS}>
-                            <Synthesis />
-                        </div>
-                    </ProcessStep>
-                </div>
-            </section>
-
-            {/* Solution */}
-            <section id="solution" className="arrive-cs-block arrive-cs-outcomes">
-                <h2 className="arrive-cs-block-label">Solution</h2>
-                <div className="arrive-cs-block-body">
-                    <p className="arrive-cs-block-text">
-                        One shared 2-year B2B vision — clear enough to win new business and retain
-                        existing accounts, and aligned enough that Product, Sales, and Leadership all
-                        got excited about building it. Kieran and Bri (our designers) designed the
-                        final vision prototype taking my flow-by-flow recommendations. Here&apos;s
-                        where it landed:
-                    </p>
-                </div>
-            </section>
-
-            {/* Vision walkthrough — numbered steps with animated timelines */}
-            <VisionWalkthrough />
-
-            {/* Impact */}
-            <section id="impact" className="arrive-cs-block arrive-cs-impact">
-                <h2 className="arrive-cs-block-label">Impact</h2>
-                <div className="arrive-cs-block-body">
-                    <p className="arrive-cs-block-text">
-                        Over six months the work earned Craft long-term business with Arrive — and
-                        nudged a tech-led org toward a product-led one built on research, feedback
-                        loops, and iterative sprints. The clearest signal: when the same product
-                        leaders re-graded the platform after seeing the vision, the average jumped from
-                        a <strong className="scroll-grade-from">D+</strong> to an <strong className="scroll-grade-to">A&minus;</strong>.
-                    </p>
-                    <div className="arrive-cs-block-figure" data-buddy={CASE_LINES.arriveStat} data-buddy-delay={CASE_DELAY_MS}>
-                        <Image
-                            src="/images/grade-platform-after.png"
-                            alt="Senior product leadership grading the vision"
-                            width={2112}
-                            height={895}
-                            className="arrive-cs-block-figure-img"
-                            style={{ cursor: 'zoom-in' }}
-                            onClick={() => openLightbox('/images/grade-platform-after.png')}
-                        />
-                    </div>
-
-                    {/* Internal reactions when the B2B vision was shared */}
-                    <VisionReactions />
-                </div>
-            </section>
-
-            {/* Bottom Navigation */}
-            <div className="case-study-bottom-nav">
-                <ScrollToTopButton />
-            </div>
-
-        </div>
-
-        {/* Media preview modal (browser / image / video) */}
-        <PreviewModal content={preview} onClose={() => setPreview(null)} />
-
-        {/* Click-to-enlarge image lightbox */}
-        <Lightbox src={lightboxSrc} gallery={lightboxGallery} onClose={closeLightbox} />
-        </>
+            <Chapter title="From a D+ to an A−">
+                <p>
+                    At the end, I asked the same seven people one more question: if we build all of this, what grade would
+                    you give it? <strong>The average went from a D+ to an A−.</strong>
+                </p>
+                <p>
+                    I put everything into <a href="/Participant-One-Pager.pdf" target="_blank" rel="noreferrer">one
+                    document</a> and shared it with the whole company, so every team could see their ideas in it. The
+                    project also turned into long-term work between Craft and Arrive.
+                </p>
+                <p>
+                    I learned that my job wasn&apos;t to bring the answer. <strong>It was to get everyone looking at the
+                    same picture.</strong>
+                </p>
+            </Chapter>
+            <Grades after />
+        </Story>
     );
 }

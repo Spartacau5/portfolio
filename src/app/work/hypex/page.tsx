@@ -1,5 +1,6 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useScrollAnimation, fadeInUp } from '@/app/hooks/useScrollAnimation';
@@ -7,23 +8,16 @@ import { useScrollDepthTracking, useTimeOnPage } from '@/app/hooks/useAnalytics'
 import { analytics } from '@/app/components/GoogleAnalytics';
 import { Lightbox, useLightbox } from '@/app/components/Lightbox';
 import { ScrollToTopButton } from '@/app/components/ScrollToTopButton';
-import { CaseStudyNav, type CaseStudyNavItem } from '@/app/components/CaseStudyNav';
+import { CaseFacts } from '@/app/components/CaseFacts';
 import { useLenis } from 'lenis/react';
 import { HEADER_SCROLL_OFFSET, scrollToTarget } from '@/app/lib/lenisScroll';
 import { CASE_LINES, CASE_DELAY_MS } from '@/app/lib/buddyLines';
 
-const NAV_ITEMS: CaseStudyNavItem[] = [
-    { id: 'challenge-section', label: 'Challenge' },
-    { id: 'moodboard', label: 'Moodboard' },
-    {
-        id: 'wireframing',
-        label: 'Wireframing',
-        children: [
-            { id: 'lowfi', label: 'Low-Fidelity' },
-            { id: 'highfi', label: 'High Fidelity v1' },
-            { id: 'final-version', label: 'Final Version' },
-        ],
-    },
+const FACTS: [string, ReactNode[]][] = [
+    ['Role', ['UI Designer']],
+    ['Timeline', ['Sept 2021 - Feb 2022']],
+    ['Team', ['Yin Chang, Founder']],
+    ['Tools', ['Figma', 'Photoshop', 'After Effects', 'Blender']],
 ];
 
 export default function HypexPage() {
@@ -48,12 +42,12 @@ export default function HypexPage() {
     const wireframeAnim = useScrollAnimation();
 
     return (
-        <div className="case-study-page">
+        <div className="case-study-page has-facts">
             {/* Spacer for fixed header */}
             <div className="h-24"></div>
 
-            {/* Sticky section nav */}
-            <CaseStudyNav items={NAV_ITEMS} />
+            {/* The facts, beside the page on wide screens */}
+            <CaseFacts facts={FACTS} />
 
             {/* Hero Section */}
             <section className="case-study-hero">

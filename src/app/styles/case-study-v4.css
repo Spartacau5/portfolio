@@ -316,6 +316,18 @@
   font-weight: 500;
 }
 
+/* ---- Facts beside the page (J&J, HYPEX), matching the story case studies ---- */
+.cs-facts { display: none; }
+@media (min-width: 1201px) {
+  .cs-facts { position: fixed; top: 112px; left: max(clamp(16px, 3vw, 40px), calc(50vw - 740px + clamp(16px, 3vw, 40px))); z-index: 40; display: grid; gap: 22px; width: 168px; margin: 0; font-family: 'Geist', Arial, sans-serif; font-size: 14px; line-height: 1.45; text-align: left; }
+  .cs-facts dt { color: #6b757f; }
+  .cs-facts dd { margin: 0; color: #111; }
+  .cs-facts dd + dd { margin-top: 4px; }
+  .cs-facts a { color: inherit; text-decoration: underline; text-decoration-color: #8b95a0; text-underline-offset: 4px; }
+  .has-facts .case-study-meta { display: none; }
+  .has-facts .case-study-meta-section { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* ---- Bottom nav ---- */
 .case-study-page .case-study-bottom-nav {
   border-top: none;

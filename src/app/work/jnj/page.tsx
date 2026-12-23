@@ -1,29 +1,20 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useScrollAnimation, fadeInUp } from '@/app/hooks/useScrollAnimation';
 import { useScrollDepthTracking, useTimeOnPage } from '@/app/hooks/useAnalytics';
 import { Lightbox, useLightbox } from '@/app/components/Lightbox';
 import { ScrollToTopButton } from '@/app/components/ScrollToTopButton';
-import { CaseStudyNav, type CaseStudyNavItem } from '@/app/components/CaseStudyNav';
+import { CaseFacts } from '@/app/components/CaseFacts';
 import { CASE_LINES, CASE_DELAY_MS } from '@/app/lib/buddyLines';
 
-const NAV_ITEMS: CaseStudyNavItem[] = [
-    {
-        id: 'process',
-        label: 'Process',
-        children: [
-            { id: 'site-review', label: '2020 Site Review' },
-            { id: 'areas-of-improvement', label: 'Areas of Improvements' },
-            { id: 'competitive-research', label: 'Competitive Research' },
-            { id: 'key-takeaways', label: 'Key Takeaways' },
-        ],
-    },
-    { id: 'audiences', label: 'Understanding our Audiences' },
-    { id: 'ia', label: 'Information Architecture' },
-    { id: 'wireframing', label: 'Wireframing' },
-    { id: 'takeaways', label: 'Takeaways' },
+const FACTS: [string, ReactNode[]][] = [
+    ['Role', ['UI Designer', 'Communication Designer']],
+    ['Timeline', ['Oct 2021 - Feb 2022']],
+    ['Team', [<a key="lead" href="https://www.linkedin.com/in/christopher-holewski-06745b59/" target="_blank" rel="noopener noreferrer">Christopher Holewski</a>, 'Design Lead']],
+    ['Tools', ['Adobe XD']],
 ];
 
 export default function JnJPage() {
@@ -42,12 +33,12 @@ export default function JnJPage() {
     const takeawaysAnim = useScrollAnimation();
 
     return (
-        <div className="case-study-page">
+        <div className="case-study-page has-facts">
             {/* Spacer for fixed header */}
             <div className="h-24"></div>
 
-            {/* Sticky section nav */}
-            <CaseStudyNav items={NAV_ITEMS} />
+            {/* The facts, beside the page on wide screens */}
+            <CaseFacts facts={FACTS} />
 
             {/* Hero Section */}
             <section className="case-study-hero">

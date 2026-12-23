@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect, useCallback } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import CatAnimation from './CatAnimation';
@@ -10,6 +11,7 @@ import { TashviLogoLoop } from './TashviLogoLoop';
 import { ArriveLogoMarquee } from './ArriveLogoMarquee';
 import '../styles/story.css';
 import { KalshiCover } from './KalshiCover';
+import { openStory } from './story/openStory';
 import { MeritonCard } from '../work/meriton/Cover';
 import { StandardCharteredCover } from './StandardCharteredCover';
 import { analytics } from './GoogleAnalytics';
@@ -123,6 +125,7 @@ function Meta({ title, sub, tag }: { title: string; sub: string; tag: string }) 
 }
 
 export function WorkGrid() {
+  const router = useRouter();
   const afterDesignerTrail = useRef<ChipTrailHandle>(null);
   const afterCityTrail = useRef<ChipTrailHandle>(null);
   const designerChip = useRef<ExpandableChipHandle>(null);
@@ -205,7 +208,10 @@ export function WorkGrid() {
             data-buddy={CARD_LINES.kalshi}
             data-buddy-delay={CARD_DELAY_MS}
             aria-label="Kalshi case study"
-            onClick={() => analytics.trackCaseStudyView('Kalshi')}
+            onClick={(e) => {
+              analytics.trackCaseStudyView('Kalshi');
+              openStory(e, () => router.push('/work/kalshi'));
+            }}
           >
             <KalshiCover />
           </Link>
@@ -225,7 +231,10 @@ export function WorkGrid() {
             data-buddy={CARD_LINES.meriton}
             data-buddy-delay={CARD_DELAY_MS}
             aria-label="Meriton case study"
-            onClick={() => analytics.trackCaseStudyView('Meriton')}
+            onClick={(e) => {
+              analytics.trackCaseStudyView('Meriton');
+              openStory(e, () => router.push('/work/meriton'));
+            }}
           >
             <div className="st-cover st--meriton"><MeritonCard /></div>
           </Link>

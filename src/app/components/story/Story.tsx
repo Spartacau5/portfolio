@@ -7,14 +7,17 @@ import { CASE_DELAY_MS } from '@/app/lib/buddyLines';
 import { Lightbox, useLightbox } from '../Lightbox';
 import { ScrollToTopButton } from '../ScrollToTopButton';
 import { Commentary, type Cue } from './Commentary';
+import { settleStory } from './openStory';
 import { PlayButton } from './Stage';
 
 /** The facts sit in a side column, so the story never has to stop for them. */
 export function Story({ theme, facts, children }: { theme: string; facts: [string, ReactNode[]][]; children: ReactNode }) {
     useScrollDepthTracking();
     useTimeOnPage();
+    const story = useRef<HTMLElement>(null);
+    useEffect(() => { if (story.current) settleStory(story.current); }, []);
     return (
-        <article className={`st st--${theme}`}>
+        <article ref={story} className={`st st--${theme}`}>
             <dl className="st-facts">
                 {facts.map(([name, values]) => (
                     <div key={name}><dt>{name}</dt>{values.map((v, i) => <dd key={i}>{v}</dd>)}</div>
@@ -69,8 +72,9 @@ export function Step({ n, title, note, wide, children }: { n?: number; title: st
 
 const TALK_SPEED = 0.8; // with commentary, the recording slows down enough to read and watch
 
-/** A recording of the real product. `${src}-m` is the phone cut. `later` waits to download until it's needed. With `cues`, Arpit talks it through. */
-export function Film({ src, label, say, later, cues }: { src: string; label: string; say?: string; later?: boolean; cues?: readonly Cue[] }) {
+/** A recording of the real product. `${src}-m` is the phone cut. `later` waits to download until it's needed. With `cues`, Arpit talks it through.
+ *  `size` means there's one recording for every screen, in that shape. `bleed` lets it fill the panel. */
+export function Film({ src, label, say, later, cues, size, bleed }: { src: string; label: string; say?: string; later?: boolean; cues?: readonly Cue[]; size?: [number, number]; bleed?: boolean }) {
     const ref = useRef<HTMLVideoElement>(null);
     const picture = useRef<HTMLCanvasElement>(null);
     const held = useRef(false);
@@ -81,11 +85,11 @@ export function Film({ src, label, say, later, cues }: { src: string; label: str
     useEffect(() => {
         held.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const mq = window.matchMedia('(max-width: 768px)');
-        const update = () => setClip(mq.matches ? `${src}-m` : src);
+        const update = () => setClip(mq.matches && !size ? `${src}-m` : src);
         update();
         mq.addEventListener('change', update);
         return () => mq.removeEventListener('change', update);
-    }, [src]);
+    }, [src, size]);
 
     useEffect(() => {
         const el = ref.current;
@@ -139,8 +143,8 @@ export function Film({ src, label, say, later, cues }: { src: string; label: str
     };
 
     return (
-        <div className={`st-panel st-film${cues ? ' has-talk' : ''}`} data-buddy={say} data-buddy-delay={say ? CASE_DELAY_MS : undefined}>
-            <canvas ref={picture} role="img" aria-label={label} style={clip ? { backgroundImage: `url(${clip}.webp)` } : undefined} />
+        <div className={`st-panel st-film${cues ? ' has-talk' : ''}${bleed ? ' is-bleed' : ''}`} data-buddy={say} data-buddy-delay={say ? CASE_DELAY_MS : undefined}>
+            <canvas ref={picture} role="img" aria-label={label} style={{ backgroundImage: clip && `url(${clip}.webp)`, aspectRatio: size?.join(' / ') }} />
             <video
                 ref={ref}
                 src={clip && `${clip}.mp4`}

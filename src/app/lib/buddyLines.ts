@@ -312,3 +312,23 @@ export const MERITON_TERMS = {
   sales: { say: 'They agree the deal with the supplier, sometimes over the phone. So they know things the paperwork doesn’t.' },
   limit: { say: 'A few cents of rounding isn’t worth anyone’s time. Finance decides how big a difference has to be before it’s worth a question.' },
 } satisfies Record<string, { say: string; href?: string }>;
+
+/** ZoomInfo: what he says over the recording, and the words he explains. */
+export const ZOOMINFO_FILM = [
+  { at: 0.4, say: 'This is the old homepage. The switch at the top let people try the new one, and go back whenever they liked.' },
+  { at: 5, say: 'I cut it down to one box and two examples. The examples show you how to ask, so there’s nothing to learn first.' },
+  { at: 12, say: 'It’s the same results page as before. The filters on the left were just filled in from the sentence.' },
+];
+export const ZOOMINFO_TERMS = {
+  zoominfo: { say: 'Think of it as a giant, searchable directory of companies and the people who work there.', href: 'https://www.zoominfo.com' },
+  salesos: { say: 'The product salespeople use every day to find companies, get contact details and build lists.' },
+  model: { say: 'It picks out the important parts of a sentence, like an industry or a revenue number, and matches each one to a filter.' },
+  signals: { say: 'Hints that a company might be ready to buy. For example, a lot of its people are suddenly reading about cybersecurity.' },
+} satisfies Record<string, { say: string; href?: string }>;
+
+/** Arrive: the words he explains. */
+export const ARRIVE_TERMS = {
+  arrive: { say: 'It used to be called **EasyPark Group**. If you’ve paid for parking on your phone, it was probably through one of their apps.', href: 'https://arrive.com' },
+  craft: { say: 'A product agency. I joined them as a contractor for this project, on a team of two researchers and two designers.', href: 'https://www.madebycraft.co' },
+  business: { say: 'It’s for companies whose people drive for work. They get one place to manage drivers, vehicles and what everyone spends on parking.' },
+} satisfies Record<string, { say: string; href?: string }>;
