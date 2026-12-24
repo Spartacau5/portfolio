@@ -725,23 +725,30 @@ button.kt-set-rule { cursor: pointer; }
 .mc-teams { top: 372px; left: 482px; width: 422px; padding: 24px; border-radius: 18px; box-shadow: 0 0 0 1px rgb(60 30 10 / 7%), 0 24px 64px rgb(90 45 15 / 28%); }
 .mc-from { display: flex; align-items: center; gap: 10px; }
 .mc-from b { font-size: 20px; }
-.mc-from small { font-size: 17px; }
 .mc-teams p { margin: 14px 0 18px; font-size: 21px; line-height: 1.35; }
 .mc-teams .kt-swap { display: grid; justify-items: start; }
 .mc-actions { display: flex; gap: 10px; }
 .mc-teams .st-btn { height: 46px; padding: 0 20px; font-size: 19px; border-radius: 10px; }
-.mc-teams .mt-ok { font-size: 20px; }
-.is-phone .mc-bill { top: 22px; left: 22px; width: 356px; height: 270px; padding: 14px 12px 0; border-radius: 14px; }
-.is-phone .mc-head { padding: 0 6px; margin-bottom: 10px; }
+.mc-teams p span { display: block; }
+.mc-answer { display: flex; align-items: center; gap: 12px; height: 46px; font-size: 20px; font-weight: 500; }
+.mc-spin { display: block; flex: none; width: 34px; height: 34px; overflow: visible; }
+.mc-resolved { color: #2f7a4f; }
+.is-phone .mc-bill { top: 12px; left: 22px; width: 356px; height: 270px; padding: 10px 12px 0; border-radius: 14px; }
+.is-phone .mc-head { align-items: center; height: 26px; padding: 0 6px; }
 .is-phone .mc-head b { font-size: 16px; }
-.is-phone .mc-head small, .is-phone .mc-bill > .mc-cols { display: none; }
+.is-phone .mc-head small { display: none; }
+.is-phone .mc-cols small { font-size: 13px; }
 .is-phone .mc-bill .st-tag { height: 26px; padding: 0 9px; font-size: 13px; }
-.is-phone .mc-bill > p { grid-template-columns: minmax(0, 1fr) 98px 98px; height: 40px; padding: 0 8px; font-size: 14.5px; }
-.is-phone .mc-teams { top: 150px; left: 46px; width: 308px; padding: 13px 15px; border-radius: 14px; }
-.is-phone .mc-from { display: none; }
-.is-phone .mc-teams p { margin: 0 0 11px; font-size: 15.5px; }
-.is-phone .mc-teams .st-btn { height: 36px; padding: 0 15px; font-size: 15px; }
-.is-phone .mc-teams .mt-ok { font-size: 16px; }
+.is-phone .mc-bill > p { grid-template-columns: minmax(0, 1fr) 98px 98px; height: 32px; padding: 0 8px; font-size: 14.5px; }
+.is-phone .mc-bill > .mc-cols { height: 22px; margin-top: 0; }
+.is-phone .mc-teams { top: 138px; left: 36px; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 8px 11px; width: 328px; padding: 11px 14px; border-radius: 14px; }
+.is-phone .mc-from { align-self: start; }
+.is-phone .mc-from b { display: none; }
+.is-phone .mc-teams > .kt-swap { grid-column: 2; }
+.is-phone .mc-teams p { margin: 0; font-size: 14.5px; line-height: 1.3; }
+.is-phone .mc-teams .st-btn { height: 32px; padding: 0 15px; font-size: 15px; }
+.is-phone .mc-answer { gap: 9px; height: 32px; font-size: 15.5px; }
+.is-phone .mc-spin { width: 26px; height: 26px; }
 
 /* ---- Meriton: the six agents ---- */
 .ma-tile { display: grid; place-items: center; flex: none; width: 52px; height: 52px; color: var(--accent-ink); background: #fff; border-radius: 14px; box-shadow: 0 0 0 1px rgb(60 30 10 / 7%), 0 6px 18px rgb(60 30 10 / 7%); }
