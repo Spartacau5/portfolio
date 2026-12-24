@@ -387,7 +387,7 @@ export function WorkGrid() {
           </Link>
           <Meta
             title="Vaapsi"
-            sub="Shaping the brand and building the online store for a Dutch circular fashion label, as their founding product designer."
+            sub="Shaping the brand and building the store for a Dutch label where clothes get repaired and resold."
             tag="Brand & Product Design"
           />
         </ScrollReveal>

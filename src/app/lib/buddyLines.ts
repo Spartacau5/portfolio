@@ -26,7 +26,7 @@ export const CARD_LINES = {
   easypark:
     'Fun twist on this one: I set out to validate a parking planner for fleet managers, and the research said drivers had the bigger problem. So we paused the MVP and went wider. Sometimes the win is not building it.',
   vaapsi:
-    'Vaapsi means “return” in Hindi. I’m their **founding product designer**, so I get to work on everything from the logo on the jeans to the checkout. Still going, on the side.',
+    'Most stores want you to buy now. This one gives you **10% off** if you wait. I’m their founding product designer, so I help shape the brand, design the store, and write the code too.',
   ballKnowledge:
     'My friends and I play trivia games on FaceTime every Saturday, so I built us one. Give a **rarer answer**, score a better goal. Yes, there’s a scorpion kick.',
 } as const;

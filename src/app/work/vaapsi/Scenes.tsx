@@ -75,15 +75,6 @@ export function Colors() {
     );
 }
 
-export function Type() {
-    return (
-        <div className={`vp-type ${poppins.className}`} role="img" aria-label="Poppins, the brand typeface, set large in capitals: Turn to style that thinks like you">
-            <p>Turn to style<br />that thinks<br />like you</p>
-            <div><span>Poppins</span><span className="is-light">Extra Light</span><span className="is-medium">Medium</span><span className="is-semi">Semi Bold</span><span className="is-bold">Bold</span></div>
-        </div>
-    );
-}
-
 /** The real store's opening, one capture for each way she points. */
 export function Ring() {
     const build = ({ tl, $, phone }: Kit) => {

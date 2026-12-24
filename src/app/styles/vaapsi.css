@@ -13,7 +13,7 @@
 .vp-loop .is-phone .vp-word { top: 107px; left: 45px; width: 300px; }
 .vp-stitch { fill: none; stroke: #c76f43; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 0.9 0.9; }
 
-.st-main > :is(.vp-colors, .vp-type, .vp-two, .vp-shot) { margin-top: 12px; }
+.st-main > :is(.vp-colors, .vp-two, .vp-shot) { margin-top: 12px; }
 .vp-shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .vp-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .vp-gap { height: clamp(40px, 5vw, 64px); }
@@ -37,12 +37,6 @@
   .vp-colors span { text-align: right; }
 }
 @media (prefers-reduced-motion: reduce) { .vp-colors li { transition: none; } }
-
-.vp-type { display: grid; gap: clamp(40px, 8vw, 120px); padding: clamp(24px, 4.5vw, 68px); color: #f5e9d7; background: #6b7f44; }
-.vp-type p { font-size: clamp(38px, 8.6vw, 132px); font-weight: 800; line-height: 0.98; letter-spacing: -0.02em; text-transform: uppercase; color: inherit; }
-.vp-type div { display: flex; flex-wrap: wrap; gap: 6px 32px; font-size: clamp(15px, 1.5vw, 21px); }
-.vp-type div span:first-child { margin-right: auto; font-weight: 600; }
-.vp-type .is-light { font-weight: 200; } .vp-type .is-medium { font-weight: 500; } .vp-type .is-semi { font-weight: 600; } .vp-type .is-bold { font-weight: 700; }
 
 .vp-ring { background: #3c5210; }
 .vp-ring .is-phone.vp-fill, .vp-ring .st-scene.is-phone .is-wide { display: none; }
@@ -102,6 +96,8 @@
 .vp-sent { position: absolute; bottom: 36px; left: 44px; display: flex; align-items: center; gap: 10px; padding: 13px 20px 13px 15px; font-size: 17px; font-weight: 500; color: #1f3b2e; background: #fffcf7; border-radius: 99px; }
 .vp-sent svg { color: #6b7f44; }
 
+/* The store screens sit on the same sunlit green as the phones above them. */
+.st--vaapsi .st-screen { background: #48631a url("/images/vaapsi/backdrop.webp") center / cover no-repeat; }
 .vp-phones { background: #48631a; }
 .vp-phone-row { position: absolute; top: 60px; left: 50%; display: flex; gap: 26px; width: max-content; transform: translateX(-50%); }
 .vp-phone-row > div { width: 268px; height: 580px; overflow: hidden; background: #fff; border: 7px solid #14241b; border-radius: 34px; box-shadow: 0 24px 50px rgb(15 28 5 / 35%); }

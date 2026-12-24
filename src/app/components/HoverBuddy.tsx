@@ -151,14 +151,21 @@ export function HoverBuddy() {
   const spokenScenes = useRef(new WeakSet<HTMLElement>());
   const sceneTimer = useRef<number | null>(null);
 
-  // Hover devices only — touch has no cursor to follow.
+  // Needs a cursor to follow. The media query alone isn't enough: a touchscreen laptop can
+  // describe itself as touch-only while someone is using its mouse, so a real cursor moving counts too.
   useEffect(() => {
+    if (enabled) return;
     const mq = window.matchMedia('(hover: hover) and (pointer: fine)');
-    const sync = () => setEnabled(mq.matches);
+    const sync = () => { if (mq.matches) setEnabled(true); };
+    const onPointer = (e: PointerEvent) => { if (e.pointerType !== 'touch') setEnabled(true); };
     sync();
     mq.addEventListener('change', sync);
-    return () => mq.removeEventListener('change', sync);
-  }, []);
+    window.addEventListener('pointermove', onPointer, { passive: true });
+    return () => {
+      mq.removeEventListener('change', sync);
+      window.removeEventListener('pointermove', onPointer);
+    };
+  }, [enabled]);
 
   useEffect(() => {
     if (!enabled) return;
@@ -405,7 +412,8 @@ export function HoverBuddy() {
     };
 
     let greeted = !GREET;
-    const onMove = (e: MouseEvent) => {
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType === 'touch') return; // a finger isn't a cursor
       pointer.current = { x: e.clientX, y: e.clientY, inside: true };
       hitTest();
       if (!greeted) {
@@ -423,6 +431,10 @@ export function HoverBuddy() {
       hide();
     };
 
+    const onTouch = (e: PointerEvent) => {
+      if (e.pointerType === 'touch') onLeave();
+    };
+
     const onAway = (e: Event) => {
       away.current = (e as CustomEvent<boolean>).detail;
       if (!away.current) return;
@@ -433,7 +445,8 @@ export function HoverBuddy() {
     // Smooth scroll moves content under a still pointer.
     const onScroll = () => hitTest();
 
-    document.addEventListener('mousemove', onMove, { passive: true });
+    document.addEventListener('pointermove', onMove, { passive: true });
+    document.addEventListener('pointerdown', onTouch, { passive: true });
     document.documentElement.addEventListener('mouseleave', onLeave);
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('blur', onLeave);
@@ -445,7 +458,8 @@ export function HoverBuddy() {
       stopScript();
       if (raf.current !== null) cancelAnimationFrame(raf.current);
       raf.current = null;
-      document.removeEventListener('mousemove', onMove);
+      document.removeEventListener('pointermove', onMove);
+      document.removeEventListener('pointerdown', onTouch);
       document.documentElement.removeEventListener('mouseleave', onLeave);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('blur', onLeave);

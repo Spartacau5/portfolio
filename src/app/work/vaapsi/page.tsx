@@ -1,6 +1,7 @@
 import '@/app/styles/vaapsi.css';
-import { Chapter, Screens, Step, Steps, Story } from '@/app/components/story/Story';
-import { Colors, Hero, Loop, Mend, NowOrWow, Passport, Phones, Ring, Type } from './Scenes';
+import { Chapter, Step, Steps, Story } from '@/app/components/story/Story';
+import { Colors, Hero, Loop, Mend, NowOrWow, Passport, Phones, Ring } from './Scenes';
+import { Flow, Site } from './Store';
 
 const IMG = '/images/vaapsi';
 
@@ -51,17 +52,12 @@ export default function VaapsiPage() {
                 <p>Green is for the story and the warm tones are for the shop, so you always know which one you&apos;re in.</p>
             </Chapter>
             <Colors />
-            <Type />
 
             <Chapter title="Made to be worn">
                 <p>The logo gets sewn, stamped and stitched, so it had to work in thread as well as on a screen.</p>
             </Chapter>
             <Shot src="jeans" alt="A green Vaapsi label stitched to the waistband of a pair of jeans" />
             <Shot src="bag" alt="A green Vaapsi shopping bag in dappled sunlight" />
-
-            <Chapter title="Denim, sunlight and a lot of green">
-                <p>Sustainable fashion can look like homework. We wanted this to look like fun.</p>
-            </Chapter>
             <Shot src="hopscotch" alt="Two people in denim playing hopscotch on a bright green set" />
             <div className="vp-two">
                 <Shot src="solo" alt="A model in wide-leg jeans leaning back into the light" shape="4 / 5" at="47% 50%" />
@@ -95,14 +91,15 @@ export default function VaapsiPage() {
                 <p>I designed and coded the storefront, from the first page to checkout.</p>
             </Chapter>
             <Phones />
-            <Screens
-                items={[
-                    { src: `${IMG}/screen-think.webp`, alt: 'Home page section: Good fashion is never in a hurry' },
-                    { src: `${IMG}/screen-shop.webp`, alt: 'The shop, with denim pieces hung on green pegs' },
-                    { src: `${IMG}/screen-product.webp`, alt: 'Product page for a denim jacket' },
-                    { src: `${IMG}/screen-pre.webp`, alt: 'The pre-loved page: Buy and sell among peeps' },
-                ]}
-            />
+            <Site page="pre" />
+
+            <Chapter title="Slow, all the way to checkout">
+                <p>
+                    Most checkouts try to get you through before you change your mind. This one gives you time to think, and even
+                    asks if you&apos;re sure.
+                </p>
+            </Chapter>
+            <Flow />
             <Shot src="crouch" alt="A model in denim crouching on the green set, looking off to the side" />
         </Story>
     );
