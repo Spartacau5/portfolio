@@ -13,8 +13,8 @@ import { SITE_LINES, CONNECT_WIDTH } from '../lib/buddyLines';
 // CONTACT ME (right) opens LinkedIn.
 const NAV_ITEMS = [
   { name: 'Work', href: '/' },
-  { name: 'More', href: '/more' },
   { name: 'About', href: '/about' },
+  { name: 'More', href: '/more' },
   { name: 'Resume', href: '/resume.pdf', external: true },
 ];
 

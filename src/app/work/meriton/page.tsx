@@ -14,7 +14,7 @@ export default function MeritonPage() {
             facts={[
                 ['Role', ['Product, design and front end']],
                 ['Timeline', ['Proof of concept in 6 weeks']],
-                ['With', [<><Term key="nuaav" info={KALSHI_TERMS.nuaav}>Nuaav</Term>, for Meriton</>]],
+                ['With', [<><Term key="nuaav" info={KALSHI_TERMS.nuaav}>Nuaav</Term>, for <Term info={TERMS.meriton}>Meriton</Term></>]],
                 ['Result', [<>Meriton chose to <strong>build it in-house</strong></>]],
             ]}
         >

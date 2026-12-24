@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react';
 import { Cursor, Stage, Tick, type Kit } from '@/app/components/story/Stage';
-import { CASE_LINES } from '@/app/lib/buddyLines';
+import { CASE_LINES, ZOOMINFO_MOMENTS, ZOOMINFO_OLD_HOME } from '@/app/lib/buddyLines';
 
 // Small loops of the SalesOS components. The copy, filters, company names and counts come from the designs.
 
@@ -16,73 +16,6 @@ const Thumb = ({ down }: { down?: boolean }) => (
     <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.700" strokeLinejoin="round" style={down ? { transform: 'rotate(180deg)' } : undefined}><path d="M3 11h4v9H3zM7 11l4-8c1.700 0 2.500 1 2.500 2.500V9H19c1.300 0 2.200 1.100 2 2.400l-1.200 7c-.2.900-1 1.600-2 1.600H7" /></svg>
 );
 
-/* ---- The opening: a sentence becomes a list ---- */
-
-const SENTENCE: [text: string, key?: boolean][] = [
-    ['Show me'], ['companies'], ['interested in'], ['cybersecurity', true], ['with at least'], ['$100k in revenue', true],
-];
-const FOUND: [name: string, city: string][] = [
-    ['Digitology', 'New York City, New York'], ['Media Tetra', 'Montpelier, Vermont'], ['Stream-Verse', 'San Antonio, Texas'], ['Median', 'Houston, Texas'], ['Digitya', 'San Diego, California'],
-];
-
-export function Hero() {
-    const build = ({ tl, $, at }: Kit) => {
-        const [words, keys, chips, slots, rows] = [$('word'), $('key'), $('chip'), $('slot'), $('row')];
-        tl.set([...words, ...rows, ...$('found')], { autoAlpha: 0 }).set(chips, { autoAlpha: 0 })
-            .set(keys, { backgroundColor: 'rgba(11,95,255,0)', color: '#10162f' })
-            .set($('hint'), { autoAlpha: 1 }).set($('go'), { backgroundColor: '#e7efff', color: '#0848c4' })
-            .fromTo([...$('box'), ...$('panel')], { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, stagger: 0.12 }, 0.1)
-            .set($('hint'), { autoAlpha: 0 }, 1)
-            .to(words, { autoAlpha: 1, duration: 0.12, stagger: 0.24 }, 1)
-            .to($('go'), { backgroundColor: '#0b5fff', color: '#ffffff', duration: 0.25 }, 2.6)
-            .to(keys, { backgroundColor: 'rgba(11,95,255,0.14)', color: '#0848c4', duration: 0.3, stagger: 0.2 }, 2.9);
-        chips.forEach((chip, i) => {
-            const from = at('key', 0, 0, i);
-            const to = at('slot', 0, 0, i);
-            tl.set(chip, { x: from.x, y: from.y }, 0)
-                .to(chip, { autoAlpha: 1, duration: 0.2 }, 3.5 + i * 0.35)
-                .to(chip, { x: to.x, y: to.y, duration: 0.9, ease: 'power3.inOut' }, 3.6 + i * 0.35)
-                .set(slots[i], { borderColor: '#c9d4ee' }, 0).to(slots[i], { borderColor: 'rgba(0,0,0,0)', duration: 0.2 }, 4.3 + i * 0.35);
-        });
-        tl.to($('found'), { autoAlpha: 1, duration: 0.3 }, 5)
-            .fromTo(rows, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.35, stagger: 0.1 }, 5)
-            .addLabel('rest', '+=0.2').to({}, { duration: 3 })
-            .to([...$('box'), ...$('panel'), ...chips], { autoAlpha: 0, duration: 0.4 });
-    };
-    return (
-        <Stage
-            label="ZoomInfo's new search. Someone types: show me companies interested in cybersecurity with at least $100k in revenue. The two key phrases turn into filters, and 2,026 matching companies appear."
-            size={[1200, 660]} phoneSize={[400, 600]} build={build} className="zi-open"
-        >
-            <div data-k="box" className="st-card zi-ask">
-                <Search size={26} />
-                <p>
-                    <span data-k="hint">Describe your perfect contact or company list</span>
-                    {SENTENCE.map(([text, key]) => (
-                        <span key={text} data-k="word" className="zi-word">{key ? <mark data-k="key">{text}</mark> : text} </span>
-                    ))}
-                </p>
-                <b data-k="go">Search</b>
-            </div>
-            <div data-k="panel" className="st-card zi-results">
-                <div className="zi-filters">
-                    <b>Filters</b>
-                    <small>Intent</small><span data-k="slot" className="zi-slot" />
-                    <small>Company revenue</small><span data-k="slot" className="zi-slot" />
-                </div>
-                <div className="zi-list">
-                    <p className="zi-list-head"><b>Companies</b><span data-k="found" className="st-tag st-num">2,026</span></p>
-                    {FOUND.map(([name, city]) => (
-                        <p key={name} data-k="row"><i>{name[0]}</i><b>{name}</b><span>{city}</span></p>
-                    ))}
-                </div>
-            </div>
-            <span data-k="chip" className="zi-chip">Cybersecurity</span>
-            <span data-k="chip" className="zi-chip">$100k or above</span>
-        </Stage>
-    );
-}
-
 /* ---- The old homepage, and what people did with it ---- */
 
 const WIDGETS: [title: string, kind: 'bar' | 'list' | 'news' | 'number'][] = [
@@ -91,27 +24,37 @@ const WIDGETS: [title: string, kind: 'bar' | 'list' | 'news' | 'number'][] = [
 ];
 
 export function OldHome() {
-    const build = ({ tl, $, press, phone }: Kit) => {
+    const build = ({ tl, $, phone }: Kit) => {
         const [bar, tiles] = [$('bar'), $('tile')];
         const end = phone ? { left: 24, top: 268, width: 352, height: 60, fontSize: 15 } : { left: 210, top: 248, width: 580, height: 68, fontSize: 19 };
         const start = phone ? { left: 24, top: 24, width: 230, height: 38, fontSize: 13 } : { left: 48, top: 32, width: 300, height: 42, fontSize: 14 };
         tl.set(bar, { ...start, boxShadow: '0 0 0 1px #cfd7e8' }).set([...$('hello'), ...$('try')], { autoAlpha: 0, y: 14 })
+            .set($('is-new'), { autoAlpha: 0 }).set($('is-old'), { autoAlpha: 1 }).set($('label'), { backgroundColor: '#fff', color: '#4a5673' })
             .set(tiles, { autoAlpha: 0, y: 26, scale: 1 }).set($('cursor'), { x: phone ? 300 : 760, y: 520, autoAlpha: 0 })
-            .fromTo(bar, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, 0.1)
-            .to(tiles, { autoAlpha: 1, y: 0, duration: 0.4, stagger: 0.18 }, 0.4)
-            .to($('cursor'), { autoAlpha: 1, duration: 0.2 }, 2.6);
-        press('bar', '>');
-        tl.to(bar, { boxShadow: '0 0 0 2px #0b5fff', duration: 0.2 }, '<')
-            .to($('cursor'), { autoAlpha: 0, duration: 0.3 }, '+=0.6')
+            .fromTo([...bar, ...$('label')], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, 0.1)
+            // The widgets pile up, one at a time.
+            .to(tiles, { autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.6 }, 0.7)
+            // The cursor goes past all of them, to search.
+            .to($('cursor'), { autoAlpha: 1, duration: 0.2 }, 6)
+            .to(tiles, { opacity: 0.4, duration: 0.6 }, 6.6);
+        // Aimed by hand: `press` measures the bar before it's given its starting size.
+        tl.to($('cursor'), { x: start.left + start.width * 0.55, y: start.top + start.height * 0.6, duration: 1, ease: 'power2.inOut' }, 6.5)
+            .to($('cursor'), { scale: 0.82, duration: 0.1 }).to($('cursor'), { scale: 1, duration: 0.18 })
+            .to(bar, { boxShadow: '0 0 0 2px #0b5fff', duration: 0.2 }, '<')
+            .to($('cursor'), { autoAlpha: 0, duration: 0.3 }, 9.4)
             .to(tiles, { autoAlpha: 0, scale: 0.92, duration: 0.35, stagger: { each: 0.07, from: 'end' } }, '<')
             .to(bar, { ...end, duration: 0.9, ease: 'power3.inOut' }, '>-0.1')
+            .to($('is-old'), { autoAlpha: 0, duration: 0.25 }, '<').to($('is-new'), { autoAlpha: 1, duration: 0.25 }, '<0.15')
+            .to($('label'), { backgroundColor: '#0b5fff', color: '#fff', duration: 0.3 }, '<')
+            .set({}, {}, '>0.45')
             .to($('hello'), { autoAlpha: 1, y: 0 }, '>-0.25')
             .to($('try'), { autoAlpha: 1, y: 0, stagger: 0.12 }, '>-0.25')
-            .addLabel('rest', '+=0.1').to({}, { duration: 3 })
-            .to([...bar, ...$('hello'), ...$('try')], { autoAlpha: 0, duration: 0.4 });
+            .addLabel('rest', '+=0.1').to({}, { duration: 4 })
+            .to([...bar, ...$('label'), ...$('hello'), ...$('try')], { autoAlpha: 0, duration: 0.4 });
     };
     return (
-        <Stage label="The old homepage fills up with six different widgets. The cursor ignores them all and goes to the small search bar. The widgets clear away, and search becomes the whole homepage." size={[1000, 560]} phoneSize={[400, 600]} build={build} className="zi-old">
+        <Stage label="The old homepage, labeled as such, fills up with six different widgets. The cursor ignores them all and goes to the small search bar. The widgets clear away, and search becomes the whole new homepage." size={[1000, 560]} phoneSize={[400, 600]} build={build} cues={ZOOMINFO_OLD_HOME} className="zi-old">
+            <p data-k="label" className="zi-label"><span data-k="is-old">Old homepage</span><span data-k="is-new">New homepage</span></p>
             {WIDGETS.map(([title, kind], i) => (
                 <div key={title} data-k="tile" className={`st-card zi-tile t-${i}`}>
                     <b>{title}</b>
@@ -122,7 +65,7 @@ export function OldHome() {
                 </div>
             ))}
             <div data-k="hello" className="zi-hello"><b>Hello Chris</b><p>Get creative with the new <em>ZoomInfo AI</em></p></div>
-            <div data-k="bar" className="zi-bar"><Search size={18} /><span>Describe your perfect contact or company list</span></div>
+            <div data-k="bar" className="zi-bar"><Search size={18} /><span data-k="is-old">Search for companies, contacts, industries, etc.</span><span data-k="is-new">Describe your perfect contact or company list</span></div>
             <div className="zi-tries">
                 <div data-k="try"><small>Find contacts</small><p>“Show me decision makers from companies in the US with at least 100 employees”</p></div>
                 <div data-k="try"><small>Find companies</small><p>“Find all b2b companies in Vermont that are in the healthcare industry”</p></div>
@@ -151,7 +94,7 @@ export function Nudge() {
             .to([...$('box'), ...$('idea')], { autoAlpha: 0, duration: 0.4 });
     };
     return (
-        <Stage label="Someone types only: show me. A hint says there may be too many results. They pick the suggested example instead, and it fills in the search." size={[520, 560]} build={build} className="zi-nudge">
+        <Stage label="Someone types only: show me. A hint says there may be too many results. They pick the suggested example instead, and it fills in the search." size={[520, 560]} build={build} say={ZOOMINFO_MOMENTS.short} className="zi-nudge">
             <div data-k="warn" className="zi-warn"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#0b5fff" strokeWidth="1.700" strokeLinecap="round"><path d="M7.500 14.500h5M8.500 17.500h3M10 2.500a5.500 5.500 0 0 0-3 10h6a5.500 5.500 0 0 0-3-10z" /></svg>Possibly too many results. Try adding more words.</div>
             <div data-k="box" className="zi-type"><Search />
                 <p><span data-k="empty" className="is-empty">Describe your perfect list</span><span data-k="short">Show me<i /></span><span data-k="full">Find all b2b companies in Vermont that are in the healthcare industry</span></p>
@@ -184,7 +127,7 @@ export function Refine() {
             .to([...$('prompt'), ...$('card')], { autoAlpha: 0, duration: 0.4 });
     };
     return (
-        <Stage label="Someone edits their search and adds: only in New York. A New York filter appears, and 2,026 companies become 540." size={[520, 560]} build={build}>
+        <Stage label="Someone edits their search and adds: only in New York. A New York filter appears, and 2,026 companies become 540." size={[520, 560]} build={build} say={ZOOMINFO_MOMENTS.close}>
             <div data-k="prompt" className="zi-prompt">
                 <Spark />
                 <p>Companies that have shown interest in “Cybersecurity” and have at least $100k in revenue. <span className="zi-more">{['Only', 'in', 'New', 'York'].map((w) => <b key={w} data-k="more">{w} </b>)}</span></p>
@@ -250,6 +193,7 @@ export function Wrong() {
     return (
         <Survey
             first="down"
+            say={ZOOMINFO_MOMENTS.wrong}
             label="Under a set of results it asks: was this helpful? A thumbs down opens a short form about what went wrong."
             form={<Ask title="Didn’t like the experience?" note="We always look to improve. What didn’t work for you?" options={['Using natural language is not clear', 'The results don’t match my query', 'I prefer the Advanced Search filters']} pick={1} />}
         >
@@ -299,6 +243,32 @@ export function Testers() {
             <div data-k="count" className="zi-count"><strong>13 of 15</strong><p>customers preferred the new homepage</p></div>
             <div className="zi-dots">{Array.from({ length: 15 }, (_, i) => <span key={i} data-k="dot"><svg data-k="tick" aria-hidden="true" width="26" height="26" viewBox="0 0 16 16" fill="none" stroke="#fff" strokeWidth="1.700" strokeLinecap="round" strokeLinejoin="round"><path d="m4 8.300 2.700 2.700L12 5.300" /></svg></span>)}</div>
             {QUOTES.map(([text, who]) => <div key={who} data-k="quote" className="zi-quote-line"><p>“{text}”</p><small>Customer, {who}</small></div>)}
+        </Stage>
+    );
+}
+
+/* ---- After it was adopted: the same search, 27% quicker ---- */
+
+export function TimeSaved() {
+    const build = ({ tl, $ }: Kit) => {
+        const all = [...$('count'), ...$('lane'), ...$('source')];
+        tl.set($('saved'), { autoAlpha: 0 }).set($('bar'), { scaleX: 0 })
+            .fromTo(all, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4 }, 0.1)
+            // Both bars move at the same speed, so the new one is done first.
+            .to($('bar')[0], { scaleX: 1, duration: 2.4, ease: 'none' }, 0.8)
+            .to($('bar')[1], { scaleX: 1, duration: 2.4 * 0.73, ease: 'none' }, 0.8)
+            .to($('saved'), { autoAlpha: 1, duration: 0.4 }, 3.3)
+            .addLabel('rest', 4).to({}, { duration: 4 }, 4)
+            .to([...all, ...$('saved')], { autoAlpha: 0, duration: 0.4 });
+    };
+    return (
+        <Stage label="Completing a search took 27% less time with the new homepage, on average. Tracked in Amplitude over one month." size={[1000, 340]} phoneSize={[400, 420]} build={build} className="zi-time">
+            <div data-k="count" className="zi-count"><strong>27%<sup>*</sup></strong><p>less time to complete a search</p></div>
+            <p data-k="source" className="zi-source">* On average, tracked in Amplitude over one month</p>
+            <div className="zi-lanes">
+                <div data-k="lane"><small>Old homepage</small><span className="zi-lane"><i data-k="bar" className="is-old" /></span></div>
+                <div data-k="lane"><small>New homepage</small><span className="zi-lane"><i data-k="bar" className="is-new" /><b data-k="saved">27% faster</b></span></div>
+            </div>
         </Stage>
     );
 }

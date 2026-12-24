@@ -100,18 +100,16 @@
 }
 
 /* ---- Header + photo ----
-   Desktop lays the page out as a grid: tabs (row 1) and header (row 2) in the
-   left column, photo spanning both rows in the right column and pinned to the
+   Desktop lays the page out as a grid: tabs (row 1) in the left column, the header
+   centered against the photo, and the photo spanning both rows in the right column and pinned to the
    top — so it aligns with the top of the filter even when the tabs wrap to a
    second row. Everything below spans full width. */
 @media (min-width: 1025px) {
   .ab-home {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 422px;
-    /* Row 1 is a FIXED single-line tab zone (28px strip + 20px gap). Being
-       fixed, the tall photo spanning rows 1–2 can only stretch row 2 (below the
-       header) — it can't push the header down. Header lands at
-       padding-top + 48 = clamp(...) — the same Y as Work/More. */
+    /* Row 1 is a FIXED single-line tab zone (28px strip + 20px gap), so the
+       tall photo spanning rows 1–2 can only stretch row 2. */
     grid-template-rows: 48px auto;
     column-gap: 56px;
     row-gap: 0;
@@ -123,7 +121,8 @@
     grid-row: 1;
     margin-bottom: 0;
   }
-  .ab-title-slot { grid-column: 1; grid-row: 2; align-self: start; margin: 0 0 clamp(56px, 9vh, 104px); }
+  /* Shares the photo's rows and bottom margin, so centering it lands on the photo's middle. */
+  .ab-title-slot { grid-column: 1; grid-row: 1 / 3; align-self: center; margin: 0 0 clamp(56px, 9vh, 104px); }
   .ab-photo-frame {
     grid-column: 2;
     grid-row: 1 / 3;
@@ -137,7 +136,7 @@
   .ab-intro { grid-column: 1 / -1; grid-row: 3; }
   .ab-cols,
   .ab-gallery,
-  .ab-quotes { grid-column: 1 / -1; }
+  .ab-praise { grid-column: 1 / -1; }
 }
 .ab-title {
   font-family: var(--font-display);
@@ -234,12 +233,12 @@
     order: 3;
     width: 100%;
     max-width: 422px;
-    margin: 0 0 clamp(48px, 8vh, 88px);
+    margin: 0 0 32px;
   }
   .ab-intro,
   .ab-cols,
   .ab-gallery,
-  .ab-quotes { order: 4; }
+  .ab-praise { order: 4; }
 }
 
 /* Mobile: lock header Y to match Work/More (140px) — overrides the vh-based
@@ -271,7 +270,7 @@
   .ab-intro {
     grid-template-columns: 1fr;
     grid-template-rows: none;
-    row-gap: clamp(48px, 7vh, 64px);
+    row-gap: 32px;
   }
   /* Stacked on mobile — drop the subgrid so columns flow normally. */
   .ab-intro > * {
@@ -280,10 +279,7 @@
     grid-template-rows: none;
   }
   .ab-intro-lead {
-    margin-bottom: 22px;
-  }
-  .ab-intro > *:first-child {
-    padding-top: clamp(32px, 6vh, 52px);
+    margin-bottom: 8px;
   }
 }
 .ab-intro-lead {
@@ -308,12 +304,12 @@
 .ab-cols {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 44px 64px;
+  gap: clamp(92px, 14vh, 180px) 64px;
   margin-top: clamp(48px, 8vh, 104px);
   margin-bottom: clamp(44px, 6vh, 76px);
 }
 @media (max-width: 1024px) {
-  .ab-cols { grid-template-columns: 1fr; }
+  .ab-cols { grid-template-columns: 1fr; gap: 44px; }
 }
 .ab-h2 {
   font-family: var(--font-display);   /* same Neue Haas as the pull-quotes */
@@ -341,8 +337,7 @@
 }
 .ab-row-year {
   font-family: var(--font-display);
-  text-transform: uppercase;
-  font-size: 10.5px;
+  font-size: 11px;
   color: #7e8790;
 }
 .ab-row-org {
@@ -362,22 +357,21 @@
     line-height: 1.45;
     gap: 6px 10px;
   }
-  .ab-row-year { font-size: 9px; }
+  .ab-row-year { font-size: 10px; }
   .ab-row-role { font-size: 10px; }
 }
 
 /* ---- Testimonials ---- */
-.ab-quotes {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(64px, 8vh, 104px) 64px;
-  /* each row's pair starts at the same line; a shorter quote just ends sooner */
-  align-items: start;
-  /* now the last section — extra breathing room above */
+.ab-praise {
+  /* the last section — extra breathing room above */
   margin-top: clamp(120px, 20vh, 260px);
   margin-bottom: clamp(40px, 6vh, 80px);
 }
-@media (max-width: 1024px) { .ab-quotes { grid-template-columns: 1fr; } }
+.ab-praise .ab-h2 { margin-bottom: clamp(32px, 5vh, 52px); }
+.ab-quotes, .ab-quote-row { display: grid; gap: clamp(64px, 8vh, 104px) 64px; }
+/* each row's pair starts at the same line; a shorter quote just ends sooner */
+.ab-quote-row { grid-template-columns: 1fr 1fr; align-items: start; }
+@media (max-width: 1024px) { .ab-quote-row { grid-template-columns: 1fr; } }
 
 /* Big bold pull-quote */
 .ab-quote-body {

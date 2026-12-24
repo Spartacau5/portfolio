@@ -4,7 +4,8 @@ import type { Metadata } from 'next';
 import { Chapter, Film, Step, Steps, Story } from '@/app/components/story/Story';
 import { Term } from '@/app/components/story/Term';
 import { ZOOMINFO_FILM, ZOOMINFO_TERMS as TERMS } from '@/app/lib/buddyLines';
-import { Hero, Nudge, OldHome, Refine, SwitchOff, Testers, Wrong } from './Scenes';
+import { Hero } from './Opening';
+import { Nudge, OldHome, Refine, SwitchOff, Testers, TimeSaved, Wrong } from './Scenes';
 
 const description = 'A search for sales teams that understands plain sentences, designed for ZoomInfo’s SalesOS.';
 
@@ -19,25 +20,28 @@ export default function ZoominfoPage() {
         <Story
             theme="zoominfo"
             facts={[
-                ['Role', ['UX/UI designer', 'Led the design']],
+                ['Role', ['UX/UI Designer III']],
                 ['Timeline', ['June to August 2023']],
-                ['With', ['Product and data teams at ZoomInfo']],
-                ['Result', [<><strong>87%</strong> preferred it</>]],
+                ['With', ['Product and Data at ZoomInfo']],
+                ['Result', [<><strong>87%</strong> of tested customers preferred our solution</>]],
             ]}
         >
             <Hero />
-            <Chapter lead title="Helping sales teams search ZoomInfo in their own words">
+            <Chapter lead title="Rebuilding ZoomInfo’s homepage around natural language search">
                 <p>
-                    <Term info={TERMS.zoominfo}>ZoomInfo</Term> is where sales teams find the right companies and people to
-                    sell to. 35,000 companies use it. But to find anyone, you first had to learn all of its filters.
+                    <Term info={TERMS.zoominfo}>ZoomInfo</Term> is an enterprise go-to-market platform used by sales and
+                    marketing teams <Term info={TERMS.world}>around the world</Term>. But to get the most out of its data,
+                    you had to master <Term info={TERMS.filters}>its filters</Term>, and there were a lot of them.
                 </p>
                 <p>
-                    ChatGPT had just taken off, and our data team built a <Term info={TERMS.model}>model</Term> that could
-                    turn a plain sentence into a search. I led the design that put it on the homepage of{' '}
-                    <Term info={TERMS.salesos}>SalesOS</Term>, ZoomInfo&apos;s main product.
+                    Then ChatGPT took off, and natural language search was suddenly what customers wanted. Our data team
+                    built a <Term info={TERMS.model}>model</Term> that could turn a plain sentence into a search. I was one of
+                    the first designers on it, and led the design that turned the homepage of{' '}
+                    <Term info={TERMS.salesos}>SalesOS</Term>, our flagship product, into one search box.
                 </p>
                 <p>
-                    We tried it with 15 customers. <strong>13 of them preferred it, and searches got 27% faster.</strong>
+                    Three other designers and I worked through many concepts with our engineers, then ran a pilot with 15
+                    enterprise customers. <strong>13 of them preferred the new homepage, and searches got 27% faster.</strong>
                 </p>
             </Chapter>
 
@@ -65,16 +69,6 @@ export default function ZoominfoPage() {
             </Chapter>
             <Film bleed later size={[1600, 972]} cues={ZOOMINFO_FILM} src="/images/zoominfo/search" label="The new search in SalesOS: the old homepage switches to a single search box, a sentence is typed in, and the results open with the filters already set" />
 
-            <Chapter title="The easy part is when it works">
-                <p>
-                    If you can type anything, anything can go wrong. What you ask for could be too short, too broad, or
-                    just misunderstood.
-                </p>
-                <p>
-                    <strong>That&apos;s where most of the design work was.</strong> For each of those moments, I wanted
-                    people to have a clear next step.
-                </p>
-            </Chapter>
             <Steps>
                 <Step n={1} title="When you don’t say enough, it helps" note="It tells you before you search, and gives you an example you can use.">
                     <Nudge />
@@ -110,12 +104,33 @@ export default function ZoominfoPage() {
                     We released it to 15 customers as a pilot, including teams at Microsoft and Siemens. They found the
                     right people with less effort, and without learning every filter first.
                 </p>
-                <p>
-                    I learned that with AI, a good answer is only half of it.{' '}
-                    <strong>The other half is what happens when it doesn&apos;t understand you.</strong>
-                </p>
             </Chapter>
             <Testers />
+
+            <Chapter title="Then it got adopted, and search got faster">
+                <p>
+                    After the pilot, leadership adopted the new homepage. We tested it for a month, and found that{' '}
+                    <strong>completing a search took 27% less time on average</strong>. The feedback from sales was very
+                    positive, too.
+                </p>
+            </Chapter>
+            <TimeSaved />
+
+            <Chapter title="Finding the balance between AI and people">
+                <p>
+                    This was 2023, and one of the first times I&apos;d even used AI, let alone designed for it. A lot of it
+                    came down to the search patterns people already knew, and{' '}
+                    <strong>deciding what AI should handle and what you should still do yourself.</strong>
+                </p>
+                <p>
+                    I found that balance by talking to people about how they imagined using it. I also learned that a good
+                    answer is only half of it. The other half is what happens when AI doesn&apos;t understand you.
+                </p>
+                <p>
+                    Getting to design something that hasn&apos;t been done before is super rare, and that&apos;s the fun part.
+                    Doing it that early in AI still helps me stand out as a design engineer today.
+                </p>
+            </Chapter>
         </Story>
     );
 }

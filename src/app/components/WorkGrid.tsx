@@ -8,15 +8,18 @@ import { motion } from 'framer-motion';
 import CatAnimation from './CatAnimation';
 import { ZoomInfoLogoLoop } from './ZoomInfoLogoLoop';
 import { TashviLogoLoop } from './TashviLogoLoop';
-import { ArriveLogoMarquee } from './ArriveLogoMarquee';
+import { Hero as ArriveHero } from '../work/arrive/Scenes';
+import { Hero as VaapsiHero } from '../work/vaapsi/Scenes';
 import '../styles/story.css';
+import '../styles/story-past.css';
+import '../styles/vaapsi.css';
 import { KalshiCover } from './KalshiCover';
 import { openStory } from './story/openStory';
 import { MeritonCard } from '../work/meriton/Cover';
 import { StandardCharteredCover } from './StandardCharteredCover';
 import { analytics } from './GoogleAnalytics';
 import { SHOW_TASHVI, SHOW_CLIENT_WORK, SHOW_STORIES } from '../lib/flags';
-import { CARD_LINES, CARD_DELAY_MS, SITE_LINES, MORE_LINES } from '../lib/buddyLines';
+import { CARD_LINES, CARD_DELAY_MS, SITE_LINES } from '../lib/buddyLines';
 import { ExpandableChip, type ExpandableChipHandle } from './ExpandableChip';
 import { ChipTrail, type ChipTrailHandle } from './ChipTrail';
 import { ScrollReveal } from './ScrollReveal';
@@ -27,10 +30,10 @@ const GRADIENTS = {
   kalshi: '#00D395',
   meriton: 'linear-gradient(180deg, #FFD3BD 0%, #FFF5EE 100%)',
   zoominfo: 'linear-gradient(180deg, #BFF0FF 0%, #EBEFF9 100%)',
-  arrive: 'linear-gradient(180deg, #FFCEFE 0%, #FFF0FF 100%)',
+  arrive: 'linear-gradient(135deg, #FFDF8C 0%, #FFF4D6 100%)',
   tashvi: 'linear-gradient(180deg, #F8EDC7 0%, #EDF9EE 100%)',
-  jnj: 'linear-gradient(180deg, #FEDBD3 0%, #FFF9ED 100%)',
-  hypex: 'linear-gradient(180deg, #D6D7FE 0%, #F1F0FE 100%)',
+  jnj: 'linear-gradient(180deg, #F6C3DA 0%, #FCECF4 100%)',
+  vaapsi: '#55702A',
 };
 
 // Entrance animation — matches the More page header (staggered rise + un-blur).
@@ -166,8 +169,8 @@ export function WorkGrid() {
             ref={designerChip}
             label="Design Engineer"
             icon="❁"
-            expandedText=" turning complex problems into products people can actually use."
-            expandedTextMobile=" turning complex problems into usable products."
+            expandedText=" who started in design and now writes the code."
+            expandedTextMobile=" who started in design and now writes the code."
             endSymbol="☺"
             onTrailBounce={(phase) => afterDesignerTrail.current?.bounce(phase)}
           />
@@ -297,7 +300,7 @@ export function WorkGrid() {
         <ScrollReveal as="article" className="wg-card" delay={0}>
           <Link
             href="/work/arrive"
-            className="wg-cover"
+            className="wg-cover wg-cover--story"
             style={{ background: GRADIENTS.arrive }}
             data-cursor-label="View Case Study"
             data-buddy={CARD_LINES.arrive}
@@ -305,7 +308,7 @@ export function WorkGrid() {
             aria-label="Arrive case study"
             onClick={() => analytics.trackCaseStudyView('Arrive')}
           >
-            <ArriveLogoMarquee />
+            <div className="st-cover st--arrive"><ArriveHero card /></div>
           </Link>
           <Meta
             title="Arrive"
@@ -365,34 +368,29 @@ export function WorkGrid() {
           />
         </ScrollReveal>
 
-        {/* HYPEX: back on home while the client cards are hidden */}
-        {!SHOW_CLIENT_WORK && (
-        <ScrollReveal as="article" className="wg-card" delay={0.06}>
+        {/* Vaapsi */}
+        <ScrollReveal as="article" className="wg-card" delay={0}>
           <Link
-            href="/work/hypex"
-            className="wg-cover"
-            style={{ background: GRADIENTS.hypex }}
+            href="/work/vaapsi"
+            className="wg-cover wg-cover--story"
+            style={{ background: GRADIENTS.vaapsi }}
             data-cursor-label="View Case Study"
-            data-buddy={MORE_LINES.hypex}
+            data-buddy={CARD_LINES.vaapsi}
             data-buddy-delay={CARD_DELAY_MS}
-            aria-label="HYPEX case study"
-            onClick={() => analytics.trackCaseStudyView('HYPEX')}
+            aria-label="Vaapsi case study"
+            onClick={(e) => {
+              analytics.trackCaseStudyView('Vaapsi');
+              openStory(e, () => router.push('/work/vaapsi'));
+            }}
           >
-            <Image
-              src="/images/hypex-card.png"
-              alt="HYPEX"
-              width={960}
-              height={567}
-              className="wg-cover-img wg-cover-img--hypex"
-            />
+            <div className="st-cover"><VaapsiHero card /></div>
           </Link>
           <Meta
-            title="HYPEX"
-            sub="Led marketing and design efforts for an NFT-based trading game."
-            tag="UI Design"
+            title="Vaapsi"
+            sub="Shaping the brand and building the online store for a Dutch circular fashion label, as their founding product designer."
+            tag="Brand & Product Design"
           />
         </ScrollReveal>
-        )}
         </div>
       </div>
     </div>

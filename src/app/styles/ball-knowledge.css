@@ -184,3 +184,35 @@
 @media (min-width: 769px) and (max-width: 1280px) {
   .bk-cs .arrive-cs-block-figure { margin-left: -198px; width: calc(100% + 198px); }
 }
+
+/* ---- The story page: the shared layout (story.css), with the game's own pictures ---- */
+.st--ball { --ground: #e8eefb; --deep: #0d1f4f; --accent: #16337f; --accent-ink: #16337f; --accent-soft: #e8eefb; --ink: #0b1530; --muted: #59636e; --line: #d5deef; }
+.bk-hero { aspect-ratio: 2 / 1; }
+.st--ball .bk-more { margin: clamp(28px, 4vw, 44px) 0 clamp(16px, 3vw, 36px); }
+.st--ball .st-panel + .st-panel, .st--ball :is(.bk-tiles, .bk-demo) { margin-top: 12px; }
+.st--ball .st-chapter .bk-rows { margin-top: 6px; border-color: #dfe4ea; }
+.st--ball .st-chapter .bk-rows li { padding: 12px 0; font-size: 15px; line-height: 1.5; color: #5b6670; border-color: #dfe4ea; }
+.st--ball .bk-rows b, .st--ball .bk-rows .content-link { color: #111; }
+.st--ball .st-chapter .bk-note { font-size: 14px; line-height: 1.5; color: #5b6670; }
+.st--ball .bk-quote-q { max-width: 22em; margin: clamp(56px, 8vw, 96px) 0 0; font-family: var(--st-display); font-size: clamp(24px, 2.7vw, 36px); font-weight: 600; line-height: 1.15; letter-spacing: -0.022em; color: #111; text-wrap: balance; }
+.st--ball .bk-quote-q + .st-chapter { margin-top: clamp(28px, 4vw, 48px); }
+.st--ball .bk-panel { display: grid; }
+.st--ball .st-panel:is(.bk-directions, .bk-strip) { display: grid; padding: clamp(16px, 2.6vw, 36px); }
+.st--ball .st-panel:not(.bk-directions, .bk-strip) > .bk-shot { padding: clamp(16px, 2.6vw, 36px); }
+.st--ball .bk-sheets { display: grid; background: #000; }
+.st--ball :is(.bk-phone, .bk-shot) figcaption { font-size: 14px; color: #5b6670; }
+.st--ball :is(.bk-phone, .bk-shot) figcaption strong { color: #111; }
+.st--ball .bk-tiles { gap: 32px 72px; padding: 48px 20px; background: var(--ground); }
+.st--ball .bk-tiles span { font-size: 14px; }
+.st--ball .bk-demo { padding: clamp(20px, 4vw, 48px); }
+.st--ball .bk-demo-out { font-size: 15px; }
+.st--ball .bk-demo-ends { font-size: 13px; }
+.st .bk-play { justify-self: start; display: inline-flex; align-items: center; height: 46px; margin-top: 6px; padding: 0 20px; font-size: 15px; font-weight: 500; color: #fff; text-decoration: none; background: var(--accent); border-radius: 23px; transition: background 0.15s; }
+.st .bk-play:hover { background: var(--deep); }
+.st .bk-play:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (min-width: 900px) { .st--ball .bk-more > div { grid-column: 2; } }
+@media (max-width: 768px) {
+  .bk-hero { aspect-ratio: 4 / 5; }
+  .st--ball :is(.bk-panel--2, .bk-panel--3), .st--ball .st-panel.bk-strip { display: flex; overflow-x: auto; }
+  .st--ball .st-chapter .bk-rows li { font-size: 14.5px; }
+}

@@ -22,9 +22,11 @@ export const CARD_LINES = {
   tashvi:
     'My own side project. Jewelers sketch on paper, so I built a tool that turns those sketches into photoreal renders in seconds. I designed it and wrote the code.',
   jnj:
-    'One of my first big projects, right out of school. I redesigned how J&J presents its ESG and DEI reports, and **90% of testers** preferred the new navigation. High stakes, a lot of data, and I learned a ton.',
+    'One of my first big projects, right out of school. I redesigned how J&J presents its ESG and DEI reports, and **8 of 11 people** we tested picked the new menu. High stakes, a lot of data, and I learned a ton.',
   easypark:
     'Fun twist on this one: I set out to validate a parking planner for fleet managers, and the research said drivers had the bigger problem. So we paused the MVP and went wider. Sometimes the win is not building it.',
+  vaapsi:
+    'Vaapsi means “return” in Hindi. I’m their **founding product designer**, so I get to work on everything from the logo on the jeans to the checkout. Still going, on the side.',
   ballKnowledge:
     'My friends and I play trivia games on FaceTime every Saturday, so I built us one. Give a **rarer answer**, score a better goal. Yes, there’s a scorpion kick.',
 } as const;
@@ -45,7 +47,7 @@ export const MORE_LINES = {
   ekko:
     'My Parsons capstone: an AI copilot for nonprofits. I run one myself, so I know how much gets done with how little.',
   offprint:
-    'Every AI prompt has a carbon cost. This Chrome extension tracks yours and helps you offset it. Guilt-free prompting, almost.',
+    'Every AI prompt has a carbon cost. This Chrome extension predicts yours before you hit send, and helps you lower it. Guilt-free prompting, almost.',
   aiWaste:
     'Point your camera at something and it tells you if it’s recyclable. Computer vision, a webcam, and a lot of testing on my own fridge.',
   photography:
@@ -67,7 +69,7 @@ export const SITE_LINES = {
   khanda:
     'That’s the Khanda, a symbol of my Sikh faith. It keeps me grounded in **Chardi Kala**: staying positive and optimistic, no matter what.',
   footer:
-    'Yep, all of it. Designed in Figma, coded in Next.js, by me. The head following you around was the fun part.',
+    'Come again!',
 } as const;
 
 /** Fits the Connect line in exactly two rows (measured in the site font). */
@@ -77,6 +79,8 @@ export const CONNECT_WIDTH = '440';
 export const ABOUT_LINES = {
   photo: 'Yeah, the sun was bright that day. Missing it right now, particularly.',
   // Experience
+  nuaav: 'An engineering consultancy. I talk to the client’s team, design the product, build the front end, and help pitch it. Yes, I designed their website too.',
+  vaapsi: 'A Dutch circular fashion brand: clothes you can wear, resell and recycle. I’m designing the store and building the front end.',
   tashvi: 'My own startup. We turn jewelry sketches into photoreal renders in seconds, and I design and build all of it.',
   arrive:
     'My first time doing strategy at this scale: research that shaped a two-year roadmap for a **$1B+ mobility company** in 90+ countries. I loved every workshop of it.',
@@ -307,10 +311,48 @@ export const MERITON_VIEWS = [
 ];
 export const MERITON_TERMS = {
   mars: { say: 'It stands for **M**eriton **A**gentic **R**econciliation **S**ystem. Reconciliation just means checking that what you’re billed matches what you ordered.' },
-  meriton: { say: 'They connect the companies that make heating and cooling equipment with the people who put it in buildings.' },
+  meriton: { say: 'They connect the companies that make heating and cooling equipment with the people who put it in buildings.', href: 'https://meriton.com' },
   po: { say: 'That’s a **purchase order**, or PO. It’s the record of what was agreed, and at what price.' },
   sales: { say: 'They agree the deal with the supplier, sometimes over the phone. So they know things the paperwork doesn’t.' },
   limit: { say: 'A few cents of rounding isn’t worth anyone’s time. Finance decides how big a difference has to be before it’s worth a question.' },
+} satisfies Record<string, { say: string; href?: string }>;
+
+/** J&J: one thought per picture, and the words he explains. */
+export const JNJ_MOMENTS = {
+  readers: 'My favorite part of this one. Six very different people open the same report, so I had to think hard about **what comes first**.',
+  vote: 'Small test, honest number: **8 of 11** designers and J&J stakeholders. They liked the plainer words, and they didn’t want COVID as its own section.',
+  motion: 'The green flags are notes for the team. A wireframe doesn’t move, so I wrote down how it should.',
+} as const;
+
+export const JNJ_TERMS = {
+  health: { say: 'It’s how J&J reports on what it’s doing for people and the planet, with the data to back it up. They publish one **every year**.', href: 'https://healthforhumanityreport.jnj.com' },
+  jk: { say: 'A design agency that has worked with J&J for a long time. I joined them for this project.', href: 'https://www.jkcommsagency.com' },
+  covid: { say: 'J&J was working on a COVID vaccine at the time, so it was a huge part of the story. We wanted **the work to speak for itself**.' },
+  wireframe: { say: 'A page with the design taken out: gray boxes, real structure. It’s the cheapest time to find out something is in the wrong place.' },
+} satisfies Record<string, { say: string; href?: string }>;
+
+/** HYPEX: one thought per picture, and the words he explains. */
+export const HYPEX_MOMENTS = {
+  blender: 'My first time using Blender after school. I could watch this thing spin all day.',
+  team: 'Look for the team page. That’s me at the bottom, with the beard.',
+  final: 'Favorite part: our whole dev team was college students, and they shipped this space vibe in React. Scrappy in the best way.',
+} as const;
+
+export const HYPEX_TERMS = {
+  nft: { say: 'A digital item with proof that it’s yours. With HYPEX, each one was tied to a **real pair of sneakers**.' },
+  miami: { say: 'One of the biggest startup events for crypto projects at the time.' },
+  airmag: { say: 'The self-lacing sneakers from **Back to the Future Part II**. Nike released a real pair in 2011, and sneakerheads never got over it.' },
+} satisfies Record<string, { say: string; href?: string }>;
+
+/** Microsoft: one thought per picture, and the words he explains. */
+export const MICROSOFT_MOMENTS = {
+  wand: 'We ran these on a shared Miro board, so the teachers could move things around themselves. **Seven sessions** in all.',
+  notes: 'While it reads your notes, it tells you what happens to them. With kids’ information, that can’t be buried in the settings.',
+} as const;
+
+export const MICROSOFT_TERMS = {
+  studio: { say: 'It’s called the **External Engagement Studio**. A real company brings a real problem, and you work on it together for the semester.' },
+  specialist: { say: 'Teachers who work with kids on one thing, like English as a second language (ESL) or speech. They often see kids from lots of different classes.' },
 } satisfies Record<string, { say: string; href?: string }>;
 
 /** ZoomInfo: what he says over the recording, and the words he explains. */
@@ -319,9 +361,23 @@ export const ZOOMINFO_FILM = [
   { at: 5, say: 'I cut it down to one box and two examples. The examples show you how to ask, so there’s nothing to learn first.' },
   { at: 12, say: 'It’s the same results page as before. The filters on the left were just filled in from the sentence.' },
 ];
+/** One per panel: what can go wrong when people can type anything. The fourth panel uses `zoominfoFavorite`. */
+export const ZOOMINFO_MOMENTS = {
+  short: 'The easy part is when it works. If you can type anything, anything can go wrong, so **most of the design work** went into these moments.',
+  close: 'Sometimes you’d ask for something too broad. The next step should be a small edit, not starting over.',
+  wrong: 'And sometimes it just misunderstood you. Even then, I wanted people to have a clear next step.',
+} as const;
+/** The old homepage turning into the new one. Times are seconds into the loop. */
+export const ZOOMINFO_OLD_HOME = [
+  { at: 0.4, say: 'This was our homepage. Over the years, our team of 80 designers kept adding widgets we thought people wanted.' },
+  { at: 6, say: 'But most people skipped all of it, and went straight to search.' },
+  { at: 10.1, say: 'So we made search the new homepage, powered by an AI model that understands plain language.' },
+];
 export const ZOOMINFO_TERMS = {
   zoominfo: { say: 'Think of it as a giant, searchable directory of companies and the people who work there.', href: 'https://www.zoominfo.com' },
-  salesos: { say: 'The product salespeople use every day to find companies, get contact details and build lists.' },
+  world: { say: 'About **35,000 companies** use it. When I joined in 2022, it was one of the biggest go-to-market tools out there, with more than **80 UX designers** across the globe.' },
+  filters: { say: 'Industry, revenue, headcount, job title, buying signals, and plenty more. They’re powerful together, but it got complicated fast.' },
+  salesos: { say: 'Salespeople use it every day to find companies and build lists. The homepage is the first thing they see, so this changed **how they start every search**. No pressure.' },
   model: { say: 'It picks out the important parts of a sentence, like an industry or a revenue number, and matches each one to a filter.' },
   signals: { say: 'Hints that a company might be ready to buy. For example, a lot of its people are suddenly reading about cybersecurity.' },
 } satisfies Record<string, { say: string; href?: string }>;
@@ -329,6 +385,11 @@ export const ZOOMINFO_TERMS = {
 /** Arrive: the words he explains. */
 export const ARRIVE_TERMS = {
   arrive: { say: 'It used to be called **EasyPark Group**. If you’ve paid for parking on your phone, it was probably through one of their apps.', href: 'https://arrive.com' },
+  regional: { say: 'Cities decide who gets to run their parking. So the quickest way into a new place is to **buy the company** that already has the rights there.' },
   craft: { say: 'A product agency. I joined them as a contractor for this project, on a team of two researchers and two designers.', href: 'https://www.madebycraft.co' },
+  drivers: { say: 'Not just anyone who drives. These are people who drive **for work**, like electricians and HVAC technicians.' },
   business: { say: 'It’s for companies whose people drive for work. They get one place to manage drivers, vehicles and what everyone spends on parking.' },
+  prioritize: { say: 'Two groups, ten features, one board. When everything feels like a must-have, sorting it together **forces the real conversation**.' },
+  ev: { say: 'Regulation is pushing European companies toward electric, so customers there expect it. In the US, fewer fleets have switched, so it felt **less urgent**.' },
+  limits: { say: 'These let a company control where and when its drivers can park. Handy in a pricey city like **Paris**, but day to day, not many customers seemed to use them.' },
 } satisfies Record<string, { say: string; href?: string }>;

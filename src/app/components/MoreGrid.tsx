@@ -8,23 +8,22 @@ import { MusicPlayer } from './MusicPlayer';
 import { LazyMount } from './LazyMount';
 import { analytics } from './GoogleAnalytics';
 import { ScrollReveal } from './ScrollReveal';
-import { SHOW_TASHVI, SHOW_CLIENT_WORK } from '../lib/flags';
-import { FleetLogoLoop } from './FleetLogoLoop';
-import { BallKnowledgeScene } from './BallKnowledgeScene';
+import { SHOW_TASHVI } from '../lib/flags';
+import { BallKnowledgeCover } from './BallKnowledgeCover';
+import { StudyBuddyCover } from './StudyBuddyCover';
+import { EkkoCover } from './EkkoCover';
+import { MicrosoftCover } from './MicrosoftCover';
+import { OffprintCover } from './OffprintCover';
+import '../styles/story.css';
+import '../styles/covers.css';
 import { CARD_LINES, CARD_DELAY_MS, MORE_LINES } from '../lib/buddyLines';
 
 // V4 MORE page. Header + subtext animate in smoothly on entry (rise + blur
 // clear), then a mixed 2/3-column grid of experiments, community & play.
 
 const GRAD = {
-  offprint: 'linear-gradient(180deg, #E7ECF3 0%, #F5F7FA 100%)',
-  ekko: 'linear-gradient(180deg, #E7E0FF 0%, #F4F0FF 100%)',
-  sinai: 'linear-gradient(180deg, #BFF0FF 0%, #EBEFF9 100%)',
-  microsoft: 'linear-gradient(180deg, #F8F3C7 0%, #EBEFF9 100%)',
+  offprint: 'linear-gradient(180deg, #BDEBD5 0%, #EAF8F1 100%)',
   hypex: 'linear-gradient(180deg, #D6D7FE 0%, #F1F0FE 100%)',
-  avatars: 'linear-gradient(180deg, #FEDBD3 0%, #FFF9ED 100%)',
-  photo: 'linear-gradient(180deg, #E9ECEF 0%, #F5F6F8 100%)',
-  fleet: 'linear-gradient(180deg, #D6EBFE 0%, #D6E0DC 100%)',
 };
 
 const YT_SHORT = 'Iuxt6Z8Trxs';
@@ -68,8 +67,11 @@ export function MoreGrid() {
         animate="show"
       >
         <motion.h1 className="mg-title" variants={introItem}>
-          I spend time with my communities, building tools with AI and curating my next DJ set.
+          I love trying out ideas, just to see where they go.
         </motion.h1>
+        <motion.p className="mg-sub" variants={introItem}>
+          Side projects, new tools I wanted to try, a lot of music, and a game for my friends.
+        </motion.p>
         {SHOW_TASHVI && (
         <motion.p className="mg-sub" variants={introItem}>
           Currently building
@@ -88,52 +90,49 @@ export function MoreGrid() {
         )}
       </motion.header>
 
-      {/* Mixed grid — 4 rows */}
+      {/* Three rows of three */}
       <div className="wg-grid-wrap">
         <div className="wg-cat">
           <CatAnimation />
         </div>
         <div className="mg-grid">
-        {/* Row 1 — three columns */}
         <ScrollReveal as="article" className="mg-card mg-span-2">
           <Link
             href="/work/ball-knowledge"
-            className="mg-cover mg-cover--bleed"
+            className="mg-cover mg-cover--bleed mg-cover--square"
             data-cursor-label="View Case Study"
             data-buddy={CARD_LINES.ballKnowledge}
             data-buddy-delay={CARD_DELAY_MS}
             aria-label="Ball Knowledge case study"
             onClick={() => analytics.trackCaseStudyView('Ball Knowledge')}
           >
-            <BallKnowledgeScene />
+            <div className="st-cover mg-scene"><BallKnowledgeCover /></div>
           </Link>
-          <Meta title="Ball Knowledge" sub="Designed and built a soccer trivia game where rarer answers score better goals." tag="Game Design" />
+          <Meta title="Ball Knowledge" sub="Built a soccer trivia game for my friends, where every answer takes a shot on goal. The rarer your answer, the better the goal." tag="Game Design" />
         </ScrollReveal>
 
-        {/* HYPEX lives on home while client work is hidden; UnstableML holds its slot. */}
-        {!SHOW_CLIENT_WORK ? (
         <ScrollReveal as="article" className="mg-card mg-span-2">
           <a
-            href="https://www.unstableml.com/"
+            href="https://chromewebstore.google.com/detail/offprint/noolmimnjfhhnkibgledocngcgbkmojl"
             target="_blank"
             rel="noopener noreferrer"
-            className="mg-cover"
-            style={{ background: GRAD.avatars }}
+            className="mg-cover mg-cover--bleed mg-cover--square"
+            style={{ background: GRAD.offprint }}
             data-cursor-label="View Website"
-            aria-label="UnstableML — view website"
-            onClick={() => analytics.trackCaseStudyView('UnstableML')}
+            data-buddy={MORE_LINES.offprint}
+            data-buddy-delay={CARD_DELAY_MS}
+            aria-label="Offprint — view Chrome extension"
+            onClick={() => analytics.trackCaseStudyView('Offprint')}
           >
-            <div className="mg-cover-inner mg-cover-inner--contain">
-              <video src="/images/more/ai-avatars-opt.mp4" autoPlay muted loop playsInline preload="metadata" aria-hidden="true" />
-            </div>
+            <div className="st-cover of-cover"><OffprintCover /></div>
           </a>
-          <Meta title="UnstableML" sub="Designed an AI workflow enabling content creators to generate AI avatars." tag="AI Tool" />
+          <Meta title="Offprint" sub="Built a Chrome extension that lives over your AI tools, predicts each prompt’s carbon cost, and helps you cut it." tag="AI Tool" />
         </ScrollReveal>
-        ) : (
+
         <ScrollReveal as="article" className="mg-card mg-span-2">
           <Link
             href="/work/hypex"
-            className="mg-cover"
+            className="mg-cover mg-cover--square"
             style={{ background: GRAD.hypex }}
             data-cursor-label="View Case Study"
             data-buddy={MORE_LINES.hypex}
@@ -149,50 +148,7 @@ export function MoreGrid() {
               className="mg-cover-img mg-cover-img--hypex"
             />
           </Link>
-          <Meta title="HYPEX" sub="Led marketing and design efforts for an NFT-based trading game." tag="UI Design" />
-        </ScrollReveal>
-        )}
-
-        {/* EasyPark — moved here from Work for now; case study not yet published */}
-        <ScrollReveal as="article" className="mg-card mg-span-2">
-          <div
-            className="mg-cover"
-            style={{ background: GRAD.fleet, cursor: 'default' }}
-            data-cursor-label="Coming soon"
-            data-buddy={CARD_LINES.easypark}
-            data-buddy-delay={CARD_DELAY_MS}
-            role="img"
-            aria-label="EasyPark case study — coming soon"
-          >
-            <div className="mg-cover-inner">
-              <FleetLogoLoop />
-            </div>
-          </div>
-          <Meta
-            title="EasyPark"
-            sub="Led the research and strategy that validated product-market fit for a parking-planner MVP."
-            tag="UX/UI Design"
-          />
-        </ScrollReveal>
-
-        {/* Row 2 — three columns */}
-        <ScrollReveal as="article" className="mg-card mg-span-2">
-          <div
-            className="mg-cover mg-cover--bleed mg-cover--plain mg-cover--square mg-cover--light"
-            data-cursor-label="Coming soon"
-            data-buddy={MORE_LINES.mountSinai}
-            data-buddy-delay={CARD_DELAY_MS}
-            style={{ cursor: 'default' }}
-          >
-            <Image
-              src="/images/more/sinai-cover.png"
-              alt="Mount Sinai incident reporting app"
-              width={1200}
-              height={900}
-              className="mg-bleed"
-            />
-          </div>
-          <Meta title="Mount Sinai" sub="Designed the UI for an incident-reporting app for hospitals in Africa." tag="UI Design" />
+          <Meta title="HYPEX" sub="Led design and marketing at my first startup, an NFT game for sneakerheads to trade sneakers." tag="UI Design" />
         </ScrollReveal>
 
         <ScrollReveal as="article" className="mg-card mg-span-2">
@@ -200,82 +156,48 @@ export function MoreGrid() {
             href="https://github.com/Spartacau5/studybuddy"
             target="_blank"
             rel="noopener noreferrer"
-            className="mg-cover mg-cover--bleed mg-cover--square"
+            className="mg-cover mg-cover--bleed mg-cover--square mg-cover--buddy"
             data-cursor-label="View Website"
             data-buddy={MORE_LINES.studyBuddy}
             data-buddy-delay={CARD_DELAY_MS}
             aria-label="Study Buddy — view on GitHub"
             onClick={() => analytics.trackCaseStudyView('Study Buddy')}
           >
-            <LazyMount>
-              <video className="mg-bleed" src="/images/more/study-buddy.mp4" autoPlay muted loop playsInline preload="metadata" aria-hidden="true" />
-            </LazyMount>
+            <div className="st-cover mg-scene"><StudyBuddyCover /></div>
           </a>
-          <Meta title="Study Buddy" sub="Built a study companion which helps you avoid distractions." tag="AI Tool" />
+          <Meta title="Study Buddy" sub="Built a desktop companion that keeps you focused while you study. It spots your phone through the webcam, then nudges you back to work." tag="AI Tool" />
         </ScrollReveal>
 
-        <ScrollReveal as="article" className="mg-card mg-span-2">
-          <Link
-            href="/work/microsoft"
-            className="mg-cover mg-cover--bleed mg-cover--square mg-cover--light"
-            data-cursor-label="View Case Study"
-            data-buddy={MORE_LINES.microsoft}
-            data-buddy-delay={CARD_DELAY_MS}
-            aria-label="Microsoft case study"
-            onClick={() => analytics.trackCaseStudyView('Microsoft')}
-          >
-            <Image
-              src="/images/more/microsoft-cover.png"
-              alt="Microsoft × Parsons AI Assistant concept"
-              width={1200}
-              height={900}
-              className="mg-bleed"
-            />
-          </Link>
-          <Meta title="Microsoft" sub="A collaboration with Microsoft's Inclusive Design team on the future of education." tag="UX/UI Design" />
-        </ScrollReveal>
-
-        {/* Row 3 — three across (AI experiments) */}
         <ScrollReveal as="article" className="mg-card mg-span-2">
           <a
             href="/documents/ekko-final-presentation-2026.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="mg-cover"
-            style={{ background: GRAD.ekko }}
+            className="mg-cover mg-cover--bleed mg-cover--square mg-cover--ekko"
             data-cursor-label="View PDF"
             data-buddy={MORE_LINES.ekko}
             data-buddy-delay={CARD_DELAY_MS}
             aria-label="Ekko — view presentation PDF"
             onClick={() => analytics.trackCaseStudyView('Ekko')}
           >
-            <div className="mg-cover-inner">
-              <Image src="/images/more/ekko.jpg" alt="Ekko dashboard" width={1200} height={760} />
-            </div>
+            <div className="st-cover mg-scene"><EkkoCover /></div>
           </a>
-          <Meta title="Ekko" sub="An AI copilot enabling nonprofits to do more with less." tag="Strategy Capstone" />
+          <Meta title="Ekko" sub="Designed an AI copilot that helps nonprofits keep up with policy changes. It flags what’s shifting, who it affects, and what to tell them." tag="Strategy Capstone" />
         </ScrollReveal>
 
         <ScrollReveal as="article" className="mg-card mg-span-2">
-          <a
-            href="https://chromewebstore.google.com/detail/offprint/noolmimnjfhhnkibgledocngcgbkmojl"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mg-cover"
-            style={{ background: GRAD.offprint }}
-            data-cursor-label="View Website"
-            data-buddy={MORE_LINES.offprint}
+          <Link
+            href="/work/microsoft"
+            className="mg-cover mg-cover--bleed mg-cover--square mg-cover--ms"
+            data-cursor-label="View Case Study"
+            data-buddy={MORE_LINES.microsoft}
             data-buddy-delay={CARD_DELAY_MS}
-            aria-label="Offprint — view Chrome extension"
-            onClick={() => analytics.trackCaseStudyView('Offprint')}
+            aria-label="Microsoft case study"
+            onClick={() => analytics.trackCaseStudyView('Microsoft')}
           >
-            <div className="mg-cover-inner">
-              <LazyMount>
-                <video src="/images/offprint-loop.mp4" autoPlay muted loop playsInline preload="metadata" aria-hidden="true" />
-              </LazyMount>
-            </div>
-          </a>
-          <Meta title="Offprint" sub="Built a Chrome extension to track and offset your AI carbon footprint." tag="AI Tool" />
+            <div className="st-cover mg-scene"><MicrosoftCover /></div>
+          </Link>
+          <Meta title="Microsoft" sub="Designed an AI assistant with Microsoft’s Inclusive Design team. It helps specialized teachers with scheduling, admin, and planning." tag="UX/UI Design" />
         </ScrollReveal>
 
         <ScrollReveal as="article" className="mg-card mg-span-2">
@@ -303,31 +225,7 @@ export function MoreGrid() {
               />
             </LazyMount>
           </a>
-          <Meta title="AI Waste Detector" sub="Built an AI waste detector to help you recycle." tag="AI Tool" />
-        </ScrollReveal>
-
-        {/* Row 4 — photography · music · gaming */}
-        <ScrollReveal as="article" className="mg-card mg-span-2">
-          <a
-            href="https://www.behance.net/gallery/72438781/PHTO141-Black-White-Photography-Powelton"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mg-cover mg-cover--bleed mg-cover--tall mg-cover--light"
-            data-cursor-label="View Website"
-            data-buddy={MORE_LINES.photography}
-            data-buddy-delay={CARD_DELAY_MS}
-            aria-label="Photography and art — view on Behance"
-            onClick={() => analytics.trackSocialClick('Behance')}
-          >
-            <Image
-              src="/images/more/photography-art.webp"
-              alt="Black and white photography from Powelton Village"
-              width={1200}
-              height={900}
-              className="mg-bleed"
-            />
-          </a>
-          <Meta title="Photography & Art" sub="Some photography and art I create." />
+          <Meta title="AI Waste Detector" sub="Built a camera tool that takes the guesswork out of recycling. Hold up an item, and it tells you if it’s recyclable or trash." tag="AI Tool" />
         </ScrollReveal>
 
         <ScrollReveal as="article" className="mg-card mg-span-2">
@@ -345,7 +243,7 @@ export function MoreGrid() {
           {/* Line sits on the title: the cursor can't be tracked inside Spotify's embed */}
           <Meta
             title="Raga Beats"
-            sub="I've been producing music for a decade with my childhood friend."
+            sub="The music I’ve been making with my childhood friend for ten years. Press play and have a listen."
             buddy={MORE_LINES.ragaBeats}
           />
         </ScrollReveal>
@@ -374,7 +272,7 @@ export function MoreGrid() {
               onClick={() => analytics.trackSocialClick('YouTube')}
             />
           </div>
-          <Meta title="Gaming" sub="Occasional streams. Top 0.3% COD player. Two-time Elden Lord." />
+          <Meta title="Gaming" sub="My YouTube channel, where I stream now and then. Top 0.3% in COD, and two-time Elden Lord." />
         </ScrollReveal>
         </div>
       </div>

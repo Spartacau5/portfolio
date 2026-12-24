@@ -29,6 +29,7 @@
   font-size: clamp(24px, 3.2vw, 37px);
   line-height: 1.08;
   letter-spacing: -0.02em;
+  text-wrap: balance;
   color: #111;
   margin: 0 0 18px;
 }
@@ -273,6 +274,32 @@
   z-index: 0;
 }
 
+/* ---- Offprint: a chat box with its bar on top, drawn on a 400px scene ---- */
+.of-cover { position: absolute; inset: 0; }
+.of-all { position: absolute; top: 118px; left: 14px; width: 372px; color: rgb(255 255 255 / 95%); font-variant-numeric: tabular-nums; }
+.of-all i { font-style: normal; }
+/* The suggestion rises from behind the bar, so they read as one tool. The window ends halfway down the bar. */
+.of-tips { position: absolute; bottom: calc(100% - 21px); left: 0; right: 0; height: 110px; overflow: hidden; }
+.of-tips p { position: absolute; right: 0; bottom: 0; left: 0; display: flex; align-items: flex-start; gap: 9px; margin: 0; padding: 13px 18px 33px 14px; font-size: 16px; font-weight: 500; line-height: 1.35; color: rgb(255 255 255 / 92%); background: #222625; border-radius: 21px 21px 0 0; box-shadow: inset 0 1px 0 rgb(255 255 255 / 12%); }
+.of-tips p span { text-wrap: balance; }
+.of-tips svg { flex: none; margin-top: 1px; color: #10b981; }
+.of-bar { position: relative; display: flex; align-items: center; gap: 9px; height: 42px; padding: 0 15px 0 9px; font-size: 14px; font-weight: 500; white-space: nowrap; background: #101211; border-radius: 21px; box-shadow: 0 10px 26px rgb(6 60 40 / 24%); }
+.of-level, .of-task { display: grid; align-items: center; }
+.of-level i { grid-area: 1 / 1; padding: 3px 8px; font-size: 12px; font-weight: 600; text-align: center; text-transform: uppercase; letter-spacing: 0.04em; border-radius: 7px; }
+.of-level .is-low { color: #10b981; background: rgb(16 185 129 / 15%); }
+.of-level .is-medium { color: #f59e0b; background: rgb(245 158 11 / 15%); }
+.of-level .is-high { color: #ff6b6b; background: rgb(239 68 68 / 20%); }
+.of-task { flex: 1; color: rgb(255 255 255 / 75%); }
+.of-task i { grid-area: 1 / 1; }
+.of-cost { display: inline-flex; align-items: center; gap: 4px; }
+.of-chat { display: flex; flex-direction: column; justify-content: space-between; height: 134px; margin-top: 10px; padding: 16px 14px 14px 20px; background: #2a2c2b; border-radius: 22px; box-shadow: 0 14px 34px rgb(6 60 40 / 22%); }
+.of-chat p { margin: 0; font-size: 19px; line-height: 1.38; }
+.of-chat p i { display: inline-block; width: 1.5px; height: 20px; margin-left: 1px; vertical-align: -3px; background: #fff; animation: of-caret 1s steps(1) infinite; }
+.of-chat > div { display: flex; align-items: center; justify-content: space-between; }
+.of-send { display: grid; place-items: center; width: 38px; height: 38px; background: #c96442; border-radius: 11px; }
+@keyframes of-caret { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .of-chat p i { animation: none; } }
+
 /* ---- Meta ---- */
 .mg-meta { padding-top: 14px; }
 .mg-meta-row {
@@ -324,7 +351,7 @@
     aspect-ratio: auto;
     height: var(--mg-row-h);
   }
-  /* Inset screenshots (Ekko, Offprint) keep their own 16:10 shape in the
+  /* Inset screenshots (Ekko) keep their own 16:10 shape in the
      narrower covers instead of getting their sides cropped. */
   .mg-grid .mg-span-2 .mg-cover-inner {
     height: auto;

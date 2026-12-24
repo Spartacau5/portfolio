@@ -2,7 +2,8 @@
 
 import Image from 'next/image';
 import { useCallback, useEffect, useLayoutEffect, useState, type ReactNode } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { ScrollReveal } from '../components/ScrollReveal';
 import { useDragScroll } from '../hooks/useDragScroll';
 import { SHOW_TASHVI } from '../lib/flags';
 import { ABOUT_LINES, GALLERY_LINES, RECOMMENDATION_MORE } from '../lib/buddyLines';
@@ -34,7 +35,7 @@ const TABS: { key: string; label: string; header: ReactNode }[] = [
     header: (
       <>
         I’m a designer turned engineer with 5 years in product across B2B SaaS, mobility, and healthcare.
-        I scope products, design them, and code them.
+        I scope, design, and code products.
         <span className="ab-title-break">I’m actively looking for a new role.</span>
       </>
     ),
@@ -44,9 +45,8 @@ const TABS: { key: string; label: string; header: ReactNode }[] = [
     label: 'Design Leads',
     header: (
       <>
-        I take pride in my craft, from the first sketch to the shipped code, and love mentoring earlier career designers (currently mentoring
-        through <ExtLink href="https://growth.aigany.org/amp/">AIGA NY</ExtLink>). I develop cross
-        functional partnerships, and thrive in complex, ambiguous environments.
+        I care about craft, from first sketch to shipped code. I thrive in ambiguity, build strong partnerships across
+        teams, and mentor early-career designers through <ExtLink href="https://growth.aigany.org/amp/">AIGA NY</ExtLink>.
       </>
     ),
   },
@@ -54,21 +54,21 @@ const TABS: { key: string; label: string; header: ReactNode }[] = [
     key: 'fellow-designers',
     label: 'Designers',
     header:
-      'I’m a systems thinker with a high bar for quality. From process to pixels to code, I’ll collaborate with you, learn from you, and help make something we’re proud of.',
+      'I’m a systems thinker with a high bar for quality. I’ll collaborate with you, learn from you, and help make something we’re proud of.',
   },
   {
     key: 'product-managers',
     label: 'Product Managers',
     header:
-      'I’ve worn the product hat too. I interview users, shape requirements, own scope, and pitch the work to leadership. I’ll partner closely with you to generate the highest impact possible.',
+      'I wear the product hat too. I interview users, shape requirements with customers and leadership, own scope, lead teams, and pitch the work. I’ll partner with the right people to make the biggest impact.',
   },
   {
     key: 'engineers',
     label: 'Engineers',
     header: (
       <>
-        I’m {'{designer => engineer}'}: I design in code, build the front end, and can speak
-        “fluently” with you; I built (<ExtLink href="https://arpitahluwalia.com">this.site</ExtLink>) from
+        I’m {'{designer => engineer}'}: I design in code, build the front end, and speak your language. I built (
+        <ExtLink href="https://arpitahluwalia.com">this.site</ExtLink>) from
         scratch{SHOW_TASHVI && <> + (<ExtLink href="https://tashvi.ai">this.one</ExtLink>)</>} &amp;&amp; (
         <ExtLink href="https://www.unstableml.com">this.too</ExtLink>).
       </>
@@ -78,18 +78,19 @@ const TABS: { key: string; label: string; header: ReactNode }[] = [
 
 const COMPACT_HEADER_TABS = new Set(['all', 'recruiters', 'design-leads']);
 
+// How I work, in order: understand it, build it, make the case for it.
 const INTRO = [
   {
-    lead: 'I ask questions before diving into solutions.',
-    body: 'I don’t wait for perfect briefs. I start with questions: What problem are we really solving? For whom? What’s actually possible given our constraints? What does success look like?\n\nThis approach turns ambiguous asks into clear direction. It gets product, eng, and design aligned from the start.',
-  },
-  {
-    lead: 'I know how to operate in product-led organizations where design is still earning influence.',
-    body: 'That means managing up and down, aligning stakeholders, and initiating design-led work without explicit mandate. I speak product and engineering fluently and frame decisions in terms of trade-offs and opportunity costs.\n\nGood design isn’t just “users love it” — it’s design that moves the business forward.',
+    lead: 'I start with the people doing the work.',
+    body: 'Before I design anything, I talk to them and find out where their day gets stuck. At Arrive, that changed the plan: drivers had a bigger problem than the one we set out to solve.',
   },
   {
     lead: 'I design it, then I build it.',
-    body: 'I started in design and moved into engineering, because the best way to test an idea is to make it work. I build working prototypes in code, so people can click through a product instead of imagining it.\n\nIt keeps me honest about scope, and developers get a working spec instead of a stack of screens.',
+    body: 'I work in code, so people can click through an idea instead of imagining it. For Kalshi, that meant a working proof of concept in two weeks, and it won the contract.',
+  },
+  {
+    lead: 'I make the case for it.',
+    body: 'I’ve owned the scope, run the workshops, and pitched to senior leadership. I talk about design in terms of what it takes, what it changes, and why it’s worth building.',
   },
 ];
 
@@ -97,6 +98,8 @@ const INTRO = [
 type Row = { year: string; org: string; role: string; url?: string; buddy?: string };
 
 const EXPERIENCE: Row[] = [
+  { year: 'Now', org: 'Nuaav', role: 'Contract Design Engineer', url: 'https://www.nuaav.com', buddy: ABOUT_LINES.nuaav },
+  { year: 'Now', org: 'Vaapsi', role: 'Founding Product Designer', url: 'https://vaapsi-plum.vercel.app', buddy: ABOUT_LINES.vaapsi },
   { year: '2026', org: 'Tashvi.ai', role: 'Co-founder & Design Lead', url: 'https://tashvi.ai', buddy: ABOUT_LINES.tashvi },
   { year: '2025', org: 'Arrive', role: 'Contract UX Researcher', url: 'https://www.arrive.com', buddy: ABOUT_LINES.arrive },
   { year: '2023', org: 'ZoomInfo', role: 'UX/UI Designer III', url: 'https://www.zoominfo.com', buddy: ABOUT_LINES.zoominfo },
@@ -105,24 +108,31 @@ const EXPERIENCE: Row[] = [
   { year: '2021', org: 'HypeX', role: 'UI Designer', url: '/work/hypex', buddy: ABOUT_LINES.hypex },
 ].filter((r) => SHOW_TASHVI || r.org !== 'Tashvi.ai');
 const LEADERSHIP: Row[] = [
-  { year: 'Present', org: 'AIGA NY', role: 'Mentor', url: 'https://growth.aigany.org/amp/', buddy: ABOUT_LINES.aiga },
+  { year: 'Now', org: 'AIGA NY', role: 'Mentor', url: 'https://growth.aigany.org/amp/', buddy: ABOUT_LINES.aiga },
   { year: '2026', org: 'HackAI @ UTAustin', role: 'Judge', buddy: ABOUT_LINES.hackai },
   { year: '2025', org: 'Figma', role: 'Campus Leader', url: 'https://www.figma.com/education/', buddy: ABOUT_LINES.figma },
   { year: '2021', org: 'TEDxDrexelU', role: 'Vice-President', buddy: ABOUT_LINES.tedx },
 ];
 const COMMUNITY: Row[] = [
-  { year: '2026', org: 'PrabhKiSeva', role: 'Co-Founder', url: 'https://www.prabhkiseva.org/', buddy: ABOUT_LINES.prabhkiseva },
+  { year: 'Now', org: 'PrabhKiSeva', role: 'Co-Founder', url: 'https://www.prabhkiseva.org/', buddy: ABOUT_LINES.prabhkiseva },
   { year: '2025', org: 'ArtMate', role: 'Co-Founder', buddy: ABOUT_LINES.artmate },
 ];
 const AWARDS: Row[] = [
   {
     year: '2025',
     org: 'FigBuild',
-    role: 'Winner',
+    role: 'Won 1st of 54 teams',
     url: 'https://www.linkedin.com/posts/arpitahluwalia_figbuild-dreamscape-coherence-activity-7322781517967933440-gzva',
     buddy: ABOUT_LINES.figbuild,
   },
   { year: '2025', org: 'IDEO: AI x Design Thinking', role: 'Certificate', url: 'https://www.ideou.com/', buddy: ABOUT_LINES.ideo },
+];
+
+const LISTS: [string, Row[]][] = [
+  ['Experience', EXPERIENCE],
+  ['Leadership', LEADERSHIP],
+  ['Community', COMMUNITY],
+  ['Awards & Certifications', AWARDS],
 ];
 
 // Testimonials — split into two columns as in the Figma. Each quote can carry
@@ -278,19 +288,31 @@ function Rows({ items }: { items: Row[] }) {
   );
 }
 
-// Each quote fades in on scroll; `row` staggers the reveal so rows don't all
-// appear at once (left + right of the same row come in together).
+// Quotes come in a row at a time. The second follows just behind the first instead of
+// waiting for its own scroll, so the last one can't be missed at the bottom of a phone.
+const EASE = [0.22, 1, 0.36, 1] as const;
+const quoteRow = { hidden: {}, show: { transition: { staggerChildren: 0.15 } } };
 const quoteFade = {
-  hidden: { opacity: 0, y: 30, filter: 'blur(6px)' },
-  show: (row: number) => ({
-    opacity: 1,
-    y: 0,
-    filter: 'blur(0px)',
-    transition: { duration: 1.8, ease: [0.22, 1, 0.36, 1] as const, delay: row * 0.45 },
-  }),
+  hidden: { opacity: 0, y: 24, filter: 'blur(6px)' },
+  show: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.7, ease: EASE } },
 };
 
-function Quote({ name, role, url, body, more, photo, relation, color, row }: Testimonial & { row: number }) {
+function QuoteRow({ children }: { children: ReactNode }) {
+  const reduce = useReducedMotion();
+  return (
+    <motion.div
+      className="ab-quote-row"
+      variants={quoteRow}
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, amount: reduce ? 0 : 0.18 }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+function Quote({ name, role, url, body, more, photo, relation, color }: Testimonial) {
   const speaks = !!more;
   return (
     <motion.article
@@ -303,10 +325,6 @@ function Quote({ name, role, url, body, more, photo, relation, color, row }: Tes
       data-buddy-delay={speaks ? '380' : undefined}
       data-buddy-width={speaks ? '380' : undefined} // recommendations run long: wider, fewer lines
       variants={quoteFade}
-      custom={row}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, amount: 0.3, margin: '0px 0px -18% 0px' }}
     >
       <p className="ab-quote-body">{body}</p>
       <div className="ab-quote-attr">
@@ -320,37 +338,6 @@ function Quote({ name, role, url, body, more, photo, relation, color, row }: Tes
     </motion.article>
   );
 }
-
-// Intro columns fade in one-by-one, starting ~1s after the header / photo /
-// filter have loaded.
-const introCol = {
-  hidden: { opacity: 0, y: 26, filter: 'blur(8px)' },
-  show: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    filter: 'blur(0px)',
-    transition: { duration: 1.0, ease: [0.22, 1, 0.36, 1] as const, delay: 1.5 + i * 0.9 },
-  }),
-};
-
-// Sections lower on the page fade in smoothly once scrolled into view.
-const scrollFade = {
-  hidden: { opacity: 0, y: 28, filter: 'blur(6px)' },
-  show: {
-    opacity: 1,
-    y: 0,
-    filter: 'blur(0px)',
-    transition: { duration: 1.8, ease: [0.22, 1, 0.36, 1] as const },
-  },
-};
-const scrollFadeProps = {
-  variants: scrollFade,
-  initial: 'hidden' as const,
-  whileInView: 'show' as const,
-  // Trigger later via a negative bottom margin (safe for tall sections, unlike a
-  // high `amount` which can never be reached on mobile).
-  viewport: { once: true, amount: 0.3, margin: '0px 0px -22% 0px' },
-};
 
 export default function About() {
   const [active, setActive] = useState('all');
@@ -496,50 +483,30 @@ export default function About() {
           />
         </motion.div>
 
-        {/* 3-column intro — reveals one-by-one on first scroll */}
+        {/* How I work: three columns, waiting for the first scroll */}
         <section className="ab-intro">
           {INTRO.map((c, i) => (
-            <motion.div
-              key={c.lead}
-              custom={i}
-              variants={introCol}
-              initial="hidden"
-              animate="show"
-            >
+            <ScrollReveal key={c.lead} delay={i * 0.06} afterScroll>
               <p className="ab-intro-lead">{c.lead}</p>
               <p className="ab-intro-body">{c.body}</p>
-            </motion.div>
+            </ScrollReveal>
           ))}
         </section>
 
-        {/* Experience / Leadership — fade in together on scroll */}
-        <motion.section className="ab-cols" {...scrollFadeProps}>
-          <div>
-            <h2 className="ab-h2">Experience</h2>
-            <Rows items={EXPERIENCE} />
-          </div>
-          <div>
-            <h2 className="ab-h2">Leadership</h2>
-            <Rows items={LEADERSHIP} />
-          </div>
-        </motion.section>
-
-        {/* Community / Awards — fade in together on scroll */}
-        <motion.section className="ab-cols" {...scrollFadeProps}>
-          <div>
-            <h2 className="ab-h2">Community</h2>
-            <Rows items={COMMUNITY} />
-          </div>
-          <div>
-            <h2 className="ab-h2">Awards &amp; Certifications</h2>
-            <Rows items={AWARDS} />
-          </div>
-        </motion.section>
+        {/* One grid, so every list is the same distance from the next */}
+        <section className="ab-cols">
+          {LISTS.map(([title, items], i) => (
+            <ScrollReveal key={title} delay={(i % 2) * 0.06}>
+              <h2 className="ab-h2">{title}</h2>
+              <Rows items={items} />
+            </ScrollReveal>
+          ))}
+        </section>
 
         {/* Gallery — each photo fades in as it arrives (on phones they stack into
             one tall column, so fading the whole section waited far too long) */}
         <section className="ab-gallery">
-          {GALLERY.map((g) => {
+          {GALLERY.map((g, i) => {
             const shots = (
               <>
                 <Image
@@ -563,12 +530,7 @@ export default function About() {
             );
             return (
               <figure key={g.cap} data-buddy={g.buddy} data-buddy-delay={g.buddy ? '380' : undefined}>
-                <motion.div
-                  variants={scrollFade}
-                  initial="hidden"
-                  whileInView="show"
-                  viewport={{ once: true, amount: 0.25 }}
-                >
+                <ScrollReveal delay={i * 0.06}>
                 {g.url ? (
                   <a className="ab-shot-link" href={g.url} target="_blank" rel="noopener noreferrer">
                     {shots}
@@ -588,22 +550,28 @@ export default function About() {
                     g.cap
                   )}
                 </figcaption>
-                </motion.div>
+                </ScrollReveal>
               </figure>
             );
           })}
         </section>
 
-        {/* Testimonials — one grid, paired by row so each row's quotes start at
-            the same height (top-aligned). Each fades in on scroll, staggered by row. */}
-        <section className="ab-quotes">
-          {QUOTES_RIGHT.filter((q) => !q.hidden).flatMap((q, i) => {
-            const pair = QUOTES_LEFT.filter((x) => !x.hidden)[i];
-            return [
-              <Quote key={q.name} row={i} {...q} />,
-              ...(pair ? [<Quote key={pair.name} row={i} {...pair} />] : []),
-            ];
-          })}
+        {/* Testimonials — paired by row, so each row's quotes start at the same height */}
+        <section className="ab-praise">
+          <ScrollReveal>
+            <h2 className="ab-h2">From people I’ve worked with</h2>
+          </ScrollReveal>
+          <div className="ab-quotes">
+            {QUOTES_RIGHT.filter((q) => !q.hidden).map((q, i) => {
+              const pair = QUOTES_LEFT.filter((x) => !x.hidden)[i];
+              return (
+                <QuoteRow key={q.name}>
+                  <Quote {...q} />
+                  {pair && <Quote {...pair} />}
+                </QuoteRow>
+              );
+            })}
+          </div>
         </section>
       </div>
     </main>

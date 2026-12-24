@@ -80,7 +80,7 @@ export function MeritonCard() {
             </div>
             <div data-k="teams" className="mc-teams">
                 <div className="mc-from"><Mars size={34} /><b>MARS</b></div>
-                <p>I found 2 extra boxes and a higher freight amount. <span>Did you agree to these?</span></p>
+                <p>I found 2 extra boxes and a higher freight amount. Did you agree to these?</p>
                 <div className="kt-swap">
                     <span data-k="buttons" className="mc-actions"><span data-k="yes" className="st-btn is-ink">Yes</span><span className="st-btn">No</span></span>
                     <span data-k="answered" className="mc-answer">
