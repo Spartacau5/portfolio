@@ -95,7 +95,7 @@ export default function RootLayout({
         <ScrollEnhancements />
         <footer className="site-footer">
           <div className="site-footer__mono site-footer__credit" data-buddy={SITE_LINES.footer}>
-            Designed &amp; built in New York City
+            Thanks for stopping by!
           </div>
           <div className="site-footer__mono site-footer__links">
             <a className="site-footer__link" href="mailto:arpit.ahluwalia1@gmail.com" aria-label="Email Arpit Ahluwalia">Email</a>
