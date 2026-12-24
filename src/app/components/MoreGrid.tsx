@@ -98,17 +98,24 @@ export function MoreGrid() {
         <div className="mg-grid">
         <ScrollReveal as="article" className="mg-card mg-span-2">
           <Link
-            href="/work/ball-knowledge"
-            className="mg-cover mg-cover--bleed mg-cover--square"
+            href="/work/hypex"
+            className="mg-cover mg-cover--square"
+            style={{ background: GRAD.hypex }}
             data-cursor-label="View Case Study"
-            data-buddy={CARD_LINES.ballKnowledge}
+            data-buddy={MORE_LINES.hypex}
             data-buddy-delay={CARD_DELAY_MS}
-            aria-label="Ball Knowledge case study"
-            onClick={() => analytics.trackCaseStudyView('Ball Knowledge')}
+            aria-label="HYPEX case study"
+            onClick={() => analytics.trackCaseStudyView('HYPEX')}
           >
-            <div className="st-cover mg-scene"><BallKnowledgeCover /></div>
+            <Image
+              src="/images/hypex-mockup.png"
+              alt="HYPEX"
+              width={500}
+              height={400}
+              className="mg-cover-img mg-cover-img--hypex"
+            />
           </Link>
-          <Meta title="Ball Knowledge" sub="Built a soccer trivia game for my friends, where every answer takes a shot on goal. The rarer your answer, the better the goal." tag="Game Design" />
+          <Meta title="HYPEX" sub="Led design and marketing at my first startup, an NFT game for sneakerheads to trade sneakers." tag="UI Design" />
         </ScrollReveal>
 
         <ScrollReveal as="article" className="mg-card mg-span-2">
@@ -131,24 +138,17 @@ export function MoreGrid() {
 
         <ScrollReveal as="article" className="mg-card mg-span-2">
           <Link
-            href="/work/hypex"
-            className="mg-cover mg-cover--square"
-            style={{ background: GRAD.hypex }}
+            href="/work/ball-knowledge"
+            className="mg-cover mg-cover--bleed mg-cover--square"
             data-cursor-label="View Case Study"
-            data-buddy={MORE_LINES.hypex}
+            data-buddy={CARD_LINES.ballKnowledge}
             data-buddy-delay={CARD_DELAY_MS}
-            aria-label="HYPEX case study"
-            onClick={() => analytics.trackCaseStudyView('HYPEX')}
+            aria-label="Ball Knowledge case study"
+            onClick={() => analytics.trackCaseStudyView('Ball Knowledge')}
           >
-            <Image
-              src="/images/hypex-mockup.png"
-              alt="HYPEX"
-              width={500}
-              height={400}
-              className="mg-cover-img mg-cover-img--hypex"
-            />
+            <div className="st-cover mg-scene"><BallKnowledgeCover /></div>
           </Link>
-          <Meta title="HYPEX" sub="Led design and marketing at my first startup, an NFT game for sneakerheads to trade sneakers." tag="UI Design" />
+          <Meta title="Ball Knowledge" sub="Built a soccer trivia game for my friends, where every answer takes a shot on goal. The rarer your answer, the better the goal." tag="Game Design" />
         </ScrollReveal>
 
         <ScrollReveal as="article" className="mg-card mg-span-2">
