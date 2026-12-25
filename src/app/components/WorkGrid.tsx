@@ -181,7 +181,7 @@ export function WorkGrid() {
           </Link>
           <Meta
             title="Kalshi"
-            sub="Won a six-figure contract by designing an agentic platform built to run a payments inbox for a multibillion-dollar business across Gmail, Ramp, and Slack."
+            sub="Won a six-figure contract with a two-week proof of concept: an AI agent built to run a payments inbox across Gmail, Ramp, and Slack."
             tag="Design Engineering"
           />
         </ScrollReveal>
@@ -204,7 +204,7 @@ export function WorkGrid() {
           </Link>
           <Meta
             title="Meriton"
-            sub="Designed a platform for six AI agents working together inside MS Teams, built to check and reconcile thousands of invoices for a billion-dollar HVAC network."
+            sub="Designed a platform for six AI agents working together inside MS Teams, built to check and reconcile thousands of invoices for a national HVAC network."
             tag="Design Engineering"
           />
         </ScrollReveal>
@@ -273,7 +273,7 @@ export function WorkGrid() {
           </Link>
           <Meta
             title="Arrive"
-            sub="Transformed fragmented insights into a cohesive 2-year strategy for a $1B+ mobility company."
+            sub="Transformed fragmented insights into a cohesive 2-year strategy for a mobility company in 90+ countries."
             tag="Research & Strategy"
           />
         </ScrollReveal>
