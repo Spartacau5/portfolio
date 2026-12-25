@@ -24,9 +24,9 @@ const NEXT: Record<string, keyof typeof STORIES> = {
     arrive: 'jnj',
     jnj: 'hypex',
     hypex: 'kalshi',
-    vaapsi: 'ball',
-    ball: 'microsoft',
-    microsoft: 'kalshi',
+    vaapsi: 'microsoft',
+    ball: 'kalshi',
+    microsoft: 'ball',
 };
 
 /** How every story ends: the next project, and a way to get in touch. */
