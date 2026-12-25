@@ -23,11 +23,12 @@ const nextConfig = {
       // Older Arrive subpages, hidden for now. `+` leaves /work/arrive itself alone.
       { source: '/work/arrive/:path+', destination: '/work/arrive', permanent: false },
       // Old recruiter decks: gone from the live site, still open in local dev.
-      // /present/overview and /present/rove are shared by link and noindexed, so they stay.
+      // /present/rove is shared by link and noindexed, so it stays.
       ...(process.env.NODE_ENV === 'development'
         ? []
         : [
             { source: '/present', destination: '/', permanent: false },
+            { source: '/present/overview', destination: '/', permanent: false },
             { source: '/present/v1', destination: '/', permanent: false },
           ]),
     ];
