@@ -43,7 +43,7 @@ export default function ZoominfoPage() {
                 </p>
                 <p>
                     We worked through many concepts with our engineers, then ran a two-week pilot with 15 enterprise
-                    customers. <strong>13 of them preferred the new homepage, and searches got 27% faster.</strong>
+                    customers. <strong>13 of them preferred the new homepage, and searches took 27% less time.</strong>
                 </p>
             </Chapter>
 

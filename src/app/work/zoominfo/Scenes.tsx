@@ -267,7 +267,7 @@ export function TimeSaved() {
             <p data-k="source" className="zi-source">* Average across 15 pilot customers, tracked in Amplitude</p>
             <div className="zi-lanes">
                 <div data-k="lane"><small>Old homepage</small><span className="zi-lane"><i data-k="bar" className="is-old" /></span></div>
-                <div data-k="lane"><small>New homepage</small><span className="zi-lane"><i data-k="bar" className="is-new" /><b data-k="saved">27% faster</b></span></div>
+                <div data-k="lane"><small>New homepage</small><span className="zi-lane"><i data-k="bar" className="is-new" /><b data-k="saved">27% less</b></span></div>
             </div>
         </Stage>
     );

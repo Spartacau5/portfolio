@@ -129,12 +129,12 @@ export default function ArrivePage() {
                 </Step>
             </Steps>
 
-            <Chapter title="Same people, same question: from a D+ to an A−">
+            <Chapter title="Same people, same question: from a D+ to an A">
                 <p>
                     At the end, we went back to the seven product managers who had graded their platform a D+, and asked them
                     one more question: if we build all of this, what grade would you give it?
                 </p>
-                <p><strong>This time, the average was an A−.</strong></p>
+                <p><strong>This time, the average was an A.</strong></p>
             </Chapter>
             <Grades after />
 

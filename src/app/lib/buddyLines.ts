@@ -16,7 +16,7 @@ export const CARD_LINES = {
   standardChartered:
     'An AI co-advisor for the bank’s relationship managers: six agents behind one conversation that preps them for client meetings and coaches them live. It just got approved for a **15-person pilot**, which I’m pretty proud of.',
   zoominfo:
-    'This was right when ChatGPT landed. We asked, what if you could just type what you want instead of learning all our filters? In our timed test, people searched **27% faster**.',
+    'This was right when ChatGPT landed. We asked, what if you could just type what you want instead of learning all our filters? In our timed test, searches took **27% less time**.',
   arrive:
     'Arrive’s US and EU teams each had their own plan. We went in to test one product idea, and the interviews told us **not to build it**. That changed what went on the roadmap. So many sticky notes.',
   tashvi:
@@ -117,7 +117,7 @@ export const CASE_LINES = {
   zoominfoFavorite:
     'My favorite detail: even turning the new homepage off asked you why. The people who opted out were data too.',
   arriveStat:
-    'Same product leaders, same rubric, before and after seeing the vision. **D+ to A−** is their grade, not mine.',
+    'Same product leaders, same rubric, before and after seeing the vision. **D+ to A** is their grade, not mine.',
   arriveFavorite:
     'Favorite moment: three workshops with very different priorities landing on one shared roadmap.',
   jnjStat:

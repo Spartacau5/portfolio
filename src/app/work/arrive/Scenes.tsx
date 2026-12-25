@@ -133,7 +133,7 @@ export function Grades({ after }: { after?: boolean }) {
     };
     return (
         <Stage
-            label={after ? 'The same seven people grade the vision. Their average goes from a D plus to an A minus.' : 'Seven sticky notes with grades: C plus, F, C minus, C, D minus, D plus and D. The average is a D plus.'}
+            label={after ? 'The same seven people grade the vision. Their average goes from a D plus to an A.' : 'Seven sticky notes with grades: C plus, F, C minus, C, D minus, D plus and D. The average is a D plus.'}
             size={[1000, 440]} phoneSize={after ? [400, 500] : [400, 520]} build={build} say={after ? CASE_LINES.arriveStat : undefined} className={`ar-grades${after ? ' is-after' : ''}`}
         >
             <div className="ar-notes">
@@ -143,7 +143,7 @@ export function Grades({ after }: { after?: boolean }) {
                 <small>{after ? 'The platform they had' : 'Average grade'}</small>
                 <strong><span data-k="avg-old">D+</span></strong>
             </div>
-            {after && <div data-k="new-avg" className="ar-avg is-new"><small>The platform we planned</small><strong>A−</strong></div>}
+            {after && <div data-k="new-avg" className="ar-avg is-new"><small>The platform we planned</small><strong>A</strong></div>}
         </Stage>
     );
 }
