@@ -699,34 +699,50 @@ button.kt-set-rule { cursor: pointer; }
 .is-phone.st-scene .kt-open-row .grow b { overflow: hidden; text-overflow: ellipsis; }
 .mt-po .st-scene > :not(.st-cursor) { translate: 40px 52px; }
 
-/* ---- Home page card, Kalshi: every email ends somewhere different ---- */
+/* Shared by every home page card */
 .st-cover .st-stage { height: 100%; background: none; }
-.kc-lines { position: absolute; inset: 0; }
-.kc-lines path { stroke: rgb(0 90 60 / 16%); stroke-width: 2.500; }
-.kc-lines .is-on { stroke: var(--accent); stroke-width: 3.500; stroke-linecap: round; }
-.kc-lines .is-danger .is-on { stroke: var(--danger); }
-.kc-core, .kc-ring { position: absolute; top: 270px; left: 400px; width: 120px; height: 120px; border-radius: 30px; }
-.kc-core { display: grid; place-items: center; color: #fff; background: #064635; box-shadow: 0 18px 44px rgb(6 70 53 / 34%); }
-.kc-ring { border: 3px solid var(--accent); }
-.kc-item { position: absolute; top: var(--y); display: flex; align-items: center; gap: 14px; height: 84px; padding: 0 16px; background: #fff; border-radius: 16px; box-shadow: 0 0 0 1px rgb(20 36 28 / 5%), 0 12px 32px rgb(20 60 40 / 12%); }
-.kc-item.is-mail { left: 30px; width: 300px; }
-.kc-item.is-did { left: 590px; width: 340px; }
-.kc-item b, .kc-item small { display: block; white-space: nowrap; }
-.kc-item b { font-size: 21px; line-height: 1.25; }
-.kc-item small { font-size: 18px; }
-.kc-icon { display: grid; place-items: center; flex: none; width: 52px; height: 52px; background: #f1f5f2; border-radius: 13px; }
-.kc-item.is-danger .kc-icon { color: var(--danger); background: var(--danger-soft); }
-.kc-item.is-danger b { color: var(--danger); }
-/* On a phone, one email at a time, top to bottom. */
-.is-phone .kc-lines { display: none; }
-.is-phone :is(.kc-core, .kc-ring) { top: 105px; left: 167px; width: 66px; height: 66px; border-radius: 18px; }
-.is-phone .kc-core svg { width: 36px; height: 36px; }
-.is-phone .kc-item.kc-item { left: 60px; width: 280px; height: 66px; padding: 0 12px; border-radius: 14px; }
-.is-phone .kc-item.is-mail { top: 22px; }
-.is-phone .kc-item.is-did { top: 188px; }
-.is-phone .kc-item b { font-size: 17px; }
-.is-phone .kc-item small { font-size: 15px; }
-.is-phone .kc-icon { width: 42px; height: 42px; border-radius: 11px; }
+
+/* ---- Home page card, Kalshi: Tally between Gmail, Ramp and Slack ---- */
+.kh-links { position: absolute; inset: 0; width: 100%; height: 100%; }
+.kh-token { position: absolute; top: 0; left: 0; display: grid; place-items: center; width: 54px; height: 54px; margin: -27px 0 0 -27px; color: #064635; background: #fff; border-radius: 50%; box-shadow: 0 6px 18px rgb(0 60 40 / 26%); }
+.kh-tile { position: absolute; width: 124px; height: 124px; overflow: hidden; translate: -50% -50%; background: #fff; border-radius: 30px; box-shadow: 0 0 0 1px rgb(0 50 34 / 5%), 0 18px 44px rgb(0 70 48 / 26%); }
+.kh-tile.is-gmail { top: 318px; left: 168px; }
+.kh-tile.is-ramp { top: 160px; left: 792px; }
+.kh-tile.is-slack { top: 484px; left: 792px; }
+.kh-logo { position: absolute; top: 50%; left: 50%; display: grid; place-items: center; translate: -50% -50%; color: #111; }
+.kh-tile .kh-name { position: absolute; top: 25px; left: 66px; font-size: 19px; line-height: 26px; }
+.kh-tile p { position: absolute; top: 70px; left: 24px; width: 244px; margin: 0; font-size: 23px; line-height: 1.32; color: #38463f; }
+.kh-tile p b { display: block; font-weight: 600; color: #111; }
+.kh-tile p strong { display: block; font-size: 40px; font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; color: #111; }
+.kh-tile p em { display: flex; align-items: center; gap: 8px; margin-top: 5px; font-size: 20px; font-style: normal; font-weight: 500; color: #00704b; }
+.kh-tile p q { quotes: none; }
+.kh-tile p.is-foot { top: 148px; }
+.kh-tile.is-ramp p.is-foot { top: 146px; }
+.kh-tile p.is-foot b { display: inline; margin-right: 8px; }
+.kh-tally { position: absolute; top: 218px; left: 380px; display: grid; place-items: center; width: 200px; height: 200px; background: #064635; border-radius: 48px; box-shadow: 0 24px 60px rgb(0 60 40 / 38%); }
+.kh-tally svg { width: 142px; height: 142px; }
+.kh-say { position: absolute; top: 442px; left: 330px; display: grid; justify-items: center; width: 300px; font-size: 26px; font-weight: 500; color: #03281d; }
+.kh-say span { grid-area: 1 / 1; }
+.is-phone .kh-token { width: 26px; height: 26px; margin: -13px 0 0 -13px; }
+.is-phone .kh-token svg { width: 14px; }
+.is-phone .kh-tile { width: 54px; height: 54px; border-radius: 14px; box-shadow: 0 0 0 1px rgb(0 50 34 / 5%), 0 8px 20px rgb(0 70 48 / 24%); }
+.is-phone .kh-tile.is-gmail { top: 132.5px; left: 70px; }
+.is-phone .kh-tile.is-ramp { top: 66.67px; left: 330px; }
+.is-phone .kh-tile.is-slack { top: 201.67px; left: 330px; }
+.is-phone .is-gmail .kh-logo svg { width: 27px; height: auto; }
+.is-phone .is-ramp .kh-logo svg { width: 40px; height: auto; }
+.is-phone .is-slack .kh-logo svg { width: 27px; height: 27px; }
+.is-phone .kh-tile .kh-name { top: 9px; left: 30px; font-size: 11.5px; line-height: 16px; }
+.is-phone .kh-tile p { top: 31px; left: 11px; width: 112px; font-size: 12.5px; line-height: 1.3; }
+.is-phone .kh-tile p strong { font-size: 20px; }
+.is-phone .kh-tile p em { gap: 4px; margin-top: 3px; font-size: 11.5px; }
+.is-phone .kh-tile p em svg { width: 12px; height: 12px; }
+.is-phone .kh-tile p.is-foot, .is-phone .kh-tile.is-ramp p.is-foot { top: 68px; }
+.is-phone .kh-tile p.is-foot b { margin-right: 4px; }
+.is-phone .kh-tile.is-slack p { left: 10px; font-size: 12px; white-space: nowrap; }
+.is-phone .kh-tally { top: 93.5px; left: 161px; width: 78px; height: 78px; border-radius: 20px; }
+.is-phone .kh-tally svg { width: 56px; height: 56px; }
+.is-phone .kh-say { top: 180px; left: 140px; width: 120px; font-size: 13px; }
 
 /* ---- Home page card, Meriton: one invoice up close, and one question ---- */
 .mc-bill, .mc-teams { position: absolute; background: #fff; box-shadow: 0 0 0 1px rgb(60 30 10 / 5%), 0 20px 56px rgb(90 45 15 / 16%); }
