@@ -81,9 +81,9 @@ export function Ring() {
         const poses = $(phone ? 'pose-m' : 'pose');
         tl.set(poses, { opacity: 0 }, 0).set(poses[0], { opacity: 1 }, 0);
         poses.forEach((pose, i) => {
-            if (i) tl.set(pose, { zIndex: i }, 0).to(pose, { opacity: 1, duration: 0.45, ease: 'power1.inOut' }, i * 2.3);
+            if (i) tl.set(pose, { zIndex: i }, 0).to(pose, { opacity: 1, duration: 0.45, ease: 'power1.inOut' }, i * 1.8);
         });
-        tl.addLabel('rest', 3.5).to(poses.slice(1), { opacity: 0, duration: 0.5 }, poses.length * 2.3);
+        tl.addLabel('rest', 2.9).to(poses.slice(1), { opacity: 0, duration: 0.5 }, poses.length * 1.8);
     };
     return (
         <Stage className="vp-ring" size={[1440, 900]} phoneSize={[390, 690]} build={build}

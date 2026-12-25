@@ -9,7 +9,7 @@
     max-width: 900px;
     margin: 0 auto;
     padding: 2rem 1.5rem 4rem;
-    font-family: Graphik, sans-serif;
+    font-family: var(--font-sans);
     overflow-x: hidden;
 }
 
@@ -281,7 +281,7 @@
 .showcase-caption {
     text-align: right;
     margin-top: 0.4rem;
-    font-family: Graphik, sans-serif;
+    font-family: var(--font-sans);
     font-size: 13px;
     font-weight: 300;
     font-style: italic;
@@ -2437,7 +2437,7 @@
 }
 
 .arrive-card-tagline {
-    font-family: Graphik, sans-serif;
+    font-family: var(--font-sans);
     font-weight: 500;
     color: #fff;
     font-size: clamp(11px, 1vw, 15px);
@@ -2493,7 +2493,7 @@
 }
 
 .arrive-hero-tagline {
-    font-family: Graphik, sans-serif;
+    font-family: var(--font-sans);
     font-weight: 500;
     color: #fff;
     font-size: clamp(15px, 1.4vw, 22px);
@@ -2691,7 +2691,7 @@ html.arrive-immersive body > nav {
 }
 
 .arrive-cs-eyebrow {
-    font-family: Graphik, 'Neue Montreal', system-ui, sans-serif;
+    font-family: var(--font-sans);
     font-size: 12px;
     font-weight: 500;
     text-transform: uppercase;
@@ -2701,7 +2701,7 @@ html.arrive-immersive body > nav {
 }
 
 .arrive-cs-heading {
-    font-family: Georgia, 'Times New Roman', serif;
+    font-family: var(--font-sans);
     font-weight: 400;
     font-size: clamp(2.25rem, 5vw, 3.25rem);
     line-height: 1.08;
@@ -2743,7 +2743,7 @@ html.arrive-immersive .cs-side-nav {
     align-items: center;
     gap: 0.55rem;
     margin-bottom: 2.25rem;
-    font-family: Graphik, 'Neue Montreal', system-ui, sans-serif;
+    font-family: var(--font-sans);
     font-size: 15px;
     font-weight: 500;
     text-transform: uppercase;
@@ -2776,7 +2776,7 @@ html.arrive-immersive .cs-side-nav {
     /* Parent/outer sections sit flush to the left of the rail. */
     text-align: left;
     width: 100%;
-    font-family: Graphik, 'Neue Montreal', system-ui, sans-serif;
+    font-family: var(--font-sans);
     font-size: 17px;
     line-height: 1.3;
     color: #9aa0a8;
@@ -2823,7 +2823,7 @@ html.arrive-immersive .cs-side-nav {
     padding: 0;
     cursor: pointer;
     text-align: right;
-    font-family: Graphik, 'Neue Montreal', system-ui, sans-serif;
+    font-family: var(--font-sans);
     font-size: 14px;
     line-height: 1.3;
     color: #b3b8c0;
@@ -2860,7 +2860,7 @@ html.arrive-immersive .cs-side-nav {
 }
 
 .arrive-cs-title {
-    font-family: Georgia, 'Times New Roman', serif;
+    font-family: var(--font-sans);
     font-style: italic;
     font-weight: 500;
     font-size: 64px;
@@ -2925,7 +2925,7 @@ html.arrive-immersive .cs-side-nav {
     width: max-content;
     max-width: 220px;
     box-shadow: 0 10px 24px rgba(15, 23, 42, 0.22);
-    font-family: Graphik, 'Neue Montreal', system-ui, sans-serif;
+    font-family: var(--font-sans);
 }
 
 .zi-anno-note-chip {
@@ -2987,7 +2987,7 @@ html.arrive-immersive .cs-side-nav {
     font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.12em;
-    font-family: Graphik, sans-serif;
+    font-family: var(--font-sans);
 }
 .zi-design-header::before,
 .zi-design-header::after {
@@ -3017,7 +3017,7 @@ html.arrive-immersive .cs-side-nav {
 
 /* Stat callout inside a block body */
 .zi-block-stat {
-    font-family: Georgia, 'Times New Roman', serif;
+    font-family: var(--font-sans);
     font-style: italic;
     font-size: 22px;
     line-height: 1.35;
@@ -3037,7 +3037,7 @@ html.arrive-immersive .cs-side-nav {
 }
 
 .zi-quote-text {
-    font-family: Georgia, 'Times New Roman', serif;
+    font-family: var(--font-sans);
     font-style: italic;
     font-size: 19px;
     line-height: 1.5;
@@ -3048,7 +3048,7 @@ html.arrive-immersive .cs-side-nav {
 .zi-quote-author {
     display: block;
     margin-top: 0.4rem;
-    font-family: Graphik, 'Neue Montreal', system-ui, sans-serif;
+    font-family: var(--font-sans);
     font-size: 13px;
     font-weight: 500;
     letter-spacing: 0.02em;
@@ -3085,7 +3085,7 @@ html.arrive-immersive .cs-side-nav {
 }
 
 .zi-insight-title {
-    font-family: Georgia, 'Times New Roman', serif;
+    font-family: var(--font-sans);
     font-style: italic;
     font-weight: 400;
     font-size: clamp(26px, 3.2vw, 40px);
@@ -3099,7 +3099,7 @@ html.arrive-immersive .cs-side-nav {
     font-size: 15px;
     line-height: 1.65;
     color: #4b5563;
-    font-family: Graphik, sans-serif;
+    font-family: var(--font-sans);
 }
 
 .zi-insight-body p {
@@ -3164,7 +3164,7 @@ html.arrive-immersive .cs-side-nav {
 
 .zi-ref-cap {
     padding: 9px 12px 10px;
-    font-family: Graphik, 'Neue Montreal', system-ui, sans-serif;
+    font-family: var(--font-sans);
     font-size: 11.5px;
     font-weight: 500;
     letter-spacing: 0.04em;
@@ -3237,7 +3237,7 @@ html.arrive-immersive .cs-side-nav {
     width: 2210px;
     max-width: none;
     height: auto;
-    font-family: Graphik, 'Neue Montreal', system-ui, -apple-system, sans-serif;
+    font-family: var(--font-sans);
     font-weight: 500;
 }
 
@@ -3258,7 +3258,7 @@ html.arrive-immersive .cs-side-nav {
 }
 
 .zi-dark-placeholder-label {
-    font-family: Graphik, sans-serif;
+    font-family: var(--font-sans);
     font-size: 13px;
     font-weight: 400;
     color: #475569;
@@ -3283,7 +3283,7 @@ html.arrive-immersive .cs-side-nav {
 /* Future Concepts — same column/aesthetic as an insight block, but a smaller
    "mini" header and a stack of numbered concept videos. */
 .zi-future-header {
-    font-family: Georgia, 'Times New Roman', serif;
+    font-family: var(--font-sans);
     font-style: italic;
     font-weight: 400;
     font-size: clamp(20px, 2.2vw, 26px);
@@ -3301,7 +3301,7 @@ html.arrive-immersive .cs-side-nav {
 }
 
 .zi-future-item-title {
-    font-family: Graphik, sans-serif;
+    font-family: var(--font-sans);
     font-size: 16px;
     font-weight: 600;
     color: #111;
@@ -3319,14 +3319,14 @@ html.arrive-immersive .cs-side-nav {
     font-size: 15px;
     line-height: 1.65;
     color: #4b5563;
-    font-family: Graphik, sans-serif;
+    font-family: var(--font-sans);
     text-align: left;
     margin: 0 0 1.25rem;
 }
 
 /* Numbered sub-headers inside the Solution block (#1, #2, #3) */
 .zi-sol-subhead {
-    font-family: Graphik, sans-serif;
+    font-family: var(--font-sans);
     font-size: 17px;
     font-weight: 600;
     color: #111;
@@ -3490,7 +3490,7 @@ html.arrive-immersive .cs-side-nav {
 }
 
 .zi-reqs-panel-title {
-    font-family: Graphik, sans-serif;
+    font-family: var(--font-sans);
     font-weight: 600;
     font-size: 15px;
     letter-spacing: -0.01em;
@@ -3498,7 +3498,7 @@ html.arrive-immersive .cs-side-nav {
 }
 
 .zi-reqs-panel-sub {
-    font-family: Graphik, sans-serif;
+    font-family: var(--font-sans);
     font-size: 12px;
     color: #9ca3af;
 }
@@ -3526,7 +3526,7 @@ html.arrive-immersive .cs-side-nav {
     flex-shrink: 0;
     width: 46px;
     text-align: center;
-    font-family: Graphik, sans-serif;
+    font-family: var(--font-sans);
     font-size: 10px;
     font-weight: 600;
     letter-spacing: 0.04em;
@@ -3554,14 +3554,14 @@ html.arrive-immersive .cs-side-nav {
 }
 
 .zi-req-text {
-    font-family: Graphik, sans-serif;
+    font-family: var(--font-sans);
     font-size: 14.5px;
     line-height: 1.5;
     color: #1f2937;
 }
 
 .zi-req-note {
-    font-family: Graphik, sans-serif;
+    font-family: var(--font-sans);
     font-size: 12.5px;
     line-height: 1.45;
     color: #9ca3af;
@@ -3614,7 +3614,7 @@ html.arrive-immersive .cs-side-nav {
 }
 
 .zi-proc-title {
-    font-family: Graphik, sans-serif;
+    font-family: var(--font-sans);
     font-weight: 600;
     font-size: 15px;
     letter-spacing: -0.01em;
@@ -3622,7 +3622,7 @@ html.arrive-immersive .cs-side-nav {
 }
 
 .zi-proc-sub {
-    font-family: Graphik, sans-serif;
+    font-family: var(--font-sans);
     font-size: 12px;
     color: #9ca3af;
 }
@@ -3663,7 +3663,7 @@ html.arrive-immersive .cs-side-nav {
     place-items: center;
     background: #f1f3f7;
     color: #4b5563;
-    font-family: Graphik, sans-serif;
+    font-family: var(--font-sans);
     font-weight: 600;
     font-size: 13px;
     transition: background 0.2s ease, color 0.2s ease;
@@ -3683,14 +3683,14 @@ html.arrive-immersive .cs-side-nav {
 }
 
 .zi-proc-name {
-    font-family: Graphik, sans-serif;
+    font-family: var(--font-sans);
     font-weight: 600;
     font-size: 14px;
     color: #111;
 }
 
 .zi-proc-summary {
-    font-family: Graphik, sans-serif;
+    font-family: var(--font-sans);
     font-size: 12px;
     line-height: 1.35;
     color: #9ca3af;
@@ -3735,7 +3735,7 @@ html.arrive-immersive .cs-side-nav {
 
 .zi-proc-steps li {
     position: relative;
-    font-family: Graphik, sans-serif;
+    font-family: var(--font-sans);
     font-size: 12.5px;
     line-height: 1.5;
     color: #4b5563;
@@ -3758,7 +3758,7 @@ html.arrive-immersive .cs-side-nav {
     padding: 0.55rem 0.7rem;
     background: #f7f8fa;
     border-radius: 8px;
-    font-family: Graphik, sans-serif;
+    font-family: var(--font-sans);
     font-size: 12px;
     line-height: 1.45;
     color: #374151;
@@ -3938,7 +3938,7 @@ html.arrive-immersive .cs-side-nav {
 }
 
 .arrive-split-title {
-    font-family: Graphik, sans-serif;
+    font-family: var(--font-sans);
     font-style: normal;
     font-size: 27px;
     font-weight: 700;
@@ -4107,7 +4107,7 @@ html.arrive-immersive .cs-side-nav {
 }
 
 .arrive-cs-block-label {
-    font-family: Georgia, 'Times New Roman', serif;
+    font-family: var(--font-sans);
     font-style: italic;
     font-weight: 400;
     font-size: 22px;
@@ -4290,7 +4290,7 @@ html.arrive-immersive .cs-side-nav {
 }
 
 .arrive-cs-block-stat {
-    font-family: Georgia, 'Times New Roman', serif;
+    font-family: var(--font-sans);
     font-style: italic;
     font-size: 25px;
     line-height: 1.35;
@@ -5412,7 +5412,7 @@ button.arrive-cs-block-source {
     position: absolute;
     left: 0;
     top: -1.6rem;
-    font-family: Georgia, 'Times New Roman', serif;
+    font-family: var(--font-sans);
     font-size: 92px;
     line-height: 1;
     color: #e3e4ea;
@@ -5550,7 +5550,7 @@ button.arrive-cs-block-source {
 }
 .sw-hmw-q {
     margin: 0;
-    font-family: Georgia, 'Times New Roman', serif;
+    font-family: var(--font-sans);
     font-style: italic;
     font-size: clamp(19px, 2.6vw, 26px);
     line-height: 1.32;
@@ -5695,7 +5695,7 @@ button.arrive-cs-block-source {
     justify-content: center;
 }
 .sw-converge-arrow span {
-    font-family: Georgia, serif;
+    font-family: var(--font-sans);
     font-style: italic;
     font-size: 13px;
     color: var(--muted);

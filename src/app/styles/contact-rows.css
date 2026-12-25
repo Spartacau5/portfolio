@@ -1,0 +1,56 @@
+/* Email (click to copy) and LinkedIn rows. */
+.ct-rows { --ct-ease: cubic-bezier(0.22, 1, 0.36, 1); --ct-spring: cubic-bezier(0.34, 1.56, 0.64, 1); --ct-green: #16794a; position: relative; display: grid; gap: 2px; width: 100%; }
+.ct-rows .ct-row {
+  display: grid; grid-template-columns: 20px minmax(0, 1fr) 28px; align-items: center; column-gap: 12px;
+  width: 100%; min-height: 48px; padding: 0 10px 0 14px;
+  font-family: var(--font-sans); font-size: 14px; font-weight: 500; line-height: 20px; letter-spacing: 0; text-align: left; text-decoration: none; color: #111;
+  background: transparent; border: 0; border-radius: 10px; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.16s var(--ct-ease);
+}
+.ct-rows .ct-row:focus-visible { outline: 2px solid #111; outline-offset: -2px; background: #f1f2f4; }
+.ct-rows .ct-row:active { transform: scale(0.985); }
+.ct-icon { display: block; width: 20px; height: 20px; }
+a.ct-row .ct-icon { width: 18px; height: 18px; margin-left: 1px; }
+
+/* The address rolls up and "Copied" rolls in behind it. */
+.ct-words { display: grid; min-width: 0; }
+.ct-words > span { grid-area: 1 / 1; white-space: nowrap; transition: transform 0.36s var(--ct-ease), opacity 0.2s ease, filter 0.2s ease; }
+.ct-done { opacity: 0; filter: blur(3px); transform: translateY(12px); }
+.is-copied .ct-address { opacity: 0; filter: blur(3px); transform: translateY(-12px); }
+.is-copied .ct-done { opacity: 1; filter: none; transform: none; }
+
+/* Copy and arrow wait for the pointer. Touch screens have none, so there they always show. */
+.ct-action { position: relative; display: block; width: 28px; height: 28px; }
+.ct-action svg { position: absolute; inset: 4px; width: 20px; height: 20px; overflow: visible; }
+.ct-copy, .ct-arrow { color: #4b5560; transition: opacity 0.18s ease, transform 0.28s var(--ct-ease); }
+.ct-copy path, .ct-copy rect { transition: transform 0.32s var(--ct-spring); }
+.ct-check { opacity: 0; transition: opacity 0.16s ease; }
+.ct-disc { fill: var(--ct-green); transform-origin: 50% 50%; }
+.ct-ring { stroke: var(--ct-green); stroke-width: 1.5; opacity: 0; transform-origin: 50% 50%; }
+.ct-tick { stroke: #fff; stroke-width: 1.800; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+@media (hover: hover) and (min-width: 768px) {
+  .ct-copy, .ct-arrow { opacity: 0; transform: scale(0.8); }
+  .ct-arrow { transform: translate(-4px, 4px); }
+  .ct-copy-back { transform: translate(2px, 2px); }
+  .ct-copy-front { transform: translate(-1.500px, -1.500px); }
+  .ct-rows .ct-row:hover { background: #f1f2f4; }
+  .ct-row:hover :is(.ct-copy, .ct-arrow, .ct-copy-back, .ct-copy-front) { opacity: 1; transform: none; }
+}
+.ct-row:focus-visible :is(.ct-copy, .ct-arrow, .ct-copy-back, .ct-copy-front) { opacity: 1; transform: none; }
+
+/* Copied: the row turns green, the tick pops and draws itself, and one ring goes out. */
+.ct-rows .ct-row.is-copied { color: var(--ct-green); background: #e7f5ed; }
+.ct-rows .is-copied .ct-copy { opacity: 0; transform: scale(0.5); }
+.is-copied .ct-check { opacity: 1; transition: none; }
+.is-copied .ct-disc { animation: ct-pop 0.42s var(--ct-spring) both; }
+.is-copied .ct-tick { animation: ct-draw 0.28s 0.14s var(--ct-ease) both; }
+.is-copied .ct-ring { animation: ct-out 0.6s 0.08s var(--ct-ease) both; }
+@keyframes ct-pop { from { transform: scale(0.3); } }
+@keyframes ct-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes ct-out { from { opacity: 0.55; transform: scale(0.9); } to { opacity: 0; transform: scale(1.750); } }
+
+.ct-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ct-rows .ct-row, .ct-rows .ct-row *, .ct-rows .ct-row:active { animation: none !important; transform: none !important; filter: none !important; }
+}

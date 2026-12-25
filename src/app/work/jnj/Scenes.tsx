@@ -29,9 +29,9 @@ export function Hero() {
             const start = first ? 0.1 : '>-0.2';
             tl.fromTo(windows(name), { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.14 }, start);
             if (first) tl.addLabel('rest');
-            tl.to($(name), { y: () => reach($(name)[0]) * 0.85, duration: 9, ease: 'sine.inOut' }, '>0.5')
-                .to($(`${name}-m`), { y: () => reach($(`${name}-m`)[0]) * 0.6, duration: 9, ease: 'sine.inOut' }, '<0.15')
-                .to(windows(name), { autoAlpha: 0, y: -30, duration: 0.5, ease: 'power2.in' }, '>0.6');
+            tl.to($(name), { y: () => reach($(name)[0]) * 0.85, duration: 5.5, ease: 'sine.inOut' }, '>0.3')
+                .to($(`${name}-m`), { y: () => reach($(`${name}-m`)[0]) * 0.6, duration: 5.5, ease: 'sine.inOut' }, '<0.15')
+                .to(windows(name), { autoAlpha: 0, y: -30, duration: 0.5, ease: 'power2.in' }, '>0.3');
         };
         tl.set([...windows('health'), ...windows('inclusion')], { autoAlpha: 0 });
         pass('health', true);
@@ -130,7 +130,7 @@ export function Peers() {
             tl.fromTo(shot, { autoAlpha: 0, x: 40, rotate: 1.5 }, { autoAlpha: 1, x: 0, rotate: 0, duration: 0.55 }, i ? '>-0.25' : 0.1)
                 .fromTo(lines[i], { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.35 }, '<0.2');
             if (i === 0) tl.addLabel('rest');
-            tl.to(shot, { autoAlpha: 0, x: -40, duration: 0.4, ease: 'power2.in' }, '>1.9').to(lines[i], { autoAlpha: 0, duration: 0.25 }, '<');
+            tl.to(shot, { autoAlpha: 0, x: -40, duration: 0.4, ease: 'power2.in' }, '>1.5').to(lines[i], { autoAlpha: 0, duration: 0.25 }, '<');
         });
     };
     return (
@@ -151,22 +151,22 @@ const MENU_A = ['Our Approach', 'Defeating COVID-19', 'Better Health for All', '
 const MENU_B = ['Our Approach', 'Global Health Equity', 'Our People', 'Environmental Health', 'Responsible Business Practices', 'Reporting Hub'];
 
 export function Vote() {
-    const build = ({ tl, $, at, phone }: Kit) => {
+    const build = ({ tl, $, at }: Kit) => {
         const [from, to] = [at('covid', 0, 0), at('spot', 0, 0)];
         tl.set($('chip'), { ...from, autoAlpha: 0 }).set($('spot'), { autoAlpha: 0 }).set($('dot'), { scale: 0, backgroundColor: '#c9c5cd' })
             .set($('open'), { color: '#2b2b32' })
             .fromTo($('a'), { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0 }, 0.1)
-            .fromTo($('b'), { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0 }, 0.9)
-            .fromTo($('drop'), { autoAlpha: 0, y: -10 }, { autoAlpha: 1, y: 0 }, 1.9)
-            .to($('open'), { color: '#2222c4', duration: 0.2 }, 1.9)
+            .fromTo($('b'), { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0 }, 0.7)
+            .fromTo($('drop'), { autoAlpha: 0, y: -10 }, { autoAlpha: 1, y: 0 }, 1.5)
+            .to($('open'), { color: '#2222c4', duration: 0.2 }, 1.5)
             // COVID-19 moves out of the top level, and in beside everything else J&J works on.
-            .to($('chip'), { autoAlpha: 1, duration: 0.2 }, 2.7)
-            .to($('chip'), { ...to, duration: 1.1, ease: 'power3.inOut' }, 3.1)
-            .to($('spot'), { autoAlpha: 1, duration: 0.2 }, 4.15).to($('chip'), { autoAlpha: 0, duration: 0.2 }, 4.2)
-            .fromTo($('votes'), { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0 }, 5)
-            .to($('dot'), { scale: 1, duration: 0.3, stagger: 0.06, ease: 'back.out(2)' }, 5.1)
-            .to($('dot').slice(0, 8), { backgroundColor: '#3030ff', duration: 0.2, stagger: 0.13 }, 6.1)
-            .addLabel('rest', phone ? 7.6 : 7.6).to({}, { duration: 3.6 }, 7.6)
+            .to($('chip'), { autoAlpha: 1, duration: 0.2 }, 2.1)
+            .to($('chip'), { ...to, duration: 1.1, ease: 'power3.inOut' }, 2.4)
+            .to($('spot'), { autoAlpha: 1, duration: 0.2 }, 3.45).to($('chip'), { autoAlpha: 0, duration: 0.2 }, 3.5)
+            .fromTo($('votes'), { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0 }, 4)
+            .to($('dot'), { scale: 1, duration: 0.3, stagger: 0.06, ease: 'back.out(2)' }, 4.1)
+            .to($('dot').slice(0, 8), { backgroundColor: '#3030ff', duration: 0.2, stagger: 0.13 }, 5)
+            .addLabel('rest', 6.4).to({}, { duration: 3.6 }, 6.4)
             .to([...$('a'), ...$('b'), ...$('drop'), ...$('votes')], { autoAlpha: 0, duration: 0.4 });
     };
     return (
@@ -263,7 +263,7 @@ export function PhoneMenu() {
             .fromTo($('device'), { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.7 }, 0.1)
             .to($('tap'), { autoAlpha: 1, scale: 1, duration: 0.3 }, 1.6).to($('tap'), { autoAlpha: 0, scale: 1.5, duration: 0.35 })
             .to($('menu'), { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.6, ease: 'power3.inOut' }, '<')
-            .addLabel('rest').to({}, { duration: 2.8 })
+            .addLabel('rest').to({}, { duration: 1.8 })
             .to($('tap'), { autoAlpha: 1, scale: 1, duration: 0.3 }).to($('tap'), { autoAlpha: 0, scale: 1.5, duration: 0.35 })
             .to($('menu'), { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.5, ease: 'power3.inOut' }, '<')
             .to($('page'), { y: -900, duration: 4, ease: 'sine.inOut' }, '>0.2')
@@ -286,8 +286,8 @@ export function StoriesFirst() {
         const page = $('page')[0];
         const to = (y: number) => -(page.offsetHeight * y);
         tl.set(page, { y: 0 }).fromTo($('window'), { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.7 }, 0.1)
-            .to(page, { y: to(0.21), duration: 1.8, ease: 'power2.inOut' }, 1.6)
-            .to(page, { y: to(0.53), duration: 2, ease: 'power2.inOut' }, '+=1.4')
+            .to(page, { y: to(0.21), duration: 1.8, ease: 'power2.inOut' }, 1.2)
+            .to(page, { y: to(0.53), duration: 2, ease: 'power2.inOut' }, '+=0.9')
             .addLabel('rest').to({}, { duration: 2.4 })
             .to($('window'), { autoAlpha: 0, duration: 0.4 });
     };

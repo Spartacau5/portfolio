@@ -144,7 +144,7 @@
   padding: 7px 14px;
   border-bottom-left-radius: 16px;
   pointer-events: none;
-  font-family: Graphik, sans-serif;
+  font-family: var(--font-sans);
 }
 
 /* Focus Description Text - Absolutely positioned overlay */
@@ -154,7 +154,7 @@
   left: 24px;
   right: 24px;
   font-size: 14px;
-  font-family: Graphik, sans-serif;
+  font-family: var(--font-sans);
   opacity: 0;
   pointer-events: none;
   transition: all 0.3s ease;
@@ -336,7 +336,7 @@
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  font-family: 'Neue Montreal', 'Graphik', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
   font-size: 13.5px;
   font-weight: 500;
   letter-spacing: -0.01em;
@@ -386,7 +386,7 @@
   right: 16px;           /* even outer inset, matching the arrow's 16px left */
   bottom: 34px;          /* the arrow button's vertical center (16px + 36px/2) */
   margin: 0;
-  font-family: Graphik, sans-serif;
+  font-family: var(--font-sans);
   font-size: 13px;
   font-weight: 500;
   color: #6b7280;
@@ -461,7 +461,7 @@
 }
 
 .card-tag {
-  font-family: Graphik, sans-serif;
+  font-family: var(--font-sans);
   font-weight: 500;
   font-size: 12px;
   letter-spacing: 0.01em;
@@ -537,7 +537,7 @@
 
 /* "Offprint" title */
 .offprint-card-title {
-  font-family: 'Neue Montreal', 'Graphik', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
   font-size: 1.85rem;
   font-weight: 600;
   color: #000;
@@ -549,7 +549,7 @@
 
 /* "Chrome Extension" subheader */
 .offprint-card-subtitle {
-  font-family: 'Neue Montreal', 'Graphik', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.75rem;
   font-weight: 400;
   color: rgba(0, 0, 0, 0.7);
@@ -808,59 +808,120 @@ body {
    CUSTOM FONTS
    ============================================ */
 
-/* Graphik - Main Font Family */
-@font-face {
-  font-family: 'Graphik';
-  src: url(https://cdn.prod.website-files.com/62c89bdb7c26b515f632de67/62c89c430027d0223c57ca99_GraphikRegular.woff2) format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Graphik';
-  src: url('./fonts/Graphik-LightItalic-Trial.otf') format('opentype');
-  font-weight: 300;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Graphik';
-  src: url(https://cdn.prod.website-files.com/62c89bdb7c26b515f632de67/63140b59ad9f7970e51195eb_graphikmedium-webfont.woff2) format('woff2');
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Graphik';
-  src: url(https://cdn.prod.website-files.com/62c89bdb7c26b515f632de67/63140b59482ba728b174eacb_graphiksemibold-webfont.woff2) format('woff2');
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Graphik';
-  src: url(https://cdn.prod.website-files.com/62c89bdb7c26b515f632de67/63140b59cf6f3b0570376e9e_graphikbolditalic-webfont.woff2) format('woff2');
-  font-weight: 700;
-  font-style: italic;
-  font-display: swap;
-}
-
 /* ============================================
-   V4 UNIVERSAL FONTS — Geist / Geist Mono / Neue Haas Grotesk
-   --font-sans    Geist            → body / general text
-   --font-mono    Geist Mono       → nav, footer, inner-nav (UPPERCASE)
-   --font-display Neue Haas Grot   → big bold headers
+   SITE FONT: FKT Gnarly, for every piece of site text
+   1. Gnarly         read from the visitor's own computer. The trial licence
+                     does not allow shipping the files, so only machines with
+                     it installed see it. Once licensed, add the web files as
+                     url() sources in these faces; nothing else has to change.
+   2. Gnarly Web     Geist, resized to Gnarly's width and line height.
+                     This is what everyone else sees.
+   3. Gnarly System  Arial, resized the same way, if no font file loads.
+   --font-mono (Geist Mono) is only for the small labels in /present decks.
    ============================================ */
 @font-face {
-  font-family: 'Geist';
+  font-family: 'Gnarly';
+  src: local('FKT Gnarly Trial Light'), local('FKTGnarlyTrial-Light');
+  font-weight: 300;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Gnarly';
+  src: local('FKT Gnarly Trial Light Italic'), local('FKTGnarlyTrial-LightItalic');
+  font-weight: 300;
+  font-style: italic;
+}
+@font-face {
+  font-family: 'Gnarly';
+  src: local('FKT Gnarly Trial Regular'), local('FKTGnarlyTrial-Regular');
+  font-weight: 400 500;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Gnarly';
+  src: local('FKT Gnarly Trial Italic'), local('FKTGnarlyTrial-Italic');
+  font-weight: 400 500;
+  font-style: italic;
+}
+@font-face {
+  font-family: 'Gnarly';
+  src: local('FKT Gnarly Trial SemiBold'), local('FKTGnarlyTrial-SemiBold');
+  font-weight: 600;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Gnarly';
+  src: local('FKT Gnarly Trial SemiBold Italic'), local('FKTGnarlyTrial-SemiBoldItalic');
+  font-weight: 600;
+  font-style: italic;
+}
+@font-face {
+  font-family: 'Gnarly';
+  src: local('FKT Gnarly Trial Bold'), local('FKTGnarlyTrial-Bold');
+  font-weight: 700 800;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Gnarly';
+  src: local('FKT Gnarly Trial Bold Italic'), local('FKTGnarlyTrial-BoldItalic');
+  font-weight: 700 800;
+  font-style: italic;
+}
+@font-face {
+  font-family: 'Gnarly';
+  src: local('FKT Gnarly Trial Black'), local('FKTGnarlyTrial-Black');
+  font-weight: 900;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Gnarly';
+  src: local('FKT Gnarly Trial Black Italic'), local('FKTGnarlyTrial-BlackItalic');
+  font-weight: 900;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Gnarly Web';
   src: url('./fonts/GeistVF.woff') format('woff');
-  font-weight: 100 900;
+  font-weight: 100 500;
   font-style: normal;
   font-display: swap;
+  size-adjust: 98.5%;
+  ascent-override: 98.1%;
+  descent-override: 27.0%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Gnarly Web';
+  src: url('./fonts/GeistVF.woff') format('woff');
+  font-weight: 501 900;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 95.0%;
+  ascent-override: 101.7%;
+  descent-override: 28.0%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Gnarly System';
+  src: local('Arial'), local('Helvetica Neue'), local('Helvetica');
+  font-weight: 100 500;
+  font-style: normal;
+  size-adjust: 104.9%;
+  ascent-override: 92.1%;
+  descent-override: 25.4%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Gnarly System';
+  src: local('Arial Bold'), local('Helvetica Neue Bold'), local('Helvetica Bold');
+  font-weight: 501 900;
+  font-style: normal;
+  size-adjust: 96.8%;
+  ascent-override: 99.8%;
+  descent-override: 27.5%;
+  line-gap-override: 0%;
 }
 
 @font-face {
@@ -871,45 +932,10 @@ body {
   font-display: swap;
 }
 
-/* Neue Haas Grotesk Text — Roman (55) + Medium (65) */
-@font-face {
-  font-family: 'Neue Haas Grotesk';
-  src: url('./fonts/NeueHaasText-Roman.otf') format('opentype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Neue Haas Grotesk';
-  src: url('./fonts/NeueHaasText-Medium.otf') format('opentype');
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* Neue Haas Grotesk Display — Medium (65) for a lighter large header weight */
-@font-face {
-  font-family: 'Neue Haas Grotesk';
-  src: url('./fonts/NeueHaasDisplay-Medium.otf') format('opentype');
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* Neue Haas Grotesk Display — Bold (75), for the heaviest headers */
-@font-face {
-  font-family: 'Neue Haas Grotesk';
-  src: url('./fonts/NeueHaasDisplay-Bold.otf') format('opentype');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
 :root {
-  --font-sans: 'Geist', 'Graphik', Arial, sans-serif;
+  --font-sans: 'Gnarly', 'Gnarly Web', 'Gnarly System', Arial, sans-serif;
   --font-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', monospace;
-  --font-display: 'Neue Haas Grotesk', 'Geist', Arial, sans-serif;
+  --font-display: var(--font-sans);
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
@@ -923,15 +949,6 @@ body {
 @font-face {
   font-family: 'Chirp';
   src: url(https://cdn.prod.website-files.com/62c89bdb7c26b515f632de67/62c9b3b2ca69f385a29a211d_chirp_regular.otf) format('opentype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* Neue Montreal */
-@font-face {
-  font-family: 'Neue Montreal';
-  src: url(https://cdn.prod.website-files.com/62c89bdb7c26b515f632de67/62d7072b046ca0cacf499e4d_NeueMontreal-Regular.woff2) format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -995,7 +1012,7 @@ body {
   h4,
   h5,
   h6 {
-    font-family: Graphik, sans-serif;
+    font-family: var(--font-sans);
     font-weight: 700;
     line-height: 1.1;
     margin-bottom: 10px;
@@ -1279,7 +1296,7 @@ body {
     gap: 0.5rem;
     padding: 0.625rem 1.25rem;
     border-radius: 100px;
-    font-family: Graphik, sans-serif;
+    font-family: var(--font-sans);
     font-size: 14px;
     font-weight: 500;
     cursor: pointer;
@@ -1314,7 +1331,7 @@ body {
   .display-heading {
     color: #949494;
     letter-spacing: -0.4px;
-    font-family: Graphik, sans-serif;
+    font-family: var(--font-sans);
     font-size: 31px;
     font-weight: 500;
     line-height: 1.25;
@@ -1344,7 +1361,7 @@ body {
     color: #747474;
     text-transform: uppercase;
     margin-bottom: 16px;
-    font-family: Graphik, sans-serif;
+    font-family: var(--font-sans);
     font-size: 12px;
     font-weight: 500;
     line-height: 1;
@@ -1352,7 +1369,7 @@ body {
 
   .display-heading-2-about {
     color: #707070;
-    font-family: Graphik, sans-serif;
+    font-family: var(--font-sans);
     font-size: 18px;
     font-weight: 400;
     line-height: 180%;
@@ -1445,7 +1462,7 @@ body {
     font-size: 14px;
     letter-spacing: 0.1px;
     margin-left: 8px;
-    font-family: Graphik, sans-serif;
+    font-family: var(--font-sans);
     font-weight: 400;
     line-height: 1;
   }
@@ -1595,7 +1612,7 @@ body {
   }
 
   .button-text {
-    font-family: Graphik, sans-serif;
+    font-family: var(--font-sans);
     font-size: 14px;
     font-weight: 500;
     color: rgb(0, 0, 0);
@@ -2204,7 +2221,7 @@ body {
   .tooltip-text {
     color: #fff;
     margin-bottom: 0;
-    font-family: Graphik, sans-serif;
+    font-family: var(--font-sans);
     font-size: 14px;
     font-weight: 500;
     line-height: 1;
@@ -2407,7 +2424,7 @@ body {
 
   .album-name-2 {
     color: #000;
-    font-family: Graphik, sans-serif;
+    font-family: var(--font-sans);
     font-size: 16px;
     font-weight: 500;
     line-height: 150%;
@@ -2415,7 +2432,7 @@ body {
 
   .artist-name-2 {
     color: #747474;
-    font-family: Graphik, sans-serif;
+    font-family: var(--font-sans);
     font-size: 16px;
     font-weight: 400;
     line-height: 150%;
@@ -3336,7 +3353,7 @@ body {
 }
 
 /* ============================================================
-   V4 — UNIVERSAL NAV + FOOTER (flat, squared, Geist Mono)
+   V4 — UNIVERSAL NAV + FOOTER (flat, squared)
    ============================================================ */
 
 .skip-link {
@@ -3404,7 +3421,7 @@ body {
 }
 
 .site-nav__mono {
-  font-family: var(--font-display); /* Neue Haas Grotesk — same as main headers */
+  font-family: var(--font-display); /* same as main headers */
   letter-spacing: 0.02em;
   font-size: 14px;
   line-height: 1;
@@ -3434,23 +3451,55 @@ body {
 
 .site-nav__links { display: flex; align-items: center; gap: 30px; justify-self: center; }
 .site-nav__link {
-  color: #9b9b9b;
+  color: #6b6b6b;
   transition: color 0.18s ease;
   position: relative;
 }
-.site-nav__link:hover { color: #444; }
-.site-nav__link.is-active { color: #111; }
+.site-nav__link:hover { color: #111; }
+.site-nav__link.is-active { color: #111; font-weight: 500; }
 
 .site-nav__contact {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #8f8f8f;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: #6b6b6b;
   transition: color 0.18s ease;
   white-space: nowrap;
-  justify-self: end;
 }
-.site-nav__contact:hover { color: #111; }
+.site-nav__contact:hover,
+.site-nav__contact[aria-expanded='true'] { color: #111; }
+.site-connect { position: relative; display: flex; justify-self: end; }
+.site-connect__panel {
+  position: absolute;
+  top: calc(50% + 42px); /* 8px below the bar */
+  right: -8px;
+  width: 316px;
+  padding: 6px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 0 0 1px rgba(17, 24, 32, 0.07), 0 2px 6px rgba(17, 24, 32, 0.05), 0 18px 44px -8px rgba(17, 24, 32, 0.18);
+  transform-origin: calc(100% - 44px) 0; /* grows out of the word Connect */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px) scale(0.96);
+  transition: opacity 0.12s ease, transform 0.12s ease, visibility 0s 0.12s;
+}
+.site-connect__panel.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.16s ease, transform 0.28s var(--ease-out), visibility 0s;
+}
+.site-nav__contact .diamond { transition: transform 0.4s var(--ease-out); }
+.site-nav__contact[aria-expanded='true'] .diamond { transform: rotate(90deg); }
+@media (prefers-reduced-motion: reduce) {
+  .site-connect__panel, .site-connect__panel.is-open { transform: none; }
+  .site-nav__contact .diamond { transition: none; }
+}
 .site-nav__contact .diamond { font-size: 10px; line-height: 1; }
 
 /* Mobile menu toggle — hidden on desktop */
@@ -3493,7 +3542,7 @@ body {
   }
   .site-nav__brand .role { display: none; }
   .site-nav__links,
-  .site-nav__contact { display: none; }
+  .site-connect { display: none; }
   .site-nav__toggle {
     display: flex;
     justify-self: end;
@@ -3539,27 +3588,20 @@ body {
     padding: 10px 0;
     font-size: 15px;
     letter-spacing: 0.05em;
-    color: #9b9b9b;
+    color: #6b6b6b;
     transition: color 0.18s ease;
     -webkit-tap-highlight-color: transparent;
   }
   .site-nav__mobile-link:hover { color: #444; }
   .site-nav__mobile-link.is-active { color: #111; }
 
+  /* Rows hang out past the links above, so their icons line up with them. */
   .site-nav__mobile-contact {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    min-height: 44px;
-    padding: 10px 0;
-    font-size: 15px;
-    letter-spacing: 0.05em;
-    color: #8f8f8f;
-    transition: color 0.18s ease;
-    -webkit-tap-highlight-color: transparent;
+    margin-top: 4px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
   }
-  .site-nav__mobile-contact .diamond { font-size: 12px; }
-  .site-nav__mobile-contact:hover { color: #111; }
+  .site-nav__mobile-contact .ct-rows { width: auto; margin: 0 -14px; }
   .site-nav__mono { font-size: 12px; letter-spacing: 0.03em; }
   .site-nav__mobile-panel .site-nav__mono {
     font-size: 15px;
@@ -3580,12 +3622,12 @@ body {
   border-top: 1px solid rgba(0, 0, 0, 0.06);
 }
 .site-footer__mono {
-  font-family: var(--font-display); /* Neue Haas Grotesk — same as main headers */
+  font-family: var(--font-display); /* same as main headers */
   letter-spacing: 0.02em;
   font-size: 14px;
   line-height: 1;
   font-weight: 400;
-  color: #9b9b9b;
+  color: #6b6b6b;
 }
 .site-footer__credit .heart {
   display: inline-flex;
@@ -3598,7 +3640,7 @@ body {
   height: 0.85em;
 }
 .site-footer__links { display: flex; align-items: center; gap: 28px; }
-.site-footer__link { color: #9b9b9b; transition: color 0.18s ease; }
+.site-footer__link { color: #6b6b6b; transition: color 0.18s ease; }
 .site-footer__link:hover { color: #111; }
 
 @media (max-width: 1024px) {
@@ -3877,7 +3919,7 @@ iframe {
     pointer-events: none;
   }
   .zi-sol-sticky-label {
-    font-family: Georgia, 'Times New Roman', serif;
+    font-family: var(--font-sans);
     font-style: italic;
     font-size: 15px;
     color: #111;

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useRef, useEffect, useCallback } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
@@ -44,72 +44,35 @@ const introItem = {
   show: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
 };
 
+const OPEN_TO = 'Open to design engineer and forward-deployed roles';
+
+/** The green dot. Hover opens it when there's room on the line; a click or tap always does. */
 function AvailabilityStatus() {
-  const [open, setOpen] = useState(false);
-  const [touchMode, setTouchMode] = useState(false);
-  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [open, setOpen] = useState<false | 'hover' | 'click'>(false);
+  const text = useRef<HTMLSpanElement>(null);
 
-  useEffect(() => {
-    const mq = window.matchMedia('(hover: none), (max-width: 767px)');
-    const update = () => setTouchMode(mq.matches);
-    update();
-    mq.addEventListener('change', update);
-    return () => mq.removeEventListener('change', update);
-  }, []);
-
-  const show = useCallback(() => {
-    if (touchMode) return;
-    if (closeTimer.current) {
-      clearTimeout(closeTimer.current);
-      closeTimer.current = null;
-    }
-    setOpen(true);
-  }, [touchMode]);
-
-  const hide = useCallback(() => {
-    if (touchMode) return;
-    closeTimer.current = setTimeout(() => setOpen(false), 160);
-  }, [touchMode]);
-
-  const handleClick = (e: React.MouseEvent<HTMLSpanElement>) => {
-    if (!touchMode) return;
-
-    if (open) {
-      setOpen(false);
-      return;
-    }
-
-    if ((e.target as HTMLElement).closest('.wg-status-dot')) {
-      setOpen(true);
-    }
+  const hover = (e: React.PointerEvent<HTMLButtonElement>) => {
+    if (e.pointerType !== 'mouse' || open) return;
+    // If opening would push the dot to a new line, it would slip out from under the cursor and flicker.
+    const line = e.currentTarget.closest('.wg-subtitle')?.getBoundingClientRect();
+    const needed = (text.current?.scrollWidth ?? 0) + 12;
+    if (line && e.currentTarget.getBoundingClientRect().right + needed <= line.right) setOpen('hover');
   };
 
   return (
-    <span
-      className={`wg-status${open ? ' is-open' : ''}${touchMode ? ' is-touch' : ''}`}
-      role="status"
-      tabIndex={touchMode ? 0 : undefined}
-      aria-expanded={open}
-      aria-label="Currently looking for new roles"
-      // Desktop hover: Arpit's hover buddy says it instead of the text pill.
-      // Keyboard focus and touch still open the pill.
-      data-buddy={touchMode ? undefined : SITE_LINES.available}
-      onFocus={show}
-      onBlur={hide}
-      onClick={handleClick}
-      onKeyDown={(e) => {
-        if (!touchMode) return;
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          setOpen((prev) => !prev);
-        }
-      }}
+    <button
+      type="button"
+      className={`wg-status${open ? ' is-open' : ''}`}
+      aria-expanded={!!open}
+      aria-label={OPEN_TO}
+      onPointerEnter={hover}
+      onPointerLeave={() => setOpen((was) => (was === 'hover' ? false : was))}
+      onClick={() => setOpen((was) => (was === 'click' ? false : 'click'))}
+      onBlur={() => setOpen(false)}
     >
       <span className="wg-status-dot" aria-hidden="true" />
-      <span className="wg-status-text" aria-hidden="true">
-        Currently looking for new roles!
-      </span>
-    </span>
+      <span ref={text} className="wg-status-text" aria-hidden="true">{OPEN_TO}</span>
+    </button>
   );
 }
 
@@ -167,8 +130,8 @@ export function WorkGrid() {
             ref={designerChip}
             label="Design Engineer"
             icon="❁"
-            expandedText=" who started in design and now writes the code."
-            expandedTextMobile=" who started in design and now writes the code."
+            expandedText=" who started in design and writes the code."
+            expandedTextMobile=" who started in design and writes the code."
             endSymbol="☺"
             onTrailBounce={(phase) => afterDesignerTrail.current?.bounce(phase)}
           />
@@ -188,7 +151,7 @@ export function WorkGrid() {
           </ChipTrail>
         </motion.p>
         <motion.p className="wg-tagline" variants={introItem}>
-          I scope, design and build AI-powered products for complex enterprise workflows.
+          5 years designing and shipping products, now building AI solutions for complex enterprise workflows.
         </motion.p>
       </motion.header>
 

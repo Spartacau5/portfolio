@@ -6,19 +6,19 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLenis } from 'lenis/react';
 import { analytics } from './GoogleAnalytics';
 import { scrollToTop } from '../lib/lenisScroll';
-import { SITE_LINES, CONNECT_WIDTH } from '../lib/buddyLines';
+import { SITE_LINES } from '../lib/buddyLines';
+import { ContactRows } from './ContactRows';
+import { ConnectMenu } from './ConnectMenu';
 
 // V4 universal nav — flat, full-width, squared. Geist Mono, uppercase.
 // WORK = landing (/), ABOUT = /about, MORE = /more, RESUME opens the PDF,
-// CONTACT ME (right) opens LinkedIn.
+// CONNECT (right) opens a panel with email and LinkedIn.
 const NAV_ITEMS = [
   { name: 'Work', href: '/' },
   { name: 'About', href: '/about' },
   { name: 'More', href: '/more' },
   { name: 'Resume', href: '/resume.pdf', external: true },
 ];
-
-const LINKEDIN_URL = 'https://www.linkedin.com/in/arpitahluwalia/';
 
 export function Header() {
   const pathname = usePathname();
@@ -30,6 +30,8 @@ export function Header() {
   const hidden = useRef(false);
   const menuOpenRef = useRef(false);
   menuOpenRef.current = menuOpen;
+  const connectOpen = useRef(false);
+  const onConnect = useCallback((open: boolean) => { connectOpen.current = open; }, []);
 
   useLenis((instance) => {
     const bar = progressRef.current;
@@ -42,7 +44,7 @@ export function Header() {
     const goingUp = y < lastY.current - 2;
     lastY.current = y;
 
-    if (menuOpenRef.current || y < 90) {
+    if (menuOpenRef.current || connectOpen.current || y < 90) {
       if (hidden.current) {
         hidden.current = false;
         nav.classList.remove('is-hidden');
@@ -167,19 +169,7 @@ export function Header() {
       </nav>
 
       {/* Right — contact (desktop) */}
-      <a
-        href={LINKEDIN_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="site-nav__mono site-nav__contact"
-        aria-label="Connect on LinkedIn"
-        data-buddy={SITE_LINES.connect}
-        data-buddy-width={CONNECT_WIDTH}
-        onClick={() => analytics.trackSocialClick('LinkedIn')}
-      >
-        <span className="diamond" aria-hidden="true">✦</span>
-        <span className="label">Connect</span>
-      </a>
+      <ConnectMenu onOpenChange={onConnect} />
 
       {/* Mobile — collapsed menu panel */}
       <div
@@ -192,19 +182,9 @@ export function Header() {
             renderNavLink(item, 'site-nav__mono site-nav__mobile-link')
           )}
         </nav>
-        <a
-          href={LINKEDIN_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="site-nav__mono site-nav__mobile-contact"
-          onClick={() => {
-            analytics.trackSocialClick('LinkedIn');
-            setMenuOpen(false);
-          }}
-        >
-          <span className="diamond" aria-hidden="true">✦</span>
-          <span>Connect</span>
-        </a>
+        <div className="site-nav__mobile-contact">
+          <ContactRows />
+        </div>
       </div>
     </header>
     </>

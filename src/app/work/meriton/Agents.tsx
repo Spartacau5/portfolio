@@ -31,7 +31,7 @@ const LINES: [item: string, billed: string, ordered: string, same: boolean][] = 
     ['Freight', '$85.00', '$45.00', false],
 ];
 const TRAIL = ['Email received', 'Invoice extracted', 'PO-55321 linked', 'Sent to sales in MS Teams', 'Priya explained it'];
-const EACH = 3.8;
+const EACH = 3.3;
 
 export function SixAgents() {
     const build = ({ tl, $ }: Kit) => {

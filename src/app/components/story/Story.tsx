@@ -8,6 +8,7 @@ import { Lightbox, useLightbox } from '../Lightbox';
 import { ScrollToTopButton } from '../ScrollToTopButton';
 import { Commentary, type Cue } from './Commentary';
 import { settleStory } from './openStory';
+import { StoryEnd } from './StoryEnd';
 import { PlayButton } from './Stage';
 
 /** The facts sit in a side column, so the story never has to stop for them. */
@@ -25,6 +26,7 @@ export function Story({ theme, facts, children }: { theme: string; facts: [strin
             </dl>
             <div className="st-main">
                 {children}
+                <StoryEnd theme={theme} />
                 <div className="st-top"><ScrollToTopButton /></div>
             </div>
         </article>

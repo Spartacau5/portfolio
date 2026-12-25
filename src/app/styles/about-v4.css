@@ -1,6 +1,6 @@
 /* ============================================================
    V4 ABOUT — flat full-width layout (Figma node 619-20021)
-   Tokens: ink #32404f · muted #7e8790 · light #858e97 ·
+   Tokens: ink #32404f · muted #626b75 · light #858e97 ·
    headings #333 · header Haas 48 · sections Geist SemiBold 24 ·
    body/mono 15px
    ============================================================ */
@@ -70,7 +70,7 @@
   font-size: 12px;
   letter-spacing: 0.02em;
   line-height: 1;
-  color: rgba(50, 64, 79, 0.58);
+  color: #626b75;
   background: none;
   border: 0;
   padding: 0;
@@ -100,40 +100,23 @@
 }
 
 /* ---- Header + photo ----
-   Desktop lays the page out as a grid: tabs (row 1) in the left column, the header
-   centered against the photo, and the photo spanning both rows in the right column and pinned to the
-   top — so it aligns with the top of the filter even when the tabs wrap to a
-   second row. Everything below spans full width. */
+   Desktop: the photo on the left, with the filters and the header together beside it, starting
+   at the photo's top edge. Longer headers grow downward, so the filters never move.
+   Everything below spans full width. */
 @media (min-width: 1025px) {
   .ab-home {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 422px;
-    /* Row 1 is a FIXED single-line tab zone (28px strip + 20px gap), so the
-       tall photo spanning rows 1–2 can only stretch row 2. */
-    grid-template-rows: 48px auto;
-    column-gap: 56px;
+    grid-template-columns: 422px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(48px, 5vw, 88px);
     row-gap: 0;
     align-items: start;
     padding-top: calc(clamp(140px, 21vh, 240px) - 48px);
   }
-  .ab-tabs-wrap {
-    grid-column: 1;
-    grid-row: 1;
-    margin-bottom: 0;
-  }
-  /* Shares the photo's rows and bottom margin, so centering it lands on the photo's middle. */
-  .ab-title-slot { grid-column: 1; grid-row: 1 / 3; align-self: center; margin: 0 0 clamp(56px, 9vh, 104px); }
-  .ab-photo-frame {
-    grid-column: 2;
-    grid-row: 1 / 3;
-    align-self: start;
-    justify-self: end;
-    width: 100%;
-    max-width: 422px;
-    /* Same bottom gap as the header so the intro clears the photo in both cols */
-    margin: 0 0 clamp(56px, 9vh, 104px);
-  }
-  .ab-intro { grid-column: 1 / -1; grid-row: 3; }
+  .ab-photo-frame { grid-column: 1; grid-row: 1 / 3; width: 100%; }
+  .ab-tabs-wrap { grid-column: 2; grid-row: 1; margin-bottom: 32px; }
+  .ab-title-slot { grid-column: 2; grid-row: 2; }
+  .ab-intro { grid-column: 1 / -1; margin-top: clamp(56px, 9vh, 104px); }
   .ab-cols,
   .ab-gallery,
   .ab-praise { grid-column: 1 / -1; }
@@ -141,31 +124,34 @@
 .ab-title {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(24px, 2.9vw, 38px);
+  font-size: clamp(21px, 2.55vw, 34px);
   line-height: 1.06;
   letter-spacing: -0.01em;
   color: #000;
   margin: 0;
   max-width: 920px;
 }
+@media (min-width: 1025px) {
+  .ab-title { font-size: clamp(26px, 2.7vw, 44px); letter-spacing: -0.018em; text-wrap: balance; }
+}
 /* First three persona tabs — per-tab type scale to fill the locked 3-line block */
 @media (max-width: 1024px) {
   .ab-title-slot {
-    min-height: calc(3 * 1.06 * clamp(24px, 2.9vw, 38px));
+    min-height: calc(3 * 1.06 * clamp(21px, 2.55vw, 34px));
   }
   .ab-title--compact .ab-title-break {
     margin-top: 0.38em;
   }
   .ab-title--compact[data-tab='all'] {
-    font-size: clamp(22px, 2.8vw, 38px);
+    font-size: clamp(20px, 2.5vw, 34px);
     line-height: 1.06;
   }
   .ab-title--compact[data-tab='design-leads'] {
-    font-size: clamp(21px, 2.45vw, 34px);
+    font-size: clamp(19px, 2.15vw, 30px);
     line-height: 1.05;
   }
   .ab-title--compact[data-tab='recruiters'] {
-    font-size: clamp(18px, 2.2vw, 30px);
+    font-size: clamp(17px, 1.95vw, 27px);
     line-height: 1.04;
   }
 }
@@ -295,7 +281,7 @@
   font-family: var(--font-sans);
   font-size: 12px;
   line-height: 1.5;
-  color: #7e8790;
+  color: #626b75;
   margin: 0;
   white-space: pre-line;
 }
@@ -304,7 +290,7 @@
 .ab-cols {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: clamp(92px, 14vh, 180px) 64px;
+  gap: clamp(44px, 6vh, 72px) 64px;
   margin-top: clamp(48px, 8vh, 104px);
   margin-bottom: clamp(44px, 6vh, 76px);
 }
@@ -312,7 +298,7 @@
   .ab-cols { grid-template-columns: 1fr; gap: 44px; }
 }
 .ab-h2 {
-  font-family: var(--font-display);   /* same Neue Haas as the pull-quotes */
+  font-family: var(--font-display);   /* same font as the pull-quotes */
   font-weight: 600;
   font-size: 19px;
   letter-spacing: -0.01em;
@@ -328,7 +314,7 @@
 .ab-rows { display: flex; flex-direction: column; gap: 4px; }
 .ab-row {
   display: grid;
-  grid-template-columns: clamp(52px, 10vw, 104px) minmax(0, 1fr) minmax(0, 42%);
+  grid-template-columns: clamp(68px, 10vw, 104px) minmax(0, 1fr) minmax(0, 42%);
   gap: 8px clamp(10px, 2.5vw, 32px);
   align-items: baseline;
   font-family: var(--font-sans);
@@ -338,14 +324,15 @@
 .ab-row-year {
   font-family: var(--font-display);
   font-size: 11px;
-  color: #7e8790;
+  color: #626b75;
+  white-space: nowrap;
 }
 .ab-row-org {
   color: #32404f;
   min-width: 0;
 }
 .ab-row-role {
-  color: #7e8790;
+  color: #626b75;
   min-width: 0;
   text-align: right;
   justify-self: end;
@@ -355,7 +342,9 @@
   .ab-row {
     font-size: 12px;
     line-height: 1.45;
-    gap: 6px 10px;
+    /* roles take only the width they need, so long org names clear them */
+    grid-template-columns: 62px minmax(0, 1fr) auto;
+    gap: 6px 8px;
   }
   .ab-row-year { font-size: 10px; }
   .ab-row-role { font-size: 10px; }
@@ -394,7 +383,7 @@
   font-size: 13.5px;
 }
 .ab-quote-name { color: #111; font-weight: 500; }
-.ab-quote-role { color: #8c9099; }
+.ab-quote-role { color: #626b75; }
 
 /* ---- Gallery (placeholders) — uniform row, aligned & equal spacing ---- */
 .ab-gallery {
@@ -424,7 +413,7 @@
 .ab-cap {
   font-family: var(--font-sans);
   font-size: 13px;
-  color: #7e8790;
+  color: #626b75;
   margin-top: 10px;
 }
 /* Caption links: render inline so long captions wrap within their column

@@ -49,7 +49,7 @@ export function Hero({ card }: { card?: boolean }) {
         });
 
         // The product comes up behind them, and every note settles into its place.
-        const start = 3;
+        const start = card ? 3 : 2.5;
         tl.to($('app'), { autoAlpha: 1, y: 0, duration: 0.9 }, start)
             .to($('title')[0], { autoAlpha: 0, y: -12, duration: 0.3 }, start + 0.5)
             .to($('title')[1], { autoAlpha: 1, y: 0 }, start + 0.8);
@@ -199,8 +199,8 @@ export function Journey() {
             tl.to(step, { autoAlpha: 1, y: 0 }, t);
             if (links[i]) tl.to(links[i], { scaleX: 1, scaleY: 1, duration: 0.35, ease: 'power2.inOut' }, t + 0.4);
         });
-        tl.to(caps[0], { autoAlpha: 0, duration: 0.25 }, 5).to(caps[1], { autoAlpha: 1, duration: 0.3 }, 5.25)
-            .to(notes, { autoAlpha: 1, y: 0, scale: 1, rotation: (i: number) => [-3, 2, -2, 3][i], duration: 0.45, stagger: 0.55, ease: 'back.out(1.6)' }, 5.5)
+        tl.to(caps[0], { autoAlpha: 0, duration: 0.25 }, 4.1).to(caps[1], { autoAlpha: 1, duration: 0.3 }, 4.35)
+            .to(notes, { autoAlpha: 1, y: 0, scale: 1, rotation: (i: number) => [-3, 2, -2, 3][i], duration: 0.45, stagger: 0.5, ease: 'back.out(1.6)' }, 4.6)
             .addLabel('rest', '+=0.1').to({}, { duration: 3.6 })
             .to([...steps, ...links, ...notes, caps[1]], { autoAlpha: 0, duration: 0.4 });
     };
@@ -254,19 +254,19 @@ export function Board() {
             .fromTo($('col'), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4 }, 0.9);
         ideas.forEach((el, i) => tl.to(el, { ...place(IDEAS[i][1]), rotation: 0, duration: 0.7, ease: 'power3.inOut' }, 1.2 + i * 0.09));
         say(0, 1.2);
-        say(1, 4.4);
-        tl.to(ev, { backgroundColor: '#6d2496', color: '#ffffff', duration: 0.3 }, 4.7).to(ev, { ...place([0, 3]), duration: 0.8, ease: 'power3.inOut' }, 4.9)
-            .to([ideas[8], ideas[9]], { y: '-=' + (phone ? 50 : 66), duration: 0.5 }, 5.3);
-        tl.to(regions[1], { autoAlpha: 1, duration: 0.3 }, 5.5);
-        say(2, 7.4);
-        tl.to($('late'), { autoAlpha: 1, duration: 0.3 }, 7.6)
-            .to([limits, upload], { backgroundColor: '#e6dcea', color: '#5d5163', duration: 0.3 }, 7.7)
-            .to(limits, { ...place([3, 0]), duration: 0.8, ease: 'power3.inOut' }, 7.9)
-            .to(upload, { ...place([3, 1]), duration: 0.8, ease: 'power3.inOut' }, 8.05)
-            .to(ideas[6], { ...place([1, 2]), duration: 0.5 }, 8.4).to(ideas[9], { ...place([2, 0]), duration: 0.5 }, 8.5)
-            .to([regions[0], regions[2]], { autoAlpha: 1, duration: 0.3 }, 8.7);
-        say(3, 10.6);
-        tl.addLabel('rest', 11.4).to({}, { duration: 3.4 }, 11.2)
+        say(1, 3.5);
+        tl.to(ev, { backgroundColor: '#6d2496', color: '#ffffff', duration: 0.3 }, 3.8).to(ev, { ...place([0, 3]), duration: 0.8, ease: 'power3.inOut' }, 4)
+            .to([ideas[8], ideas[9]], { y: '-=' + (phone ? 50 : 66), duration: 0.5 }, 4.4);
+        tl.to(regions[1], { autoAlpha: 1, duration: 0.3 }, 4.6);
+        say(2, 5.9);
+        tl.to($('late'), { autoAlpha: 1, duration: 0.3 }, 6.1)
+            .to([limits, upload], { backgroundColor: '#e6dcea', color: '#5d5163', duration: 0.3 }, 6.2)
+            .to(limits, { ...place([3, 0]), duration: 0.8, ease: 'power3.inOut' }, 6.4)
+            .to(upload, { ...place([3, 1]), duration: 0.8, ease: 'power3.inOut' }, 6.55)
+            .to(ideas[6], { ...place([1, 2]), duration: 0.5 }, 6.9).to(ideas[9], { ...place([2, 0]), duration: 0.5 }, 7)
+            .to([regions[0], regions[2]], { autoAlpha: 1, duration: 0.3 }, 7.2);
+        say(3, 8.6);
+        tl.addLabel('rest', 9.4).to({}, { duration: 3.4 }, 9.2)
             .to([...ideas, ...$('col'), ...$('late'), ...caps], { autoAlpha: 0, duration: 0.4 });
     };
     return (

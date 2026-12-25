@@ -115,11 +115,11 @@ export function DayInAP({ say }: { say?: string }) {
             .set($('hour'), { scaleX: 0, transformOrigin: '0 50%' })
             // The job, what lands, what it takes: one after the other, evenly spaced.
             .fromTo($('fact'), { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.6 }, 0.1)
-            .to($('never'), { autoAlpha: 1, y: 0, duration: 0.6 }, 1.3)
-            .to($('cost'), { autoAlpha: 1, y: 0, duration: 0.6 }, 2.5)
-            .to($('hour'), { scaleX: 1, duration: 0.22, stagger: 0.16, ease: 'power1.out' }, 2.8);
+            .to($('never'), { autoAlpha: 1, y: 0, duration: 0.6 }, 1)
+            .to($('cost'), { autoAlpha: 1, y: 0, duration: 0.6 }, 1.9)
+            .to($('hour'), { scaleX: 1, duration: 0.22, stagger: 0.16, ease: 'power1.out' }, 2.2);
         // Each email pushes the rest down, a little faster every time.
-        let at = 1.4;
+        let at = 1.1;
         rows.forEach((row, i) => {
             if (i) tl.to(rows.slice(0, i), { y: (n: number) => (i - n) * ROW, duration: 0.4 }, at);
             tl.to(row, { y: 0, autoAlpha: 1, duration: 0.4 }, at)
@@ -127,9 +127,10 @@ export function DayInAP({ say }: { say?: string }) {
                 .to($('badge'), { scale: 1.18, duration: 0.1 }, at + 0.1)
                 .to($('badge'), { scale: 1, duration: 0.2 }, at + 0.2)
                 .to($('tag')[i], { autoAlpha: 1, scale: 1, duration: 0.3, ease: 'back.out(2)' }, at + 0.35);
-            at += Math.max(0.6, 1.15 - i * 0.1);
+            at += Math.max(0.42, 0.8 - i * 0.08);
         });
-        tl.addLabel('rest', '+=0.2').to({}, { duration: 2.6 })
+        // A short hold: part two has to start before people scroll on.
+        tl.addLabel('rest', '+=0.1').to({}, { duration: 1.4 })
             .to([...rows, ...$('never'), ...$('fact'), ...$('cost'), ...$('box')], { autoAlpha: 0, duration: 0.4 });
 
         // Part two: someone sorts that inbox by hand. Slowly, and another email lands each time.
@@ -148,7 +149,7 @@ export function DayInAP({ say }: { say?: string }) {
             .to($('hand'), { autoAlpha: 1, duration: 0.45 });
         BY_HAND.forEach(([mail], n) => {
             const t = `hand-${n}`;
-            tl.addLabel(t, n ? '-=0.1' : '+=0.5')
+            tl.addLabel(t, n ? '-=0.1' : '+=0.3')
                 .to(chips[mail], { ...desk, duration: 0.8, ease: 'power2.inOut' }, t)
                 .set($('left'), { textContent: String(MAIL.length - 1) }, `${t}+=0.3`)
                 .fromTo($('dial'), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 2.3, ease: 'none', immediateRender: false }, `${t}+=0.8`)
@@ -178,7 +179,7 @@ export function DayInAP({ say }: { say?: string }) {
             </div>
             <div data-k="cost" className="kt-day-cost">
                 <small>What it takes</small>
-                <p><b>4 to 5 hours</b> of an 8-hour day, just on these emails</p>
+                <p><b>4 to 5 hours daily</b></p>
                 <div>{Array.from({ length: 8 }, (_, i) => <i key={i}>{i < 5 && <i data-k="hour" className={i === 4 ? 'is-some' : undefined} />}</i>)}</div>
                 <small>From Kalshi’s accounts payable team</small>
             </div>
@@ -261,7 +262,7 @@ export function InboxSorts({ say }: { say?: string }) {
             .set($('after'), { autoAlpha: 0 })
             .to(chips, { autoAlpha: 1, stagger: 0.09, duration: 0.35 }, 0.2);
         chips.forEach((chip, i) => {
-            const start = 1.5 + i * 0.95;
+            const start = 1.2 + i * 0.8;
             const label = chip.querySelector('[data-k="before"]');
             const after = chip.querySelector('[data-k="after"]');
             tl.to(chip, { ...gate, scale: 0.82, duration: 0.5, ease: 'power2.in' }, start)
@@ -311,20 +312,20 @@ export function OwnPlace({ cues }: { cues?: readonly Cue[] }) {
             .fromTo($('tag'), { autoAlpha: 0, scale: 0.7 }, { autoAlpha: 1, scale: 1, stagger: 0.16, duration: 0.3 }, 0.9)
             .fromTo($('off'), { autoAlpha: 0, x: 8 }, { autoAlpha: 1, x: 0, stagger: 0.25, duration: 0.3 }, 1.8)
             // 2. Another add-on: Gmail moves something, and it no longer fits.
-            .to([...$('had'), ...$('tag'), caps[0]], { autoAlpha: 0, duration: 0.3 }, 8.2)
-            .fromTo($('addon'), { autoAlpha: 0, x: 40 }, { autoAlpha: 1, x: 0 }, 8.5)
-            .to(caps[1], { autoAlpha: 1 }, 8.6)
-            .to($('update'), { autoAlpha: 1, duration: 0.3 }, 10.6)
-            .to($('shift'), { y: 22, duration: 0.45, ease: 'power2.inOut' }, 11.2)
-            .to($('addon'), { rotation: 5, x: 10, y: 14, transformOrigin: '100% 0%', duration: 0.5, ease: 'back.out(2.5)' }, 11.35)
-            .to($('broken'), { autoAlpha: 1, duration: 0.25 }, 11.5)
+            .to([...$('had'), ...$('tag'), caps[0]], { autoAlpha: 0, duration: 0.3 }, 6.2)
+            .fromTo($('addon'), { autoAlpha: 0, x: 40 }, { autoAlpha: 1, x: 0 }, 6.5)
+            .to(caps[1], { autoAlpha: 1 }, 6.6)
+            .to($('update'), { autoAlpha: 1, duration: 0.3 }, 8)
+            .to($('shift'), { y: 22, duration: 0.45, ease: 'power2.inOut' }, 8.6)
+            .to($('addon'), { rotation: 5, x: 10, y: 14, transformOrigin: '100% 0%', duration: 0.5, ease: 'back.out(2.5)' }, 8.75)
+            .to($('broken'), { autoAlpha: 1, duration: 0.25 }, 8.9)
             // 3. Its own place, connected to all three.
-            .to([...$('gmail'), caps[1]], { autoAlpha: 0, duration: 0.4, ease: 'power2.in' }, 16.6)
-            .fromTo($('own'), { autoAlpha: 0, scale: 0.86, transformOrigin: `${cx}px 50%` }, { autoAlpha: 1, scale: 1, duration: 0.6 }, 17)
-            .to(caps[2], { autoAlpha: 1 }, 17.2)
-            .set($('wire'), { autoAlpha: 1 }, 17.6)
-            .to($('wire'), { strokeDashoffset: 0, duration: 0.6, ease: 'power2.inOut' }, 17.6)
-            .fromTo($('tool'), { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, stagger: 0.3 }, 17.6)
+            .to([...$('gmail'), caps[1]], { autoAlpha: 0, duration: 0.4, ease: 'power2.in' }, 12.6)
+            .fromTo($('own'), { autoAlpha: 0, scale: 0.86, transformOrigin: `${cx}px 50%` }, { autoAlpha: 1, scale: 1, duration: 0.6 }, 13)
+            .to(caps[2], { autoAlpha: 1 }, 13.2)
+            .set($('wire'), { autoAlpha: 1 }, 13.6)
+            .to($('wire'), { strokeDashoffset: 0, duration: 0.6, ease: 'power2.inOut' }, 13.6)
+            .fromTo($('tool'), { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, stagger: 0.3 }, 13.6)
             .addLabel('rest', '+=0.2').to({}, { duration: 7.6 })
             .to([...$('own'), ...$('tool'), caps[2], ...$('wire')], { autoAlpha: 0, duration: 0.4 });
         // An email comes in from Gmail, then Tally acts on it in Ramp and Slack. Wires run outwards from Tally.
@@ -343,7 +344,7 @@ export function OwnPlace({ cues }: { cues?: readonly Cue[] }) {
                 .fromTo(along, { p: 0 }, { p: 1, duration: 1, ease: 'power1.inOut', immediateRender: false, onUpdate: () => place(along.p) }, t)
                 .set(dot, { autoAlpha: 0 }, t + 1);
         };
-        [19, 21.4, 23.8].forEach((t) => {
+        [15, 17.4, 19.8].forEach((t) => {
             travel(0, true, t);
             tl.to($('badge'), { scale: 1.14, duration: 0.15 }, t + 0.95).to($('badge'), { scale: 1, duration: 0.25 }, t + 1.1);
             travel(1, false, t + 1.15);
@@ -658,11 +659,11 @@ export function AskInSlack() {
         tl.set($('answer'), { autoAlpha: 0, y: 12 }).set($('sent'), { autoAlpha: 0 }).set($('send'), { autoAlpha: 1 }).set($('ask'), { autoAlpha: 0, y: 14 })
             .set($('cursor'), { x: 330, y: 390, autoAlpha: 0 })
             .fromTo($('typing'), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, 0.8)
-            .to($('typing'), { autoAlpha: 0, duration: 0.15 }, 2.5)
-            .to($('ask'), { autoAlpha: 1, y: 0 }, 2.6)
-            .to($('answer'), { autoAlpha: 1, y: 0 }, 4.6)
-            .to($('cursor'), { autoAlpha: 1, duration: 0.3 }, 5.5);
-        tl.addLabel('approve', 5.8);
+            .to($('typing'), { autoAlpha: 0, duration: 0.15 }, 2)
+            .to($('ask'), { autoAlpha: 1, y: 0 }, 2.1)
+            .to($('answer'), { autoAlpha: 1, y: 0 }, 3.6)
+            .to($('cursor'), { autoAlpha: 1, duration: 0.3 }, 4.4);
+        tl.addLabel('approve', 4.7);
         press('send', 'approve');
         tl.set($('send'), { autoAlpha: 0 }).set($('sent'), { autoAlpha: 1 })
             .to($('cursor'), { autoAlpha: 0, duration: 0.3 }, '+=0.3')
@@ -705,12 +706,12 @@ export function Reply() {
             .to($('src')[0], { autoAlpha: 1, y: 0 }, 0.5)
             .to(lines, { autoAlpha: 1, y: 0, stagger: 0.5 }, 1)
             .to($('mark'), { backgroundSize: '100% 100%', duration: 0.7, ease: 'power2.inOut' }, 2.2)
-            .to($('sent'), { autoAlpha: 1, duration: 0.3 }, 3.9)
-            .to($('src')[1], { autoAlpha: 1, y: 0 }, 4.1)
-            .to($('src'), { autoAlpha: 0, duration: 0.3 }, 6.4)
-            .to($('thread'), { y: -up, duration: 0.8, ease: 'power2.inOut' }, 6.6)
-            .to($('thanks'), { autoAlpha: 1, y: 0, duration: 0.5 }, 7.2)
-            .to($('smile'), { scale: 1, duration: 0.5, ease: 'back.out(3)' }, 7.8)
+            .to($('sent'), { autoAlpha: 1, duration: 0.3 }, 3.3)
+            .to($('src')[1], { autoAlpha: 1, y: 0 }, 3.5)
+            .to($('src'), { autoAlpha: 0, duration: 0.3 }, 5.2)
+            .to($('thread'), { y: -up, duration: 0.8, ease: 'power2.inOut' }, 5.4)
+            .to($('thanks'), { autoAlpha: 1, y: 0, duration: 0.5 }, 6)
+            .to($('smile'), { scale: 1, duration: 0.5, ease: 'back.out(3)' }, 6.6)
             .addLabel('rest', '+=0.1').to({}, { duration: 3.6 })
             .to([...$('mail'), ...$('thanks')], { autoAlpha: 0, duration: 0.4 });
     };

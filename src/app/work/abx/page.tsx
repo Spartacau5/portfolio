@@ -269,7 +269,7 @@ export default function ZoominfoPage() {
 
 
             {/* Footer note */}
-            <p style={{ maxWidth: '520px', margin: '5rem auto 0', textAlign: 'center', fontSize: '15px', lineHeight: '1.65', color: '#6b7280', fontStyle: 'italic', fontFamily: 'Graphik, sans-serif' }}>
+            <p style={{ maxWidth: '520px', margin: '5rem auto 0', textAlign: 'center', fontSize: '15px', lineHeight: '1.65', color: '#6b7280', fontStyle: 'italic', fontFamily: 'var(--font-sans)' }}>
                 From research framing through a shipped alpha in sellers&apos; hands, I owned
                 this end to end — and the most important design calls I made were the ones
                 to remove, not add.

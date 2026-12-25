@@ -119,10 +119,10 @@ export function EmailChase() {
         tl.set(mails, { autoAlpha: 0, y: 24 }).set($('late'), { autoAlpha: 0 }).set($('count'), { autoAlpha: 0 })
             .fromTo($('bill'), { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0 }, 0.1);
         mails.forEach((mail, i) => {
-            tl.set(mail, { top: i * step }, 0).to(mail, { autoAlpha: 1, y: 0 }, 1 + i * 1.15)
-                .set($('count'), { autoAlpha: 0 }, 1 + i * 1.15).set($('count')[i], { autoAlpha: 1 }, 1 + i * 1.15);
+            tl.set(mail, { top: i * step }, 0).to(mail, { autoAlpha: 1, y: 0 }, 1 + i * 0.95)
+                .set($('count'), { autoAlpha: 0 }, 1 + i * 0.95).set($('count')[i], { autoAlpha: 1 }, 1 + i * 0.95);
         });
-        tl.to($('late'), { autoAlpha: 1, duration: 0.3 }, 7.4)
+        tl.to($('late'), { autoAlpha: 1, duration: 0.3 }, 6.3)
             .addLabel('rest').to({}, { duration: 3.2 })
             .to([...mails, ...$('bill')], { autoAlpha: 0, duration: 0.4 });
     };
@@ -150,13 +150,13 @@ export function TwoViews() {
         tl.set($('sales'), { autoAlpha: 0, y: 18 }).set($('wire'), { scaleX: 0, scaleY: 1, autoAlpha: 1 }).set([...$('answered'), ...$('ready')], { autoAlpha: 0 })
             .set([...$('buttons'), ...$('waiting')], { autoAlpha: 1 }).set($('cursor'), { x: 960, y: 540, autoAlpha: 0 })
             .fromTo($('finance'), { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0 }, 0.2)
-            .to($('wire'), { scaleX: 1, duration: 0.5, ease: 'power2.inOut' }, 5.2)
-            .to($('sales'), { autoAlpha: 1, y: 0 }, 5.5)
-            .to($('cursor'), { autoAlpha: 1, duration: 0.2 }, 8.2);
+            .to($('wire'), { scaleX: 1, duration: 0.5, ease: 'power2.inOut' }, 4)
+            .to($('sales'), { autoAlpha: 1, y: 0 }, 4.3)
+            .to($('cursor'), { autoAlpha: 1, duration: 0.2 }, 6.6);
         press('yes', '>');
         tl.set($('buttons'), { autoAlpha: 0 }).to($('answered'), { autoAlpha: 1, duration: 0.25 })
             .to($('cursor'), { autoAlpha: 0, duration: 0.3 }, '+=0.2')
-            .set($('waiting'), { autoAlpha: 0 }, 10.6).to($('ready'), { autoAlpha: 1, duration: 0.3 }, 10.6)
+            .set($('waiting'), { autoAlpha: 0 }, 8.7).to($('ready'), { autoAlpha: 1, duration: 0.3 }, 8.7)
             .addLabel('rest').to({}, { duration: 4.4 })
             .to([...$('finance'), ...$('sales'), ...$('wire')], { autoAlpha: 0, duration: 0.4 });
     };

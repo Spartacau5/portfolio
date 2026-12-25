@@ -27,16 +27,16 @@ export function Idea() {
         const on = (i: number, t: number) => tl.to(beats, { opacity: (k) => (k === i ? 1 : 0.35), duration: 0.35 }, t);
         tl.set(beats, { opacity: 0.35 }).set($('card'), { autoAlpha: 0, y: 40, rotate: -5 }).set(cells, { scale: 0, backgroundColor: '#d9cdf7' })
             .to($('card'), { autoAlpha: 1, y: 0, rotate: 0, duration: 0.9 }, 0.2)
-            .to($('card'), { y: -12, duration: 1.8, ease: 'sine.inOut', repeat: 5, yoyo: true }, 1.1);
+            .to($('card'), { y: -12, duration: 1.8, ease: 'sine.inOut', repeat: 4, yoyo: true }, 1.1);
         on(0, 0.4);
-        on(1, 3);
-        tl.to(cells, { scale: 1, duration: 0.3, stagger: { each: 0.008, from: 'start' } }, 3.1)
-            .to(cells[MINE], { backgroundColor: '#ff3fb4', scale: 1.35, duration: 0.35, ease: 'back.out(2)' }, 4.5);
-        on(2, 6.4);
-        tl.to(ORDER.map((i) => cells[i]), { backgroundColor: '#7a2cf0', duration: 0.2, stagger: 0.016 }, 6.6)
-            .to(cells[MINE], { scale: 1, duration: 0.3 }, 8.2)
-            .addLabel('rest', 8.6).to({}, { duration: 2.8 }, 8.6)
-            .to([...$('card'), ...cells], { autoAlpha: 0, duration: 0.4 }, 11.4);
+        on(1, 2.3);
+        tl.to(cells, { scale: 1, duration: 0.3, stagger: { each: 0.008, from: 'start' } }, 2.4)
+            .to(cells[MINE], { backgroundColor: '#ff3fb4', scale: 1.35, duration: 0.35, ease: 'back.out(2)' }, 3.7);
+        on(2, 5);
+        tl.to(ORDER.map((i) => cells[i]), { backgroundColor: '#7a2cf0', duration: 0.2, stagger: 0.016 }, 5.2)
+            .to(cells[MINE], { scale: 1, duration: 0.3 }, 6.8)
+            .addLabel('rest', 7.2).to({}, { duration: 2.8 }, 7.2)
+            .to([...$('card'), ...cells], { autoAlpha: 0, duration: 0.4 }, 10);
     };
     return (
         <Stage label={`How HYPEX worked. ${BEATS.map(([t, n]) => `${t}: ${n}`).join(' ')}`} size={[1000, 520]} phoneSize={[400, 660]} build={build}>
@@ -94,7 +94,7 @@ export function Layout() {
         const frames = $('frame');
         tl.set(frames, { autoAlpha: 0 });
         frames.forEach((f, i) => {
-            tl.fromTo(f, { autoAlpha: 0, y: 70, scale: 0.94 }, { autoAlpha: 1, y: i * 40, scale: 1, duration: 0.6 }, 0.1 + i * 1.1);
+            tl.fromTo(f, { autoAlpha: 0, y: 70, scale: 0.94 }, { autoAlpha: 1, y: i * 40, scale: 1, duration: 0.6 }, 0.1 + i * 0.85);
         });
         tl.addLabel('rest', '>').to({}, { duration: 2.6 }).to(frames, { autoAlpha: 0, duration: 0.4 });
     };

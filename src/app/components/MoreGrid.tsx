@@ -139,34 +139,17 @@ export function MoreGrid() {
 
         <ScrollReveal as="article" className="mg-card mg-span-2">
           <Link
-            href="/work/ball-knowledge"
-            className="mg-cover mg-cover--bleed mg-cover--square"
+            href="/work/microsoft"
+            className="mg-cover mg-cover--bleed mg-cover--square mg-cover--ms"
             data-cursor-label="View Case Study"
-            data-buddy={CARD_LINES.ballKnowledge}
+            data-buddy={MORE_LINES.microsoft}
             data-buddy-delay={CARD_DELAY_MS}
-            aria-label="Ball Knowledge case study"
-            onClick={() => analytics.trackCaseStudyView('Ball Knowledge')}
+            aria-label="Microsoft case study"
+            onClick={() => analytics.trackCaseStudyView('Microsoft')}
           >
-            <div className="st-cover mg-scene"><BallKnowledgeCover /></div>
+            <div className="st-cover mg-scene"><MicrosoftCover /></div>
           </Link>
-          <Meta title="Ball Knowledge" sub="Built a soccer trivia game for my friends, where every answer takes a shot on goal. The rarer your answer, the better the goal." tag="Game Design" />
-        </ScrollReveal>
-
-        <ScrollReveal as="article" className="mg-card mg-span-2">
-          <a
-            href="https://github.com/Spartacau5/studybuddy"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mg-cover mg-cover--bleed mg-cover--square mg-cover--buddy"
-            data-cursor-label="View Website"
-            data-buddy={MORE_LINES.studyBuddy}
-            data-buddy-delay={CARD_DELAY_MS}
-            aria-label="Study Buddy — view on GitHub"
-            onClick={() => analytics.trackCaseStudyView('Study Buddy')}
-          >
-            <div className="st-cover mg-scene"><StudyBuddyCover /></div>
-          </a>
-          <Meta title="Study Buddy" sub="Built a desktop companion that keeps you focused while you study. It spots your phone through the webcam, then nudges you back to work." tag="AI Tool" />
+          <Meta title="Microsoft" sub="Designed an AI assistant with Microsoft’s Inclusive Design team. It helps specialized teachers with scheduling, admin, and planning." tag="UX/UI Design" />
         </ScrollReveal>
 
         <ScrollReveal as="article" className="mg-card mg-span-2">
@@ -188,17 +171,17 @@ export function MoreGrid() {
 
         <ScrollReveal as="article" className="mg-card mg-span-2">
           <Link
-            href="/work/microsoft"
-            className="mg-cover mg-cover--bleed mg-cover--square mg-cover--ms"
+            href="/work/ball-knowledge"
+            className="mg-cover mg-cover--bleed mg-cover--square"
             data-cursor-label="View Case Study"
-            data-buddy={MORE_LINES.microsoft}
+            data-buddy={CARD_LINES.ballKnowledge}
             data-buddy-delay={CARD_DELAY_MS}
-            aria-label="Microsoft case study"
-            onClick={() => analytics.trackCaseStudyView('Microsoft')}
+            aria-label="Ball Knowledge case study"
+            onClick={() => analytics.trackCaseStudyView('Ball Knowledge')}
           >
-            <div className="st-cover mg-scene"><MicrosoftCover /></div>
+            <div className="st-cover mg-scene"><BallKnowledgeCover /></div>
           </Link>
-          <Meta title="Microsoft" sub="Designed an AI assistant with Microsoft’s Inclusive Design team. It helps specialized teachers with scheduling, admin, and planning." tag="UX/UI Design" />
+          <Meta title="Ball Knowledge" sub="Built a soccer trivia game for my friends, where every answer takes a shot on goal. The rarer your answer, the better the goal." tag="Game Design" />
         </ScrollReveal>
 
         <ScrollReveal as="article" className="mg-card mg-span-2">
@@ -227,6 +210,23 @@ export function MoreGrid() {
             </LazyMount>
           </a>
           <Meta title="AI Waste Detector" sub="Built a camera tool that takes the guesswork out of recycling. Hold up an item, and it tells you if it’s recyclable or trash." tag="AI Tool" />
+        </ScrollReveal>
+
+        <ScrollReveal as="article" className="mg-card mg-span-2">
+          <a
+            href="https://github.com/Spartacau5/studybuddy"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mg-cover mg-cover--bleed mg-cover--square mg-cover--buddy"
+            data-cursor-label="View Website"
+            data-buddy={MORE_LINES.studyBuddy}
+            data-buddy-delay={CARD_DELAY_MS}
+            aria-label="Study Buddy — view on GitHub"
+            onClick={() => analytics.trackCaseStudyView('Study Buddy')}
+          >
+            <div className="st-cover mg-scene"><StudyBuddyCover /></div>
+          </a>
+          <Meta title="Study Buddy" sub="Built a desktop companion with my friend that keeps you focused while you study. It spots your phone through the webcam, then nudges you back to work." tag="AI Tool" />
         </ScrollReveal>
 
         <ScrollReveal as="article" className="mg-card mg-span-2">

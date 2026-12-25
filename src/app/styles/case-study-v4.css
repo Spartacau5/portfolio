@@ -5,11 +5,6 @@
 
 /* ---- Base page shell (J&J, HYPEX, etc.) ---- */
 .case-study-page {
-  /* Drop Graphik from the fallback stack — old case-study.css sets it explicitly */
-  --font-sans: 'Geist', Arial, sans-serif;
-  --font-display: 'Neue Haas Grotesk', 'Geist', Arial, sans-serif;
-  --font-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', monospace;
-
   max-width: 1780px;
   margin: 0 auto;
   padding: clamp(96px, 14vh, 120px) clamp(24px, 4vw, 64px) 0;
@@ -319,7 +314,7 @@
 /* ---- Facts beside the page (J&J, HYPEX), matching the story case studies ---- */
 .cs-facts { display: none; }
 @media (min-width: 1201px) {
-  .cs-facts { position: fixed; top: 112px; left: max(clamp(16px, 3vw, 40px), calc(50vw - 740px + clamp(16px, 3vw, 40px))); z-index: 40; display: grid; gap: 22px; width: 168px; margin: 0; font-family: 'Geist', Arial, sans-serif; font-size: 14px; line-height: 1.45; text-align: left; }
+  .cs-facts { position: fixed; top: 112px; left: max(clamp(16px, 3vw, 40px), calc(50vw - 740px + clamp(16px, 3vw, 40px))); z-index: 40; display: grid; gap: 22px; width: 168px; margin: 0; font-family: var(--font-sans); font-size: 14px; line-height: 1.45; text-align: left; }
   .cs-facts dt { color: #6b757f; }
   .cs-facts dd { margin: 0; color: #111; }
   .cs-facts dd + dd { margin-top: 4px; }
@@ -346,7 +341,7 @@ body:has(.case-study-page) .site-footer {
   font-size: 12px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #9b9b9b;
+  color: #6b6b6b;
 }
 
 .case-study-page .back-link:hover {

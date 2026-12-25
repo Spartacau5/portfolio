@@ -261,7 +261,7 @@ const QUOTES: [who: string, words: string][] = [
 
 export function Quotes() {
     const build = ({ tl, $ }: Kit) => {
-        tl.fromTo($('quote'), { autoAlpha: 0, y: 30, scale: 0.96 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.6, stagger: 1.5 }, 0.2)
+        tl.fromTo($('quote'), { autoAlpha: 0, y: 30, scale: 0.96 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.6, stagger: 1.1 }, 0.2)
             .addLabel('rest').to({}, { duration: 5 })
             .to($('quote'), { autoAlpha: 0, duration: 0.4 });
     };

@@ -14,10 +14,10 @@ const config: Config = {
         light: '#f0f0f0',
       },
       fontFamily: {
-        sans: ['Graphik', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
-        display: ['Graphik', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
-        body: ['Graphik', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
-        mono: ['Graphik', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'monospace'],
+        sans: ['var(--font-sans)'],
+        display: ['var(--font-sans)'],
+        body: ['var(--font-sans)'],
+        mono: ['var(--font-sans)'],
       },
       animation: {
         'bounce-slow': 'bounce 2s infinite',

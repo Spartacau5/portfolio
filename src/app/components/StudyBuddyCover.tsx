@@ -7,7 +7,10 @@ import { Cursor, Stage, type Kit } from './story/Stage';
 const TASK = 'Finish wireframes';
 const MOODS = ['idle', 'session', 'getattention'] as const;
 const START = 3.1; // when the session, and the webcam clip, begin
-const CLIP = 10.4;
+const CLIP = 9.6;
+// When the red box shows up in the clip, and when it goes.
+const SPOTTED = START - 0.05 + 2.17;
+const AWAY = START - 0.05 + 6.13;
 
 export function StudyBuddyCover() {
   const cam = useRef<HTMLVideoElement>(null);
@@ -48,24 +51,24 @@ export function StudyBuddyCover() {
       },
       onComplete: () => cam.current?.pause(),
     }, START - 0.05)
-      .fromTo($('clock'), { textContent: 1499 }, { textContent: 1489, duration: 10, ease: 'none', immediateRender: false, modifiers: { textContent: (n: number) => { const s = Math.ceil(Number(n)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; } } }, START)
-      .fromTo($('ring'), { strokeDashoffset: 0 }, { strokeDashoffset: 9, duration: 10, ease: 'none' }, START);
-    mood('session', START, 6.9, 0.17);
+      .fromTo($('clock'), { textContent: 1499 }, { textContent: 1490, duration: 9, ease: 'none', immediateRender: false, modifiers: { textContent: (n: number) => { const s = Math.ceil(Number(n)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; } } }, START)
+      .fromTo($('ring'), { strokeDashoffset: 0 }, { strokeDashoffset: 9, duration: 9, ease: 'none' }, START);
+    mood('session', START, SPOTTED + 0.15, 0.17);
 
     // Phone comes out, and she notices. She moves over to make room for what she says.
-    tl.set($('girl'), { x: 108 }, 0).to($('girl'), { x: 0, duration: 0.75, ease: 'power2.inOut' }, 6.95);
-    state('focused', 'phone', 6.75);
-    tl.to($('alert'), { autoAlpha: 1, duration: 0.2 }, 6.75);
-    mood('getattention', 6.9, 10.6, 0.12);
-    say('nudge', 7.45, 10.3);
-    tl.addLabel('rest', 8.65);
+    tl.set($('girl'), { x: 108 }, 0).to($('girl'), { x: 0, duration: 0.75, ease: 'power2.inOut' }, SPOTTED + 0.2);
+    state('focused', 'phone', SPOTTED);
+    tl.to($('alert'), { autoAlpha: 1, duration: 0.2 }, SPOTTED);
+    mood('getattention', SPOTTED + 0.15, AWAY + 0.45, 0.12);
+    say('nudge', SPOTTED + 0.6, AWAY + 0.15);
+    tl.addLabel('rest', SPOTTED + 1.9);
 
     // Phone goes down, back to work.
-    state('phone', 'back', 10.15);
-    tl.to($('alert'), { autoAlpha: 0, duration: 0.2 }, 10.1);
-    mood('session', 10.6, 13.6, 0.17);
-    say('praise', 10.9, 13);
-    tl.to($('all'), { autoAlpha: 0, duration: 0.35 }, 13.15);
+    state('phone', 'back', AWAY);
+    tl.to($('alert'), { autoAlpha: 0, duration: 0.2 }, AWAY);
+    mood('session', AWAY + 0.45, 12.65, 0.17);
+    say('praise', AWAY + 0.7, 12.15);
+    tl.to($('all'), { autoAlpha: 0, duration: 0.35 }, 12.3);
   };
 
   return (

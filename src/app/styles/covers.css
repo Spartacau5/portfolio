@@ -51,7 +51,7 @@
 .sb-start { margin-top: auto; padding: 8px; font-size: 16px; font-weight: 500; line-height: 1.3; text-align: center; color: #fff; background: #2c211a; border-radius: 11px; }
 .sb-session { display: flex; gap: 14px; padding: 12px; }
 .sb-cam { position: relative; flex: none; width: 206px; height: 162px; overflow: hidden; background: #6b5a4e; border-radius: 13px; }
-.sb-cam video { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.05); }
+.sb-cam video { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.02); }
 .sb-cam i { position: absolute; inset: 0; border: 3px solid #f0442f; border-radius: 13px; }
 .sb-side { position: relative; display: grid; justify-items: center; align-content: space-between; flex: 1; }
 .st-scene .sb-side strong { position: absolute; top: 40px; font-size: 30px; font-weight: 600; line-height: 38px; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }

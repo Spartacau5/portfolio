@@ -1,7 +1,6 @@
 import '@/app/styles/kalshi.css';
 import '@/app/styles/story-past.css';
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { Chapter, Film, Step, Steps, Story } from '@/app/components/story/Story';
 import { Term } from '@/app/components/story/Term';
 import { ARRIVE_TERMS as TERMS } from '@/app/lib/buddyLines';
@@ -64,7 +63,7 @@ export default function ArrivePage() {
                 <p>
                     I&apos;d already spent months talking to <Term info={TERMS.drivers}>drivers</Term>, dispatchers and the
                     admins who manage parking for a company, for{' '}
-                    <Link href="/work/fleet-management">another Arrive project</Link>. I mapped what I learned into one flow,
+                    another Arrive project. I mapped what I learned into one flow,
                     and helped our two designers turn it into a first version of the whole vision.
                 </p>
                 <p>

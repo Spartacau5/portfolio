@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { EMAIL, LINKEDIN_URL } from './lib/contact';
 import "./globals.css";
 import "./styles/music-player.css";
 import "./styles/case-study.css";
@@ -29,7 +30,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: "Arpit Ahluwalia | Design Engineer",
-  description: "Design engineer in New York City. I scope, design and build AI-powered products for complex workflows.",
+  description: "Design engineer in New York City. 5 years designing and shipping products, now building AI solutions for complex enterprise workflows.",
   keywords: ["Design Engineer", "Design Engineering", "Product Design", "Product Management", "AI Products", "UX Design", "New York City", "Portfolio", "Arpit Ahluwalia"],
   authors: [{ name: "Arpit Ahluwalia" }],
   icons: {
@@ -50,7 +51,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     title: "Arpit Ahluwalia | Design Engineer",
-    description: "Design engineer in New York City. I scope, design and build AI-powered products for complex workflows.",
+    description: "Design engineer in New York City. 5 years designing and shipping products, now building AI solutions for complex enterprise workflows.",
     url: "https://www.arpitahluwalia.com/",
     siteName: "Arpit Ahluwalia",
     images: [
@@ -65,7 +66,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Arpit Ahluwalia | Design Engineer",
-    description: "Design engineer in New York City. I scope, design and build AI-powered products for complex workflows.",
+    description: "Design engineer in New York City. 5 years designing and shipping products, now building AI solutions for complex enterprise workflows.",
     images: ["https://www.arpitahluwalia.com/og-image.png"],
   },
 };
@@ -98,8 +99,8 @@ export default function RootLayout({
             Thanks for stopping by!
           </div>
           <div className="site-footer__mono site-footer__links">
-            <a className="site-footer__link" href="mailto:arpit.ahluwalia1@gmail.com" aria-label="Email Arpit Ahluwalia">Email</a>
-            <a className="site-footer__link" href="https://www.linkedin.com/in/arpitahluwalia/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">LinkedIn</a>
+            <a className="site-footer__link" href={`mailto:${EMAIL}`} aria-label="Email Arpit Ahluwalia">Email</a>
+            <a className="site-footer__link" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">LinkedIn</a>
             <a className="site-footer__link" href="https://github.com/Spartacau5" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">GitHub</a>
           </div>
         </footer>

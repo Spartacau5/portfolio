@@ -33,15 +33,15 @@ export function OldHome() {
             .set(tiles, { autoAlpha: 0, y: 26, scale: 1 }).set($('cursor'), { x: phone ? 300 : 760, y: 520, autoAlpha: 0 })
             .fromTo([...bar, ...$('label')], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, 0.1)
             // The widgets pile up, one at a time.
-            .to(tiles, { autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.6 }, 0.7)
+            .to(tiles, { autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.5 }, 0.7)
             // The cursor goes past all of them, to search.
-            .to($('cursor'), { autoAlpha: 1, duration: 0.2 }, 6)
-            .to(tiles, { opacity: 0.4, duration: 0.6 }, 6.6);
+            .to($('cursor'), { autoAlpha: 1, duration: 0.2 }, 5.1)
+            .to(tiles, { opacity: 0.4, duration: 0.6 }, 5.7);
         // Aimed by hand: `press` measures the bar before it's given its starting size.
-        tl.to($('cursor'), { x: start.left + start.width * 0.55, y: start.top + start.height * 0.6, duration: 1, ease: 'power2.inOut' }, 6.5)
+        tl.to($('cursor'), { x: start.left + start.width * 0.55, y: start.top + start.height * 0.6, duration: 1, ease: 'power2.inOut' }, 5.6)
             .to($('cursor'), { scale: 0.82, duration: 0.1 }).to($('cursor'), { scale: 1, duration: 0.18 })
             .to(bar, { boxShadow: '0 0 0 2px #0b5fff', duration: 0.2 }, '<')
-            .to($('cursor'), { autoAlpha: 0, duration: 0.3 }, 9.4)
+            .to($('cursor'), { autoAlpha: 0, duration: 0.3 }, 8.2)
             .to(tiles, { autoAlpha: 0, scale: 0.92, duration: 0.35, stagger: { each: 0.07, from: 'end' } }, '<')
             .to(bar, { ...end, duration: 0.9, ease: 'power3.inOut' }, '>-0.1')
             .to($('is-old'), { autoAlpha: 0, duration: 0.25 }, '<').to($('is-new'), { autoAlpha: 1, duration: 0.25 }, '<0.15')
@@ -234,9 +234,9 @@ export function Testers() {
             .to(quotes[0], { autoAlpha: 1, y: 0 }, 2.4)
             .addLabel('rest', 3);
         [1, 2].forEach((i) => {
-            tl.to(quotes[i - 1], { autoAlpha: 0, y: -10, duration: 0.3 }, 2.4 + i * 3.2).to(quotes[i], { autoAlpha: 1, y: 0 }, 2.7 + i * 3.2);
+            tl.to(quotes[i - 1], { autoAlpha: 0, y: -10, duration: 0.3 }, 2.4 + i * 2.7).to(quotes[i], { autoAlpha: 1, y: 0 }, 2.7 + i * 2.7);
         });
-        tl.to([...$('count'), ...dots, quotes[2]], { autoAlpha: 0, duration: 0.4 }, 12.4);
+        tl.to([...$('count'), ...dots, quotes[2]], { autoAlpha: 0, duration: 0.4 }, 11.4);
     };
     return (
         <Stage label="13 of 15 customers preferred the new homepage. One said: natural language search would be very useful for me." size={[1000, 440]} phoneSize={[400, 600]} build={build} say={CASE_LINES.zoominfoStat} className="zi-testers">

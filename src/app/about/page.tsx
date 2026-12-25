@@ -34,9 +34,9 @@ const TABS: { key: string; label: string; header: ReactNode }[] = [
     label: 'Recruiters',
     header: (
       <>
-        I’m a designer turned engineer with 5 years in product across B2B SaaS, mobility, and healthcare.
-        I scope, design, and code products.
-        <span className="ab-title-break">I’m actively looking for a new role.</span>
+        I’m a designer turned engineer with 5 years designing and shipping products across B2B SaaS, mobility, and healthcare.
+        Now I build AI solutions for complex enterprise workflows.
+        <span className="ab-title-break">Looking for a role with real ownership, a fast pace, and a team I can sit with.</span>
       </>
     ),
   },
@@ -60,7 +60,7 @@ const TABS: { key: string; label: string; header: ReactNode }[] = [
     key: 'product-managers',
     label: 'Product Managers',
     header:
-      'I wear the product hat too. I interview users, shape requirements with customers and leadership, own scope, lead teams, and pitch the work. I’ll partner with the right people to make the biggest impact.',
+      'I wear the product hat too. I interview users, shape requirements with leadership, own scope, lead teams, and pitch the work to customers. I’ll partner with the right people to make the biggest impact.',
   },
   {
     key: 'engineers',
@@ -98,23 +98,23 @@ const INTRO = [
 type Row = { year: string; org: string; role: string; url?: string; buddy?: string };
 
 const EXPERIENCE: Row[] = [
-  { year: 'Now', org: 'Nuaav', role: 'Contract Design Engineer', url: 'https://www.nuaav.com', buddy: ABOUT_LINES.nuaav },
-  { year: 'Now', org: 'Vaapsi', role: 'Founding Product Designer', url: 'https://vaapsi-plum.vercel.app', buddy: ABOUT_LINES.vaapsi },
-  { year: '2026', org: 'Tashvi.ai', role: 'Co-founder & Design Lead', url: 'https://tashvi.ai', buddy: ABOUT_LINES.tashvi },
+  { year: '2026 – Now', org: 'Nuaav', role: 'Contract Design Engineer', url: 'https://www.nuaav.com', buddy: ABOUT_LINES.nuaav },
+  { year: '2026 – Now', org: 'Vaapsi', role: 'Founding Product Designer', url: 'https://vaapsi-plum.vercel.app', buddy: ABOUT_LINES.vaapsi },
+  { year: '2025 – 2026', org: 'Tashvi.ai', role: 'Co-founder & Design Lead', url: 'https://tashvi.ai', buddy: ABOUT_LINES.tashvi },
   { year: '2025', org: 'Arrive', role: 'Contract UX Researcher', url: 'https://www.arrive.com', buddy: ABOUT_LINES.arrive },
-  { year: '2023', org: 'ZoomInfo', role: 'UX/UI Designer III', url: 'https://www.zoominfo.com', buddy: ABOUT_LINES.zoominfo },
-  { year: '2022', org: 'Johnson & Johnson', role: 'Contract UX/UI Designer', url: 'https://www.jnj.com', buddy: ABOUT_LINES.jnj },
+  { year: '2022 – 2024', org: 'ZoomInfo', role: 'UX/UI Designer III', url: 'https://www.zoominfo.com', buddy: ABOUT_LINES.zoominfo },
+  { year: '2021 – 2022', org: 'Johnson & Johnson', role: 'Contract UX/UI Designer', url: 'https://www.jnj.com', buddy: ABOUT_LINES.jnj },
   // hypex.io no longer resolves, so this points at the case study instead
-  { year: '2021', org: 'HypeX', role: 'UI Designer', url: '/work/hypex', buddy: ABOUT_LINES.hypex },
+  { year: '2021 – 2022', org: 'HypeX', role: 'UI Designer', url: '/work/hypex', buddy: ABOUT_LINES.hypex },
 ].filter((r) => SHOW_TASHVI || r.org !== 'Tashvi.ai');
 const LEADERSHIP: Row[] = [
-  { year: 'Now', org: 'AIGA NY', role: 'Mentor', url: 'https://growth.aigany.org/amp/', buddy: ABOUT_LINES.aiga },
+  { year: '2026 – Now', org: 'AIGA NY', role: 'Mentor', url: 'https://growth.aigany.org/amp/', buddy: ABOUT_LINES.aiga },
   { year: '2026', org: 'HackAI @ UTAustin', role: 'Judge', buddy: ABOUT_LINES.hackai },
-  { year: '2025', org: 'Figma', role: 'Campus Leader', url: 'https://www.figma.com/education/', buddy: ABOUT_LINES.figma },
-  { year: '2021', org: 'TEDxDrexelU', role: 'Vice-President', buddy: ABOUT_LINES.tedx },
+  { year: '2025 – 2026', org: 'Figma', role: 'Campus Leader', url: 'https://www.figma.com/education/', buddy: ABOUT_LINES.figma },
+  { year: '2019 – 2021', org: 'TEDxDrexelU', role: 'Vice-President', buddy: ABOUT_LINES.tedx },
 ];
 const COMMUNITY: Row[] = [
-  { year: 'Now', org: 'PrabhKiSeva', role: 'Co-Founder', url: 'https://www.prabhkiseva.org/', buddy: ABOUT_LINES.prabhkiseva },
+  { year: '2020 – Now', org: 'PrabhKiSeva', role: 'Co-Founder', url: 'https://www.prabhkiseva.org/', buddy: ABOUT_LINES.prabhkiseva },
   { year: '2025', org: 'ArtMate', role: 'Co-Founder', buddy: ABOUT_LINES.artmate },
 ];
 const AWARDS: Row[] = [
@@ -142,6 +142,8 @@ const LISTS: [string, Row[]][] = [
 type Testimonial = {
   name: string;
   role: string;
+  /** where they worked with Arpit, not necessarily where they are now */
+  company: string;
   url?: string;
   body: string;
   more?: string;
@@ -157,6 +159,7 @@ type Testimonial = {
 const QUOTES_LEFT: Testimonial[] = [
   {
     name: 'Or Mendels',
+    company: 'ZoomInfo',
     role: 'Director of Product Design',
     url: 'https://www.linkedin.com/in/or-mendels-2b841672/',
     more: RECOMMENDATION_MORE.or,
@@ -167,6 +170,7 @@ const QUOTES_LEFT: Testimonial[] = [
   },
   {
     name: 'Kieran Evans',
+    company: 'Craft',
     role: 'Sr. Director of Design',
     url: 'https://www.linkedin.com/in/kieranevans/',
     // From his #feelgood shoutout in Craft's Slack (Jul 2025), not LinkedIn
@@ -178,6 +182,7 @@ const QUOTES_LEFT: Testimonial[] = [
   },
   {
     name: 'Jeremy Agtarap',
+    company: 'ZoomInfo',
     role: 'Product Marketing Manager',
     url: 'https://www.linkedin.com/in/jeremy-agtarap-09a09959',
     more: RECOMMENDATION_MORE.jeremy,
@@ -188,6 +193,7 @@ const QUOTES_LEFT: Testimonial[] = [
   },
   {
     name: 'Vineet Kaushik',
+    company: 'ZoomInfo',
     // Hidden for now: without his photo, the empty avatar dilutes the quote.
     hidden: true,
     role: 'Sr. Software Engineer',
@@ -202,6 +208,7 @@ const QUOTES_LEFT: Testimonial[] = [
 const QUOTES_RIGHT: Testimonial[] = [
   {
     name: 'Amir Kfir',
+    company: 'ZoomInfo',
     role: 'UX Team Lead/Manager',
     url: 'https://www.linkedin.com/in/amirkfir',
     more: RECOMMENDATION_MORE.amir,
@@ -212,6 +219,7 @@ const QUOTES_RIGHT: Testimonial[] = [
   },
   {
     name: 'Emily Stuart',
+    company: 'Craft',
     role: 'Director of UX Research',
     url: 'https://www.linkedin.com/in/emilylaurenstuart',
     photo: '/images/buddy/people/emily-stuart.png',
@@ -222,6 +230,7 @@ const QUOTES_RIGHT: Testimonial[] = [
   },
   {
     name: 'Kevin White',
+    company: 'ZoomInfo',
     role: 'Sr. UX Designer',
     url: 'https://www.linkedin.com/in/kevinwhite1000',
     more: RECOMMENDATION_MORE.kevin,
@@ -312,7 +321,7 @@ function QuoteRow({ children }: { children: ReactNode }) {
   );
 }
 
-function Quote({ name, role, url, body, more, photo, relation, color }: Testimonial) {
+function Quote({ name, role, company, url, body, more, photo, relation, color }: Testimonial) {
   const speaks = !!more;
   return (
     <motion.article
@@ -333,7 +342,7 @@ function Quote({ name, role, url, body, more, photo, relation, color }: Testimon
         ) : (
           <span className="ab-quote-name">{name}</span>
         )}
-        <span className="ab-quote-role">{role}</span>
+        <span className="ab-quote-role">{role}, {company}</span>
       </div>
     </motion.article>
   );
@@ -483,10 +492,11 @@ export default function About() {
           />
         </motion.div>
 
-        {/* How I work: three columns, waiting for the first scroll */}
+        {/* How I work: on desktop it follows the header and photo in on load;
+            on smaller screens it waits for the first scroll */}
         <section className="ab-intro">
           {INTRO.map((c, i) => (
-            <ScrollReveal key={c.lead} delay={i * 0.06} afterScroll>
+            <ScrollReveal key={c.lead} delay={i * 0.06} afterScroll desktopLoadDelay={0.4 + i * 0.06}>
               <p className="ab-intro-lead">{c.lead}</p>
               <p className="ab-intro-body">{c.body}</p>
             </ScrollReveal>

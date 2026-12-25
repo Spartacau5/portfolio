@@ -444,12 +444,15 @@ export function HoverBuddy() {
 
     // Smooth scroll moves content under a still pointer.
     const onScroll = () => hitTest();
+    // A click can take a line away (Connect opens its panel), with the pointer still on it.
+    const onClick = () => requestAnimationFrame(hitTest);
 
     document.addEventListener('pointermove', onMove, { passive: true });
     document.addEventListener('pointerdown', onTouch, { passive: true });
     document.documentElement.addEventListener('mouseleave', onLeave);
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('blur', onLeave);
+    document.addEventListener('click', onClick);
     window.addEventListener('buddy:away', onAway);
     return () => {
       clearHide();
@@ -463,6 +466,7 @@ export function HoverBuddy() {
       document.documentElement.removeEventListener('mouseleave', onLeave);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('blur', onLeave);
+      document.removeEventListener('click', onClick);
       window.removeEventListener('buddy:away', onAway);
     };
   }, [enabled]);

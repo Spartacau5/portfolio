@@ -41,7 +41,7 @@ export const MORE_LINES = {
   mountSinai:
     'A UI project for an incident-reporting app used by hospitals in Africa. The whole goal: reporting a problem should take less time than ignoring it.',
   studyBuddy:
-    'It watches (politely) through your webcam and nudges you when your phone shows up. I built it because, honestly, I needed it.',
+    'It watches (politely) through your webcam and nudges you when your phone shows up. We built it because we needed it. Shoutout FL Chan.',
   microsoft:
     'Six months with Microsoft’s Inclusive Design team, designing an AI assistant for specialized teachers. Seven co-design sessions, so the teachers basically designed it with us.',
   ekko:
@@ -146,8 +146,8 @@ export const KALSHI_FILM = [
 /** Why Tally isn't an add-on, one line per frame. Times are seconds into the loop. */
 export const KALSHI_ADDON = [
   { at: 0.4, say: 'Gmelius sorted their emails, but someone still had to act on every one. Its AI features never got set up.' },
-  { at: 8.6, say: 'An add-on is at the mercy of Gmail. Any layout change could break it, and we’d need a team just to keep fixing it.' },
-  { at: 17.1, say: 'Tally comes fully integrated with the tools they already use, set up and ready to go.' },
+  { at: 6.6, say: 'An add-on is at the mercy of Gmail. Any layout change could break it, and we’d need a team just to keep fixing it.' },
+  { at: 13.1, say: 'Tally comes fully integrated with the tools they already use, set up and ready to go.' },
 ];
 
 /** Words a visitor might not know. He explains them on hover; the ones with a link also go there. */
@@ -306,8 +306,8 @@ export const MERITON_FILM = [
 /** Why it lives in MS Teams. Times are seconds into the loop. */
 export const MERITON_VIEWS = [
   { at: 0.4, say: 'Finance gets the whole invoice, because checking invoices is their day.' },
-  { at: 5.4, say: 'Sales gets one question, with just enough to answer it.' },
-  { at: 10.2, say: 'It’s the same invoice, so the answer shows up for finance right away.' },
+  { at: 4.2, say: 'Sales gets one question, with just enough to answer it.' },
+  { at: 8.3, say: 'It’s the same invoice, so the answer shows up for finance right away.' },
 ];
 export const MERITON_TERMS = {
   mars: { say: 'It stands for **M**eriton **A**gentic **R**econciliation **S**ystem. Reconciliation just means checking that what you’re billed matches what you ordered.' },
@@ -370,8 +370,8 @@ export const ZOOMINFO_MOMENTS = {
 /** The old homepage turning into the new one. Times are seconds into the loop. */
 export const ZOOMINFO_OLD_HOME = [
   { at: 0.4, say: 'This was our homepage. Over the years, our team of 80 designers kept adding widgets we thought people wanted.' },
-  { at: 6, say: 'But most people skipped all of it, and went straight to search.' },
-  { at: 10.1, say: 'So we made search the new homepage, powered by an AI model that understands plain language.' },
+  { at: 5.1, say: 'But most people skipped all of it, and went straight to search.' },
+  { at: 8.9, say: 'So we made search the new homepage, powered by an AI model that understands plain language.' },
 ];
 export const ZOOMINFO_TERMS = {
   zoominfo: { say: 'Think of it as a giant, searchable directory of companies and the people who work there.', href: 'https://www.zoominfo.com' },

@@ -17,6 +17,17 @@ const nextConfig = {
       // Tashvi hidden for now (see SHOW_TASHVI in src/app/lib/flags.ts); restore with the flag.
       // { source: '/tashvi', destination: 'https://tashvi.ai/', permanent: false },
       { source: '/work/zoominfo-archive', destination: '/work/zoominfo', permanent: true },
+      // Old case studies, taken off the public site. The code stays in src/app/work.
+      { source: '/work/abx/:path*', destination: '/work/zoominfo', permanent: true },
+      { source: '/work/fleet-management/:path*', destination: '/work/arrive', permanent: true },
+      // Old recruiter decks: gone from the live site, still open in local dev.
+      // /present/overview and /present/rove are shared by link and noindexed, so they stay.
+      ...(process.env.NODE_ENV === 'development'
+        ? []
+        : [
+            { source: '/present', destination: '/', permanent: false },
+            { source: '/present/v1', destination: '/', permanent: false },
+          ]),
     ];
   },
 };

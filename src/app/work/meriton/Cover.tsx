@@ -62,7 +62,7 @@ export function MeritonCard() {
     };
     return (
         <Stage
-            label="A supplier invoice sits next to its PO. Two lines don't match, so MARS asks: I found 2 extra boxes and a higher freight amount. Did you agree to these? The answer is yes, and MARS marks it resolved."
+            label="A supplier invoice sits next to its PO. Two lines don't match, so MARS asks in Microsoft Teams: I found 2 extra boxes and a higher freight amount. Did you agree to these? The answer is yes, and MARS marks it resolved."
             size={[960, 660]} phoneSize={[400, 275]} build={build} bare className="mc"
         >
             <div className="mc-bill">
@@ -79,6 +79,8 @@ export function MeritonCard() {
                 ))}
             </div>
             <div data-k="teams" className="mc-teams">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <div className="mc-app"><img src="/images/meriton/ms-teams.svg" alt="" /><span>Microsoft Teams</span><small>now</small></div>
                 <div className="mc-from"><Mars size={34} /><b>MARS</b></div>
                 <p>I found 2 extra boxes and a higher freight amount. Did you agree to these?</p>
                 <div className="kt-swap">

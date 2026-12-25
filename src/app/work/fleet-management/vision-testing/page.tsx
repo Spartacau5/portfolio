@@ -860,7 +860,7 @@ export default function VisionTestingPage() {
 
                     {/* Quote */}
                     <div style={{ background: 'white', borderRadius: '16px', padding: '32px', position: 'relative', border: '1px solid #e5e7eb' }}>
-                        <span style={{ position: 'absolute', top: '16px', left: '24px', fontSize: '64px', color: '#e5e7eb', fontFamily: 'Georgia, serif', lineHeight: 1 }}>"</span>
+                        <span style={{ position: 'absolute', top: '16px', left: '24px', fontSize: '64px', color: '#e5e7eb', fontFamily: 'var(--font-sans)', lineHeight: 1 }}>"</span>
                         <p style={{ fontSize: '20px', fontStyle: 'italic', fontSynthesis: 'none', paddingLeft: '48px', marginBottom: '16px', lineHeight: 1.6, color: '#1f2937' }}>
                             The end-to-end narrative helped teams see the product as a cohesive business journey, creating momentum and alignment around a shared direction.
                         </p>
