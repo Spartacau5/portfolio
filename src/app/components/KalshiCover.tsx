@@ -5,6 +5,7 @@ import gsap from 'gsap';
 import { MotionPathPlugin } from 'gsap/MotionPathPlugin';
 import { Stage, Tick, type Kit } from '@/app/components/story/Stage';
 import { GmailMark, Glyph, RampLogo, SlackLogo } from '../work/kalshi/marks';
+import { TallyFace, feel, type Mood } from '../work/kalshi/TallyFace';
 
 gsap.registerPlugin(MotionPathPlugin);
 
@@ -71,10 +72,12 @@ export function KalshiCover() {
                 .fromTo(lit, { strokeDashoffset: light(start) }, { strokeDashoffset: light(end), immediateRender: false, ...move }, t)
                 .to(lit, { autoAlpha: 0, duration: 0.15 }, t + 0.8);
         };
-        /** Tally takes it in: a small bump, and its marks ripple while it works. */
-        const work = (t: number, times = 1) => tl
-            .to($('tally'), { scale: 1.07, duration: 0.14, ease: 'power2.out' }, t).to($('tally'), { scale: 1, duration: 0.4, ease: 'back.out(2.500)' }, t + 0.14)
-            .to($('bar'), { scaleY: 0.5, duration: 0.2, ease: 'sine.inOut', stagger: 0.07, yoyo: true, repeat: times * 2 - 1 }, t + 0.05);
+        const mood = (m: Mood, t: number) => feel(tl, $('face'), m, t);
+        /** Tally takes it in: a small bump, and it opens up to read. */
+        const work = (t: number) => {
+            tl.to($('tally'), { scale: 1.07, duration: 0.14, ease: 'power2.out' }, t).to($('tally'), { scale: 1, duration: 0.4, ease: 'back.out(2.500)' }, t + 0.14);
+            mood('read', t + 0.05);
+        };
         const say = (i: number, t: number, until: number) => {
             tl.fromTo($('say')[i], { autoAlpha: 0, y: 8 * unit }, { autoAlpha: 1, y: 0, duration: 0.25, immediateRender: false }, t).to($('say')[i], { autoAlpha: 0, duration: 0.18 }, until);
         };
@@ -82,22 +85,23 @@ export function KalshiCover() {
         tl.set(apps.flatMap((a) => $(a)), { width: icon, height: icon })
             .set(apps.flatMap((a) => $(`${a}-logo`)), { left: '50%', top: '50%', scale: 1 })
             .set([...apps.flatMap((a) => $(`${a}-name`)), ...TOKENS.flatMap((n) => $(`token-${n}`)), ...$('say'), ...['mail-1', 'sent-1', 'mail-2', 'sent-2', 'bill', 'drafted', 'question', 'answer'].flatMap((n) => $(n))], { autoAlpha: 0 })
-            .set($('bar'), { transformOrigin: '50% 50%', scaleY: 1 })
             .set(apps.flatMap((a) => $(`lit-${a}`)), { strokeDasharray: `${STREAK} 200`, autoAlpha: 0 });
+
+        mood('ready', 0);
 
         // An invoice: Tally makes the bill, and writes back.
         open('gmail', 0.4); show('mail-1', 0.65);
         hide('mail-1', 1.9); close('gmail', 1.9); send('email', 'gmail', false, 2.05);
-        work(2.8, 2); say(0, 2.75, 3.5);
-        send('bill', 'ramp', false, 3.6); say(1, 3.6, 5); open('ramp', 4.35); show('bill', 4.55); show('drafted', 5.05);
-        send('email', 'gmail', true, 5.3); say(3, 5.25, 6.2); open('gmail', 6.05); show('sent-1', 6.3);
+        work(2.8); say(0, 2.75, 3.5);
+        mood('work', 3.6); send('bill', 'ramp', false, 3.6); say(1, 3.6, 5); open('ramp', 4.35); show('bill', 4.55); show('drafted', 5.05);
+        mood('done', 5.3); send('email', 'gmail', true, 5.3); say(3, 5.25, 6.2); open('gmail', 6.05); show('sent-1', 6.3);
         // A question that isn't Tally's to answer: it asks Priya, then writes back.
-        hide('sent-1', 7.4); show('mail-2', 7.55);
+        mood('ready', 7.4); hide('sent-1', 7.4); show('mail-2', 7.55);
         hide('mail-2', 8.8); close('gmail', 8.8); send('email', 'gmail', false, 8.95);
-        work(9.7, 2); say(0, 9.65, 10.4);
-        send('ask', 'slack', false, 10.5); say(2, 10.5, 12.3); open('slack', 11.25); show('question', 11.45); show('answer', 12.35);
+        work(9.7); say(0, 9.65, 10.4);
+        mood('ask', 10.5); send('ask', 'slack', false, 10.5); say(2, 10.5, 12.3); open('slack', 11.25); show('question', 11.45); show('answer', 12.35);
         send('ask', 'slack', true, 12.95); work(13.7);
-        send('email', 'gmail', true, 13.95); say(3, 13.9, 14.85); open('gmail', 14.7); show('sent-2', 14.95);
+        mood('done', 13.95); send('email', 'gmail', true, 13.95); say(3, 13.9, 14.85); open('gmail', 14.7); show('sent-2', 14.95);
         tl.addLabel('rest', 15.4);
 
         // Everything folds away, and the rest of the inbox streams through.
@@ -106,7 +110,8 @@ export function KalshiCover() {
         apps.forEach((a, i) => close(a, end + 0.05 + i * 0.08));
         const rush = end + 0.75;
         [0, 1, 2].forEach((i) => send('email', 'gmail', false, rush + i * 0.24, i));
-        work(rush + 0.65, 3);
+        work(rush + 0.65);
+        mood('ready', end); mood('work', rush + 1.4); mood('done', rush + 1.9);
         send('bill', 'ramp', false, rush + 0.8); send('ask', 'slack', false, rush + 1); send('bill', 'ramp', false, rush + 1.3, 1);
         send('email', 'gmail', true, rush + 1.55, 3); send('email', 'gmail', true, rush + 1.8, 4);
         tl.to({}, { duration: 0.3 });
@@ -140,10 +145,7 @@ export function KalshiCover() {
                     <p data-k="answer" className="is-foot"><b>Priya</b><q>Yes, go ahead</q></p>
                 </Tile>
                 <div data-k="tally" className="kh-tally">
-                    <svg viewBox="0 0 24 24" fill="none" strokeLinecap="round" aria-hidden="true">
-                        {[6, 10, 14, 18].map((x) => <path data-k="bar" key={x} d={`M${x} 5v14`} stroke="#fff" strokeWidth="2" />)}
-                        <path d="M3.500 16.500 20.500 7.500" stroke="#00D395" strokeWidth="2.400" />
-                    </svg>
+                    <TallyFace name="face" light size={184} />
                 </div>
                 <div className="kh-say">{['Reading', 'Making the bill', 'Asking Priya', 'Writing back'].map((s) => <span data-k="say" key={s}>{s}</span>)}</div>
             </Stage>

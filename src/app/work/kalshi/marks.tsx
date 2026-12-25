@@ -32,11 +32,14 @@ export function RampLogo({ height = 13 }: { height?: number }) {
     );
 }
 
+/** Tally's logo, cut for small sizes: a bigger face on the same envelope. From about 24px, use TallyFace. */
 export function TallyMark({ size = 16 }: { size?: number }) {
   return (
-    <svg aria-hidden fill="none" height={size} viewBox="0 0 24 24" width={size}>
-      <path d="M6 5v14M10 5v14M14 5v14M18 5v14" stroke="currentColor" strokeLinecap="round" strokeWidth="2" />
-      <path d="M3.5 16.5 20.5 7.5" stroke="var(--accent)" strokeLinecap="round" strokeWidth="2.4" />
+    <svg aria-hidden="true" fill="none" height={size} viewBox="0 0 24 24" width={size} strokeLinecap="round" strokeLinejoin="round">
+      <rect x="1" y="3" width="22" height="18.5" rx="6" fill="#00d698" />
+      <path d="M1.7 6.2A6 6 0 0 1 7 3H17A6 6 0 0 1 22.3 6.2L13 9.6Q12 10 11 9.6Z" fill="#8af3d5" />
+      <path d="M6.8 11v3M17.2 11v3" stroke="#013d30" strokeWidth="2.8" />
+      <path d="M9.5 16 11.5 18 15 14.7" stroke="#013d30" strokeWidth="2" />
     </svg>
   )
 }

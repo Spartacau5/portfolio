@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import type { Cue } from '@/app/components/story/Commentary';
 import { Cursor, Stage, Tick, type Kit } from '@/app/components/story/Stage';
 import { Glyph, GmailMark, RampLogo, SlackLogo, TallyMark, type GlyphName } from './marks';
+import { TallyFace, feel, type Mood } from './TallyFace';
 
 // Small loops of Tally's own components. Every name, amount and line of copy comes from the prototype.
 
@@ -21,6 +22,7 @@ export function Hero() {
         const [doing, cards] = [$('doing'), $('card')];
         const say = (i: number, t: number) => {
             tl.set(doing, { autoAlpha: 0 }, t).fromTo(doing[i], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.25 }, t);
+            feel(tl, $('face'), (['read', 'work', 'work', 'done'] as const)[i], t);
         };
         tl.set(cards, { autoAlpha: 0, y: 26 }).set($('link'), { scaleX: 0 }).set($('done'), { autoAlpha: 0 }).set($('busy'), { autoAlpha: 1 });
         say(0, 0);
@@ -38,7 +40,7 @@ export function Hero() {
     const cards: [icon: ReactNode, title: string, note: string][] = [
         [<GmailMark key="g" size={20} />, 'An invoice arrives', 'Maya Chen, $1,500'],
         [<RampLogo key="r" height={13} />, 'Tally drafts a bill in Ramp', '$1,500, ready to approve'],
-        [<TallyMark key="t" size={22} />, 'Tally replies to Maya', 'Received and submitted'],
+        [<TallyFace key="t" size={30} />, 'Tally replies to Maya', 'Received and submitted'],
     ];
     return (
         <Stage
@@ -52,7 +54,7 @@ export function Hero() {
                 </div>
                 <div className="kt-open-main">
                     <div className="kt-open-head">
-                        <TallyMark size={26} /><strong>Tally</strong>
+                        <TallyFace name="face" size={38} /><strong>Tally</strong>
                         <span className="kt-open-tools"><span><GmailMark size={13} />Gmail</span><RampLogo height={12} /><span><SlackLogo size={13} />Slack</span><em>Connected</em></span>
                     </div>
                     <div className="kt-open-row is-now">
@@ -71,6 +73,7 @@ export function Hero() {
                     ))}
                 </div>
             </div>
+            <span className="kt-open-tally"><TallyFace name="face" size={92} /></span>
             <i data-k="link" className="kt-open-link l-0" /><i data-k="link" className="kt-open-link l-1" />
             {cards.map(([icon, title, note], i) => (
                 <div key={title} data-k="card" className={`kt-open-card c-${i}`}>
@@ -244,6 +247,7 @@ const MAIL: [string, string, number][] = [
     ['Last chance: early-bird', 'Filed, no reply', 3],
     ['HL-0917, sent again', 'Duplicate caught', 0],
 ];
+const LANE_MOOD: Mood[] = ['work', 'ask', 'work', 'unsure'];
 const LANE_TOP = [40, 226, 364, 454];
 const LANE_TOP_PHONE = [420, 548, 636, 685];
 
@@ -261,8 +265,12 @@ export function InboxSorts({ say }: { say?: string }) {
             .set(chips, { x: (i: number) => from(i).x, y: (i: number) => from(i).y, autoAlpha: 0 })
             .set($('after'), { autoAlpha: 0 })
             .to(chips, { autoAlpha: 1, stagger: 0.09, duration: 0.35 }, 0.2);
+        feel(tl, $('face'), 'ready', 0);
         chips.forEach((chip, i) => {
             const start = 1.2 + i * 0.8;
+            // The flap opens for each email, and the face shows what Tally made of it.
+            feel(tl, $('face'), 'read', start);
+            feel(tl, $('face'), LANE_MOOD[MAIL[i][2]], start + 0.5);
             const label = chip.querySelector('[data-k="before"]');
             const after = chip.querySelector('[data-k="after"]');
             tl.to(chip, { ...gate, scale: 0.82, duration: 0.5, ease: 'power2.in' }, start)
@@ -273,6 +281,7 @@ export function InboxSorts({ say }: { say?: string }) {
                 .set(after, { autoAlpha: 1 }, start + 0.53)
                 .to(chip, { ...slot(i), scale: 1, duration: 0.65, ease: 'power3.out' }, start + 0.55);
         });
+        feel(tl, $('face'), 'done', '>');
         tl.addLabel('rest').to({}, { duration: 3.2 }).to(chips, { autoAlpha: 0, duration: 0.4 });
     };
     return (
@@ -283,7 +292,7 @@ export function InboxSorts({ say }: { say?: string }) {
             <span className="kt-heading is-in">One inbox</span>
             {MAIL.map(([before]) => <span key={before} data-k="slot" className="kt-slot" />)}
             <span data-k="ring" className="kt-ring" />
-            <span data-k="core" className="kt-core"><TallyMark size={44} /></span>
+            <span data-k="core" className="kt-core"><TallyFace name="face" size={112} /></span>
             {LANES.map((l, i) => (
                 <span key={l.title} className={`kt-lane lane-${i} ${l.tone}`}><strong>{l.title}</strong><small>{l.note}</small></span>
             ))}
@@ -346,6 +355,9 @@ export function OwnPlace({ cues }: { cues?: readonly Cue[] }) {
         };
         [15, 17.4, 19.8].forEach((t) => {
             travel(0, true, t);
+            feel(tl, $('face'), 'read', t + 0.4);
+            feel(tl, $('face'), 'work', t + 1.15);
+            feel(tl, $('face'), 'done', t + 2.05);
             tl.to($('badge'), { scale: 1.14, duration: 0.15 }, t + 0.95).to($('badge'), { scale: 1, duration: 0.25 }, t + 1.1);
             travel(1, false, t + 1.15);
             travel(2, false, t + 1.15);
@@ -379,7 +391,7 @@ export function OwnPlace({ cues }: { cues?: readonly Cue[] }) {
                 </svg>
             ))}
             <div data-k="own" className="kt-own-tally">
-                <span data-k="badge" className="kt-badge"><TallyMark size={20} /></span>
+                <span data-k="badge" className="kt-own-face"><TallyFace name="face" size={78} /></span>
                 <b>Tally</b><small>Reads, checks, and does the work</small>
             </div>
             <span data-k="tool" className="st-card kt-own-tool t-0"><span><GmailMark size={18} />Gmail</span><small>Emails in, replies out</small></span>
@@ -629,7 +641,11 @@ export function LenaAsks() {
             .to($('mark'), { backgroundSize: '100% 100%', duration: 0.6, ease: 'power2.inOut' }, 1.1)
             .to($('rule'), { autoAlpha: 1, duration: 0.3 }, 1.8)
             .to($('wire'), { scaleX: 1, duration: 0.3 }, 2.1)
-            .to($('pass'), { autoAlpha: 1, duration: 0.3 }, 2.3)
+            .to($('pass'), { autoAlpha: 1, duration: 0.3 }, 2.3);
+        feel(tl, $('face'), 'read', 0.1);
+        feel(tl, $('face'), 'unsure', 1.8);
+        feel(tl, $('face'), 'ask', 2.4);
+        tl
             .addLabel('rest', '+=0.1').to({}, { duration: 7.9 })
             .to([...$('mail'), ...$('rule'), ...$('pass')], { autoAlpha: 0, duration: 0.4 })
             .to($('wire'), { scaleX: 0, duration: 0.4 }, '<');
@@ -645,6 +661,7 @@ export function LenaAsks() {
                 </div>
             </div>
             <div className="kt-pass">
+                <TallyFace name="face" size={40} />
                 <span data-k="rule" className="st-tag is-warn">Needs a person</span>
                 <i data-k="wire" />
                 <span data-k="pass" className="kt-src"><SlackLogo size={14} /> Asking Priya</span>
@@ -663,8 +680,10 @@ export function AskInSlack() {
             .to($('ask'), { autoAlpha: 1, y: 0 }, 2.1)
             .to($('answer'), { autoAlpha: 1, y: 0 }, 3.6)
             .to($('cursor'), { autoAlpha: 1, duration: 0.3 }, 4.4);
+        feel(tl, $('face'), 'ask', 0);
         tl.addLabel('approve', 4.7);
         press('send', 'approve');
+        feel(tl, $('face'), 'done', '>');
         tl.set($('send'), { autoAlpha: 0 }).set($('sent'), { autoAlpha: 1 })
             .to($('cursor'), { autoAlpha: 0, duration: 0.3 }, '+=0.3')
             .addLabel('rest').to({}, { duration: 3.4 })
@@ -674,9 +693,9 @@ export function AskInSlack() {
         <Stage label="In Slack, Tally tells Priya that Lena wants to extend, with a reply already drafted. Priya approves it with one click." size={[440, 440]} build={build}>
             <div className="st-card kt-slack">
                 <div className="kt-slack-bar"><SlackLogo size={15} /> Priya Shah</div>
-                <div data-k="typing" className="kt-typing"><span className="kt-badge is-dark"><TallyMark size={17} /></span><small>Tally is typing…</small></div>
+                <div data-k="typing" className="kt-typing"><TallyFace mood="work" size={36} /><small>Tally is typing…</small></div>
                 <div data-k="ask" className="kt-slack-msg">
-                    <span className="kt-badge is-dark"><TallyMark size={17} /></span>
+                    <TallyFace name="face" size={36} />
                     <div>
                         <b>Tally</b>
                         <p>Lena&apos;s agreement ends this week, and Lena would like to extend it. Is that OK with you?</p>
@@ -706,7 +725,10 @@ export function Reply() {
             .to($('src')[0], { autoAlpha: 1, y: 0 }, 0.5)
             .to(lines, { autoAlpha: 1, y: 0, stagger: 0.5 }, 1)
             .to($('mark'), { backgroundSize: '100% 100%', duration: 0.7, ease: 'power2.inOut' }, 2.2)
-            .to($('sent'), { autoAlpha: 1, duration: 0.3 }, 3.3)
+            .to($('sent'), { autoAlpha: 1, duration: 0.3 }, 3.3);
+        feel(tl, $('face'), 'work', 0);
+        feel(tl, $('face'), 'done', 3.3);
+        tl
             .to($('src')[1], { autoAlpha: 1, y: 0 }, 3.5)
             .to($('src'), { autoAlpha: 0, duration: 0.3 }, 5.2)
             .to($('thread'), { y: -up, duration: 0.8, ease: 'power2.inOut' }, 5.4)
@@ -719,7 +741,7 @@ export function Reply() {
         <Stage label="Tally's reply to Lena: the agreement is approved and extended through December, so please keep posting. Lena writes back to say thank you." size={[560, 430]} phoneSize={[430, 410]} build={build}>
             <div data-k="thread" className="kt-thread">
             <div data-k="mail" className="st-card kt-mail">
-                <div className="st-row kt-mail-head"><span className="kt-badge is-dark"><TallyMark size={18} /></span><span className="grow"><b>Accounts Payable</b><small>to Lena Ortiz</small></span><span data-k="sent" className="kt-sent"><Tick /> Sent</span></div>
+                <div className="st-row kt-mail-head"><TallyFace name="face" size={38} /><span className="grow"><b>Accounts Payable</b><small>to Lena Ortiz</small></span><span data-k="sent" className="kt-sent"><Tick /> Sent</span></div>
                 <div className="kt-mail-body">
                     <p data-k="line">Hi Lena,</p>
                     <p data-k="line">Good news. <mark data-k="mark">Your agreement is approved and extended through December.</mark></p>

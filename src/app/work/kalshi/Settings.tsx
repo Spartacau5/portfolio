@@ -10,6 +10,7 @@ import { AnimatePresence, useReducedMotion } from 'framer-motion';
 import { Bubble, TalkingHead, useBuddySpeaking } from '@/app/components/HoverBuddy';
 import { Hold, Tick } from '@/app/components/story/Stage';
 import { GmailMark, RampLogo } from './marks';
+import { TallyFace } from './TallyFace';
 
 type Rule = { name: string; email: string; from: string; auto: ReactNode; ready: string; action: string; did: string };
 
@@ -77,7 +78,7 @@ export function Settings() {
         <div className="st-panel kt-set" ref={panel} onPointerEnter={touch} onPointerDown={touch} onFocus={touch}>
             <div className="st-card kt-set-card">
                 <div className="kt-set-head">
-                    <strong>What Tally does by itself</strong>
+                    <strong><TallyFace size={40} mood={on.some((v, i) => !v && !sent[i]) ? 'ask' : on.every(Boolean) ? 'ready' : 'done'} />What Tally does by itself</strong>
                     <span aria-live="polite">Tally handles <b>{alone}</b> of {RULES.length + 1}. You handle <b>{RULES.length + 1 - alone}</b>.</span>
                 </div>
                 <ul>

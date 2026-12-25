@@ -127,7 +127,7 @@ export function Stage({ label, size, phoneSize, build, children, className = '',
     };
 
     return (
-        <div ref={panel} className={`st-panel st-stage${cues ? ' has-talk' : ''} ${className}`} style={cues ? undefined : { aspectRatio: `${w} / ${h}` }} data-buddy={say} data-buddy-delay={say ? CASE_DELAY_MS : undefined}>
+        <div ref={panel} className={`st-panel st-stage${cues ? ' has-talk' : ''}${playing ? '' : ' is-still'} ${className}`} style={cues ? undefined : { aspectRatio: `${w} / ${h}` }} data-buddy={say} data-buddy-delay={say ? CASE_DELAY_MS : undefined}>
             {cues && <div aria-hidden="true" style={{ aspectRatio: `${w} / ${h}` }} />}
             <div ref={scene} role="img" aria-label={label} className={`st-scene${phone ? ' is-phone' : ''}`} style={{ width: w, height: h, transform: `scale(${width / w || 1})` }}>
                 {children}
