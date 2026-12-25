@@ -20,6 +20,8 @@ const nextConfig = {
       // Old case studies, taken off the public site. The code stays in src/app/work.
       { source: '/work/abx/:path*', destination: '/work/zoominfo', permanent: true },
       { source: '/work/fleet-management/:path*', destination: '/work/arrive', permanent: true },
+      // Older Arrive subpages, hidden for now. `+` leaves /work/arrive itself alone.
+      { source: '/work/arrive/:path+', destination: '/work/arrive', permanent: false },
       // Old recruiter decks: gone from the live site, still open in local dev.
       // /present/overview and /present/rove are shared by link and noindexed, so they stay.
       ...(process.env.NODE_ENV === 'development'

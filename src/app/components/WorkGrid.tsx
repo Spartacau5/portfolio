@@ -44,7 +44,7 @@ const introItem = {
   show: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
 };
 
-const OPEN_TO = 'Open to design engineer and forward-deployed roles';
+const OPEN_TO = 'Open to full-time product roles';
 
 /** The green dot. Hover opens it when there's room on the line; a click or tap always does. */
 function AvailabilityStatus() {
@@ -128,10 +128,10 @@ export function WorkGrid() {
           I&apos;m a
           <ExpandableChip
             ref={designerChip}
-            label="Design Engineer"
+            label="Product Designer"
             icon="❁"
-            expandedText=" who started in design and writes the code."
-            expandedTextMobile=" who started in design and writes the code."
+            expandedText=" who builds what I design."
+            expandedTextMobile=" who builds what I design."
             endSymbol="☺"
             onTrailBounce={(phase) => afterDesignerTrail.current?.bounce(phase)}
           />
@@ -151,7 +151,7 @@ export function WorkGrid() {
           </ChipTrail>
         </motion.p>
         <motion.p className="wg-tagline" variants={introItem}>
-          5 years designing and shipping products, now building AI solutions for complex enterprise workflows.
+          5 years designing and shipping products, now turning complex enterprise workflows into AI products people can trust.
         </motion.p>
       </motion.header>
 
@@ -181,8 +181,8 @@ export function WorkGrid() {
           </Link>
           <Meta
             title="Kalshi"
-            sub="Won a six-figure contract with a two-week proof of concept: an AI agent built to run a payments inbox across Gmail, Ramp, and Slack."
-            tag="Design Engineering"
+            sub="Helped win a six-figure contract with a two-week prototype: an AI agent designed to handle 90% of a finance team's inbox."
+            tag="Product Design"
           />
         </ScrollReveal>
 
@@ -204,8 +204,8 @@ export function WorkGrid() {
           </Link>
           <Meta
             title="Meriton"
-            sub="Designed a platform for six AI agents working together inside MS Teams, built to check and reconcile thousands of invoices for a national HVAC network."
-            tag="Design Engineering"
+            sub="Designed and shipped a platform of six AI agents that check and reconcile invoices inside MS Teams for a national HVAC network."
+            tag="Product Design"
           />
         </ScrollReveal>
 
@@ -252,7 +252,7 @@ export function WorkGrid() {
           </Link>
           <Meta
             title="ZoomInfo"
-            sub="Redesigned the core search experience for a Go-To-Market platform used by 35,000 enterprise customers."
+            sub="Co-designed an AI-powered search experience for a go-to-market platform with 35,000 customers, preferred by 87% of pilot users."
             tag="UX/UI Design"
           />
         </ScrollReveal>
@@ -273,7 +273,7 @@ export function WorkGrid() {
           </Link>
           <Meta
             title="Arrive"
-            sub="Transformed fragmented insights into a cohesive 2-year strategy for a mobility company in 90+ countries."
+            sub="Aligned US and EU teams on a two-year product roadmap through 30+ interviews and three workshops, for a mobility company in 90+ countries."
             tag="Research & Strategy"
           />
         </ScrollReveal>
@@ -324,7 +324,7 @@ export function WorkGrid() {
           </Link>
           <Meta
             title="Johnson & Johnson"
-            sub="Transformed complex global ESG and DEI data into an engaging, compliant visual experience for a Fortune 50 audience."
+            sub="Redesigned two annual ESG and DEI reports for a Fortune 50 company, structured around the needs of six distinct audiences."
             tag="UX/UI Design"
           />
         </ScrollReveal>
@@ -351,7 +351,7 @@ export function WorkGrid() {
           </Link>
           <Meta
             title="HYPEX"
-            sub="Led design and marketing at my first startup, an NFT game for sneakerheads to trade sneakers."
+            sub="Led design as the sole designer at my first startup, an NFT game for sneakerheads to collect and trade sneakers."
             tag="UI Design"
           />
         </ScrollReveal>

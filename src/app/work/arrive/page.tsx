@@ -6,7 +6,7 @@ import { Term } from '@/app/components/story/Term';
 import { ARRIVE_TERMS as TERMS } from '@/app/lib/buddyLines';
 import { Board, Grades, Hero, Journey, Reactions } from './Scenes';
 
-const description = 'How customer interviews and three workshops turned two regional plans into one two-year roadmap for Arrive.';
+const description = 'How 30+ interviews and three workshops aligned two regions on one refined two-year roadmap for Arrive.';
 
 export const metadata: Metadata = {
     title: 'Arrive | Arpit Ahluwalia',
@@ -21,7 +21,7 @@ export default function ArrivePage() {
         <Story
             theme="arrive"
             facts={[
-                ['Role', ['UX researcher and strategist']],
+                ['Role', ['UX Researcher (Contract)']],
                 ['Timeline', ['July to December 2025']],
                 ['With', [<><Term key="craft" info={TERMS.craft}>Craft</Term>, for Arrive</>]],
                 ['Result', [<><strong>One roadmap</strong> for the US and EU</>]],
@@ -37,19 +37,20 @@ export default function ArrivePage() {
                 </p>
                 <p>
                     They brought in <Term info={TERMS.craft}>Craft</Term>, the agency I was contracting with, as
-                    consultants. I led 25+ customer interviews, then organized and ran three workshops with Product, Sales
-                    and Leadership across both markets.
+                    consultants. I conducted <Term info={TERMS.interviews}>30+ interviews</Term> with customers and field
+                    drivers, then <Term info={TERMS.workshops}>co-designed and co-facilitated</Term> three workshops with
+                    Product, Sales and Leadership across both markets.
                 </p>
                 <p>
                     I combined it all into a strategy for the whole <Term info={TERMS.business}>B2B division</Term>, and our
                     designers brought it to life as a clickable vision.{' '}
-                    <strong>It aligned both markets on one two-year roadmap, and got them excited to build it.</strong>
+                    <strong>It aligned both markets on one refined two-year roadmap, and got them excited to build it.</strong>
                 </p>
             </Chapter>
 
-            <Chapter title="First, I asked them to grade their own product">
+            <Chapter title="First, we asked them to grade their own product">
                 <p>
-                    Before we talked about the future, I asked seven of their senior product managers to give their
+                    Before we talked about the future, we asked seven of their senior product managers to give their
                     existing platform a letter grade.
                 </p>
                 <p>
@@ -59,12 +60,24 @@ export default function ArrivePage() {
             </Chapter>
             <Grades />
 
+            <Chapter title="The research that told us not to build">
+                <p>
+                    Before this, I&apos;d worked on another Arrive project: testing a new planning tool for companies with{' '}
+                    <Term info={TERMS.drivers}>field drivers</Term>. In 19 interviews,{' '}
+                    <Term info={TERMS.polite}>people told us it looked nice</Term>. What they actually did told a different
+                    story. Many dispatchers still relied on Google Sheets, because other tools felt too complicated or
+                    expensive. Those who already had a tool needed it to work with everything else they used.
+                </p>
+                <p>
+                    So we recommended improving the existing driver app instead, and{' '}
+                    <strong>Arrive decided not to build the new tool.</strong> Those interviews also gave me a head start on
+                    the bigger vision.
+                </p>
+            </Chapter>
+
             <Chapter title="Then I showed them what it could be">
                 <p>
-                    I&apos;d already spent months talking to <Term info={TERMS.drivers}>drivers</Term>, dispatchers and the
-                    admins who manage parking for a company, for{' '}
-                    another Arrive project. I mapped what I learned into one flow,
-                    and helped our two designers turn it into a first version of the whole vision.
+                    I mapped what I&apos;d learned from those interviews into one flow, and helped our two designers turn it into a first version of the whole vision.
                 </p>
                 <p>
                     It followed a customer from landing on the website to using the dashboard every day. Then I gave it to
@@ -76,14 +89,14 @@ export default function ArrivePage() {
 
             <Chapter title="Agreeing on ideas is easy. Choosing is harder">
                 <p>
-                    Product, Sales and Leadership kept coming back to the same ideas. So I ran a{' '}
+                    Product, Sales and Leadership kept coming back to the same ideas. So we ran a{' '}
                     <Term info={TERMS.prioritize}>feature prioritization activity</Term> in FigJam, where Sales sorted ten of
-                    them into must have, should have and nice to have. Then I took the same board to Sales Leaders in the US
+                    them into must have, should have and nice to have. Then we took the same board to Sales Leaders in the US
                     and EU, and asked what they&apos;d change.
                 </p>
                 <p>
                     <Term info={TERMS.ev}>EV charging</Term> moved up, because in Europe it&apos;s expected.{' '}
-                    <Term info={TERMS.limits}>Parking limits</Term> came off, until we&apos;d asked more customers.{' '}
+                    <Term info={TERMS.limits}>Parking limits</Term> were set aside for later, until we&apos;d asked more customers.{' '}
                     <strong>That gave both regions one list with three clear levels of priority, ready to become a product
                     roadmap.</strong>
                 </p>
@@ -118,7 +131,7 @@ export default function ArrivePage() {
 
             <Chapter title="Same people, same question: from a D+ to an A−">
                 <p>
-                    At the end, I went back to the seven product managers who had graded their platform a D+. I asked them
+                    At the end, we went back to the seven product managers who had graded their platform a D+, and asked them
                     one more question: if we build all of this, what grade would you give it?
                 </p>
                 <p><strong>This time, the average was an A−.</strong></p>
@@ -138,7 +151,7 @@ export default function ArrivePage() {
                     Arrive.
                 </p>
                 <p>
-                    I learned that my job wasn&apos;t to bring the answer. <strong>It was to get everyone looking at the
+                    I learned that <Term info={TERMS.space}>my job wasn&apos;t to bring the answer</Term>. <strong>It was to get everyone looking at the
                     same picture.</strong>
                 </p>
             </Chapter>

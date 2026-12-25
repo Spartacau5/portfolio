@@ -46,7 +46,7 @@ export function StoryEnd({ theme }: { theme: string }) {
             <section className="st-contact" aria-labelledby="st-contact-title">
                 <div>
                     <h2 id="st-contact-title">Want to talk about this one?</h2>
-                    <p>I’m open to design engineer and forward-deployed roles, and I’m always happy to walk you through the work.</p>
+                    <p>I’m open to full-time product roles, and I’m always happy to walk you through the work.</p>
                 </div>
                 <ContactRows />
             </section>

@@ -74,7 +74,7 @@ export function Hero({ card }: { card?: boolean }) {
             label="Sticky notes from the workshops: mobility cards, expense tools, EV charging, driver activity, parking insights and fleet software. Each one flies into place and becomes part of the final product, a dashboard for ParkMobile business customers."
             size={card ? [1100, 756] : [1200, 660]} phoneSize={card ? [400, 275] : [400, 600]} build={build} bare={card} className={`ar-open${card ? ' is-cover' : ''}`}
         >
-            <p data-k="title" className="ar-title">25+ customer interviews and 3 internal workshops…</p>
+            <p data-k="title" className="ar-title">30+ interviews and 3 internal workshops…</p>
             <p data-k="title" className="ar-title">…became the 2-year roadmap of a $1 billion mobility platform</p>
             <div data-k="app" className="ar-app">
                 <div className="ar-app-bar"><i>P</i>ParkMobile</div>

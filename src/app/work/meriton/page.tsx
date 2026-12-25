@@ -12,10 +12,10 @@ export default function MeritonPage() {
         <Story
             theme="meriton"
             facts={[
-                ['Role', ['Product, design and front end']],
-                ['Timeline', ['Proof of concept in 6 weeks']],
+                ['Role', ['Sole product designer']],
+                ['Timeline', ['Proof of concept in 6 weeks, then 2 more months of development']],
                 ['With', [<><Term key="nuaav" info={KALSHI_TERMS.nuaav}>Nuaav</Term>, for <Term info={TERMS.meriton}>Meriton</Term></>]],
-                ['Result', [<>Meriton chose to <strong>build it in-house</strong></>]],
+                ['Result', [<><strong>Shipped, and in use</strong> by their accounts payable team</>]],
             ]}
         >
             <Hero />
@@ -26,12 +26,13 @@ export default function MeritonPage() {
                     <Term info={TERMS.po}>what was ordered</Term> before paying it.
                 </p>
                 <p>
-                    I spoke to a few people on that team to understand their pain points. Then I designed and coded the
-                    end-to-end vision for <Term info={TERMS.mars}>MARS</Term>, a workspace where AI agents do the checking.
+                    I spoke to a few people on that team to understand their pain points. Then I <Term info={TERMS.northStar}>designed</Term> and
+                    prototyped <Term info={TERMS.mars}>MARS</Term>, a workspace where AI agents do the checking.{' '}
+                    <strong>Two weeks in, that prototype helped win the contract.</strong>
                 </p>
                 <p>
-                    From there, our developers built it as a standalone app inside MS Teams, so it&apos;s already part of
-                    the workspace Meriton uses. <strong>It took six weeks, and Meriton is now building it.</strong>
+                    From there, our developers built it as a standalone app <Term info={TERMS.teams}>inside MS Teams</Term>, so it&apos;s already part of
+                    the workspace Meriton uses. <strong>It&apos;s now shipped, and their team is using it.</strong>
                 </p>
             </Chapter>
 
@@ -106,10 +107,11 @@ export default function MeritonPage() {
             </Chapter>
             <TwoViews />
 
-            <Chapter title="Meriton loved our concept, and they’re building it now">
+            <Chapter title="From prototype to a tool their team uses">
                 <p>
-                    I helped write the pitch and designed the deck, and our CSO presented it. Meriton chose to build it
-                    in-house, so my part ended with the proof of concept.
+                    Two weeks into the proof of concept, we <Term info={TERMS.pitched}>pitched Meriton</Term> a working prototype, and it helped us win the
+                    contract. They then invested in two more months of development, which gave us the time to refine MARS from
+                    an early concept into <strong>a shipped product that their accounts payable team uses today.</strong>
                 </p>
                 <p>
                     I learned that there&apos;s a limit to how much you should automate. AI doesn&apos;t need to know every

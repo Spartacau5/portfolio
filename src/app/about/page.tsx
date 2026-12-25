@@ -27,16 +27,16 @@ const TABS: { key: string; label: string; header: ReactNode }[] = [
   {
     key: 'all',
     label: 'For All',
-    header: 'I’m a designer turned engineer who cares about building beautiful things that help people.',
+    header: 'I’m a product designer who cares about building beautiful, useful products that people can trust.',
   },
   {
     key: 'recruiters',
     label: 'Recruiters',
     header: (
       <>
-        I’m a designer turned engineer with 5 years designing and shipping products across B2B SaaS, mobility, and healthcare.
-        Now I build AI solutions for complex enterprise workflows.
-        <span className="ab-title-break">Looking for a role with real ownership, a fast pace, and a team I can sit with.</span>
+        I’m a product designer with 5 years of experience, specializing in enterprise AI and B2B SaaS. I turn complex
+        workflows into AI products people can trust.
+        <span className="ab-title-break">Looking for a full-time role with real ownership, a fast pace, and a team I can sit with.</span>
       </>
     ),
   },
@@ -45,7 +45,7 @@ const TABS: { key: string; label: string; header: ReactNode }[] = [
     label: 'Design Leads',
     header: (
       <>
-        I care about craft, from first sketch to shipped code. I thrive in ambiguity, build strong partnerships across
+        I care about craft, from first sketch to working prototype. I thrive in ambiguity, build strong partnerships across
         teams, and mentor early-career designers through <ExtLink href="https://growth.aigany.org/amp/">AIGA NY</ExtLink>.
       </>
     ),
@@ -60,17 +60,15 @@ const TABS: { key: string; label: string; header: ReactNode }[] = [
     key: 'product-managers',
     label: 'Product Managers',
     header:
-      'I wear the product hat too. I interview users, shape requirements with leadership, own scope, lead teams, and pitch the work to customers. I’ll partner with the right people to make the biggest impact.',
+      'I wear the product hat too. I interview users, shape requirements, help decide what’s worth building, and pitch the work to customers.',
   },
   {
     key: 'engineers',
     label: 'Engineers',
     header: (
       <>
-        I’m {'{designer => engineer}'}: I design in code, build the front end, and speak your language. I built (
-        <ExtLink href="https://arpitahluwalia.com">this.site</ExtLink>) from
-        scratch{SHOW_TASHVI && <> + (<ExtLink href="https://tashvi.ai">this.one</ExtLink>)</>} &amp;&amp; (
-        <ExtLink href="https://www.unstableml.com">this.too</ExtLink>).
+        I design in code, prototype in React, and speak your language. I built <span style={{ whiteSpace: 'nowrap' }}>(<ExtLink href="https://arpitahluwalia.com">this.site</ExtLink>)</span> from
+        scratch{SHOW_TASHVI && <> + (<ExtLink href="https://tashvi.ai">this.one</ExtLink>)</>} &amp;&amp; <span style={{ whiteSpace: 'nowrap' }}>(<ExtLink href="https://www.unstableml.com">this.too</ExtLink>).</span>
       </>
     ),
   },
@@ -78,19 +76,19 @@ const TABS: { key: string; label: string; header: ReactNode }[] = [
 
 const COMPACT_HEADER_TABS = new Set(['all', 'recruiters', 'design-leads']);
 
-// How I work, in order: understand it, build it, make the case for it.
+// What drives me: curiosity, stepping up, giving back. Personal on purpose; the work is told elsewhere.
 const INTRO = [
   {
-    lead: 'I start with the people doing the work.',
-    body: 'Before I design anything, I talk to them and find out where their day gets stuck. At Arrive, that changed the plan: drivers had a bigger problem than the one we set out to solve.',
+    lead: 'I keep branching out creatively.',
+    body: 'It started when my mom gave me a camera. I learned graphic design to edit the photos I took, motion to bring my graphics to life, and music production to give my videos sound. Each step logically led to the next, and eventually to UX design. That’s also why I learned to code: so my designs could actually work.',
   },
   {
-    lead: 'I design it, then I build it.',
-    body: 'I work in code, so people can click through an idea instead of imagining it. For Kalshi, that meant a working proof of concept in two weeks, and it won the contract.',
+    lead: 'I step up when there’s a need.',
+    body: 'In high school, I joined the drama club as an actor, but we had no writer. I’d never written a play, so I stepped up and wrote one. It won us an award at our first competition. I still work that way: if there’s a gap, I learn what it takes to fill it.',
   },
   {
-    lead: 'I make the case for it.',
-    body: 'I’ve owned the scope, run the workshops, and pitched to senior leadership. I talk about design in terms of what it takes, what it changes, and why it’s worth building.',
+    lead: 'I make time to give back.',
+    body: 'Seva, or selfless service, is a big part of my Sikh faith. During COVID, I co-founded a nonprofit to help people in need in Pottstown, Pennsylvania, with food and clothing drives. Six years later, we still serve 200+ hot meals every month. I also mentor early-career designers, because good mentors did the same for me.',
   },
 ];
 
@@ -98,14 +96,14 @@ const INTRO = [
 type Row = { year: string; org: string; role: string; url?: string; buddy?: string };
 
 const EXPERIENCE: Row[] = [
-  { year: '2026 – Now', org: 'Nuaav', role: 'Contract Design Engineer', url: 'https://www.nuaav.com', buddy: ABOUT_LINES.nuaav },
+  { year: '2026 – Now', org: 'Nuaav', role: 'Product Designer (Contract)', url: 'https://www.nuaav.com', buddy: ABOUT_LINES.nuaav },
   { year: '2026 – Now', org: 'Vaapsi', role: 'Founding Product Designer', url: 'https://vaapsi-plum.vercel.app', buddy: ABOUT_LINES.vaapsi },
   { year: '2025 – 2026', org: 'Tashvi.ai', role: 'Co-founder & Design Lead', url: 'https://tashvi.ai', buddy: ABOUT_LINES.tashvi },
-  { year: '2025', org: 'Arrive', role: 'Contract UX Researcher', url: 'https://www.arrive.com', buddy: ABOUT_LINES.arrive },
+  { year: '2025', org: 'Arrive', role: 'UX Researcher (Contract)', url: 'https://www.arrive.com', buddy: ABOUT_LINES.arrive },
   { year: '2022 – 2024', org: 'ZoomInfo', role: 'UX/UI Designer III', url: 'https://www.zoominfo.com', buddy: ABOUT_LINES.zoominfo },
-  { year: '2021 – 2022', org: 'Johnson & Johnson', role: 'Contract UX/UI Designer', url: 'https://www.jnj.com', buddy: ABOUT_LINES.jnj },
+  { year: '2021 – 2022', org: 'Johnson & Johnson', role: 'UX Designer (Contract)', url: 'https://www.jnj.com', buddy: ABOUT_LINES.jnj },
   // hypex.io no longer resolves, so this points at the case study instead
-  { year: '2021 – 2022', org: 'HypeX', role: 'UI Designer', url: '/work/hypex', buddy: ABOUT_LINES.hypex },
+  { year: '2021', org: 'HypeX', role: 'UI Designer', url: '/work/hypex', buddy: ABOUT_LINES.hypex },
 ].filter((r) => SHOW_TASHVI || r.org !== 'Tashvi.ai');
 const LEADERSHIP: Row[] = [
   { year: '2026 – Now', org: 'AIGA NY', role: 'Mentor', url: 'https://growth.aigany.org/amp/', buddy: ABOUT_LINES.aiga },
@@ -121,7 +119,7 @@ const AWARDS: Row[] = [
   {
     year: '2025',
     org: 'FigBuild',
-    role: 'Won 1st of 54 teams',
+    role: 'Parsons winner, top 10 of 250+ teams',
     url: 'https://www.linkedin.com/posts/arpitahluwalia_figbuild-dreamscape-coherence-activity-7322781517967933440-gzva',
     buddy: ABOUT_LINES.figbuild,
   },
@@ -249,7 +247,7 @@ const GALLERY: { cap: string; img: string; imgMobile?: string; url?: string; pos
     url: 'https://www.linkedin.com/posts/arpitahluwalia_aiga-aigany-aigamentor-share-7443379510911057920-MwWK/?utm_source=share&utm_medium=member_desktop&rcm=ACoAACTea-cBaGhvJbY2Ie6x3UbeUR0f3p5rW6Q',
   },
   {
-    cap: 'Won Figma’s first national hackathon (1st of 54 teams)',
+    cap: 'Won at Parsons in Figma’s first national hackathon (top 10 of 250+ teams)',
     buddy: GALLERY_LINES.figbuild,
     img: '/images/photos/1745887158804.jpg',
     url: 'https://www.linkedin.com/posts/arpitahluwalia_figbuild-dreamscape-coherence-activity-7322781517967933440-gzva?utm_source=share&utm_medium=member_desktop&rcm=ACoAACTea-cBaGhvJbY2Ie6x3UbeUR0f3p5rW6Q',

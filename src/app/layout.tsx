@@ -29,9 +29,9 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Arpit Ahluwalia | Design Engineer",
-  description: "Design engineer in New York City. 5 years designing and shipping products, now building AI solutions for complex enterprise workflows.",
-  keywords: ["Design Engineer", "Design Engineering", "Product Design", "Product Management", "AI Products", "UX Design", "New York City", "Portfolio", "Arpit Ahluwalia"],
+  title: "Arpit Ahluwalia | Product Designer",
+  description: "Product designer in New York City. 5 years designing and shipping products, now turning complex enterprise workflows into AI products people can trust.",
+  keywords: ["Product Designer", "Product Design", "Product Management", "AI Products", "UX Design", "New York City", "Portfolio", "Arpit Ahluwalia"],
   authors: [{ name: "Arpit Ahluwalia" }],
   icons: {
     icon: [
@@ -50,8 +50,8 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    title: "Arpit Ahluwalia | Design Engineer",
-    description: "Design engineer in New York City. 5 years designing and shipping products, now building AI solutions for complex enterprise workflows.",
+    title: "Arpit Ahluwalia | Product Designer",
+    description: "Product designer in New York City. 5 years designing and shipping products, now turning complex enterprise workflows into AI products people can trust.",
     url: "https://www.arpitahluwalia.com/",
     siteName: "Arpit Ahluwalia",
     images: [
@@ -59,14 +59,14 @@ export const metadata: Metadata = {
         url: "https://www.arpitahluwalia.com/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Arpit Ahluwalia, design engineer in New York City",
+        alt: "Arpit Ahluwalia, product designer in New York City",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Arpit Ahluwalia | Design Engineer",
-    description: "Design engineer in New York City. 5 years designing and shipping products, now building AI solutions for complex enterprise workflows.",
+    title: "Arpit Ahluwalia | Product Designer",
+    description: "Product designer in New York City. 5 years designing and shipping products, now turning complex enterprise workflows into AI products people can trust.",
     images: ["https://www.arpitahluwalia.com/og-image.png"],
   },
 };

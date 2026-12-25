@@ -18,9 +18,9 @@ export default function HypexPage() {
         <Story
             theme="hypex"
             facts={[
-                ['Role', ['UI Designer, and the only one']],
-                ['Timeline', ['September 2021 to February 2022']],
-                ['With', ['Yin Chang, founder']],
+                ['Role', ['Sole UI Designer']],
+                ['Timeline', ['July to December 2021']],
+                ['With', ['The CMO and two engineers']],
                 ['Result', [<><strong>Built and launched</strong> by a team of college students</>]],
             ]}
         >
@@ -28,15 +28,15 @@ export default function HypexPage() {
             <Chapter lead title="Making a sneaker startup feel like its own universe">
                 <p>
                     HYPEX was an <Term info={TERMS.nft}>NFT</Term> trading game for sneakerheads, from a startup in Irvine,
-                    California. It was my first startup, and I was the only designer.
+                    California. It was <Term info={TERMS.nights}>my first startup</Term>, and I was the only designer.
                 </p>
                 <p>
-                    I designed their website, working closely with the CEO, the head of product and the investors. I also made
+                    I designed their website, working closely with the CMO and two engineers. I also made
                     their social posts and motion graphics, and designed their booth at{' '}
                     <Term info={TERMS.miami}>Decentralized Miami</Term>.
                 </p>
                 <p>
-                    The sneaker up there was my first time using Blender after school. <strong>I wanted HYPEX to feel like
+                    I taught myself Blender for this project, and made the sneaker up there with it. <strong>I wanted HYPEX to feel like
                     somewhere you could go, not just a page you scroll.</strong>
                 </p>
             </Chapter>
@@ -110,7 +110,7 @@ export default function HypexPage() {
                 </p>
                 <p>
                     This is where I learned to design fast, and to hand over designs that developers could actually build.{' '}
-                    <strong>A tiny team with one clear idea can go really far.</strong>
+                    <strong><Term info={TERMS.newTech}>A tiny team</Term> with one clear idea can go really far.</strong>
                 </p>
             </Chapter>
         </Story>

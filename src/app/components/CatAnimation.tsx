@@ -220,9 +220,11 @@ export default function CatAnimation({ trigger = 'click', hideTooltip = false }:
                 position: 'relative',
             }}
         >
-            {/* SVG with cropped viewBox to show only the cat */}
+            {/* Cropped to the cat, ending right at its feet (the drawing's ground line starts just below).
+                YMax keeps the feet on the bottom edge at every size. */}
             <svg
-                viewBox="260 625 400 110"
+                viewBox="260 627.5 400 110"
+                preserveAspectRatio="xMidYMax meet"
                 width="220"
                 height="60"
                 style={{

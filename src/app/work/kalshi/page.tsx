@@ -13,10 +13,10 @@ export default function KalshiPage() {
         <Story
             theme="kalshi"
             facts={[
-                ['Role', ['Sole design engineer']],
+                ['Role', ['Sole product designer']],
                 ['Timeline', ['Proof of concept in 2 weeks']],
                 ['With', [<><Term info={TERMS.nuaav}>Nuaav</Term>, for Kalshi</>]],
-                ['Result', [<>Pitched to Kalshi’s senior leadership and <strong>won a <span style={{ whiteSpace: 'nowrap' }}>six-figure</span> contract</strong></>]],
+                ['Result', [<><strong>Helped win a <span style={{ whiteSpace: 'nowrap' }}>six-figure</span> contract</strong> with a live demo to finance leadership</>]],
             ]}
         >
             <Hero />
@@ -28,7 +28,7 @@ export default function KalshiPage() {
                 <p>
                     I interviewed that team, shaped the requirements with our CSO, then designed, coded and pitched Tally, an AI
                     agent that works the inbox with them. Our developers built the backend
-                    on <Term info={TERMS.azure}>Azure</Term>. <strong>It took two weeks, and it won us a six-figure contract.</strong>
+                    on <Term info={TERMS.azure}>Azure</Term>. <strong>It took two weeks, and it helped win a six-figure contract.</strong>
                 </p>
             </Chapter>
 
@@ -66,8 +66,8 @@ export default function KalshiPage() {
                     drafts the bill in Ramp, and replies to the creator from the team&apos;s own Gmail.
                 </p>
                 <p>
-                    The inbox is laid out like Gmail, so there&apos;s little new to learn. The panel on the right shows exactly
-                    what Tally is doing.
+                    The inbox is laid out like Gmail, so there&apos;s little new to learn. <Term info={TERMS.panel}>The panel on the right</Term> shows
+                    exactly what Tally is doing.
                 </p>
             </Chapter>
             <Film later cues={KALSHI_FILM} src={`${IMG}/tally`} label="Tally at work: an invoice arrives by email, Tally reads and checks it, drafts the bill in Ramp and replies to the creator" />
@@ -104,6 +104,11 @@ export default function KalshiPage() {
 
             <Chapter title="Building trust through control">
                 <p>
+                    <Term info={TERMS.first}>My first version</Term> waited for a person to approve every step. The team liked it, but our CSO reminded me the
+                    point was automation. So I flipped it: <strong>Tally acts by default, stops when it isn&apos;t sure, and shows
+                    every step it takes.</strong>
+                </p>
+                <p>
                     It&apos;s hard to step in once an AI is halfway through a job, so the team sets the limits first. Each kind
                     of work has a switch. Leave it on, and Tally handles it. Turn it off, and Tally gets everything ready, then
                     waits for a person.
@@ -111,10 +116,14 @@ export default function KalshiPage() {
             </Chapter>
             <Settings />
 
-            <Chapter title="I pitched it to leadership, and we won">
+            <Chapter title="I showed it working, live">
                 <p>
-                    My team and I built the proof of concept in two weeks, and it won us a six-figure contract. We start building in
-                    January, and this prototype is <Term info={TERMS.spec}>the spec</Term>. I&apos;ve changed some of the workflows,
+                    I presented the solution and <Term info={TERMS.demo}>ran the demo</Term> for Kalshi&apos;s finance leadership. I played the creator, sending
+                    emails with different requests, and walked through how Tally handled each one: replying to the creator,
+                    creating the bill in Ramp, or asking someone in Slack and getting their approval in real time.
+                </p>
+                <p>
+                    <strong>It helped win a six-figure contract.</strong> We start building in January, and this prototype is <Term info={TERMS.spec}>the spec</Term>. I&apos;ve changed some of the workflows,
                     layouts and information here to keep the real ones confidential.
                 </p>
                 <p>
@@ -123,8 +132,8 @@ export default function KalshiPage() {
                 </p>
                 <p>
                     I learned a lot about designing for agents: when to bring in a person, when to let the system handle it, and how
-                    to show a full record of everything it did. I also learned how to pitch to senior leadership at a company this
-                    big.
+                    to show a full record of everything it did. I also learned how to pitch with <Term info={TERMS.smaller}>a working product</Term>, not just
+                    slides.
                 </p>
             </Chapter>
             <div className="st-try">

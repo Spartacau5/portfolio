@@ -247,7 +247,7 @@ export function Testers() {
     );
 }
 
-/* ---- After it was adopted: the same search, 27% quicker ---- */
+/* ---- The timed test in the pilot: the same search, 27% quicker ---- */
 
 export function TimeSaved() {
     const build = ({ tl, $ }: Kit) => {
@@ -262,9 +262,9 @@ export function TimeSaved() {
             .to([...all, ...$('saved')], { autoAlpha: 0, duration: 0.4 });
     };
     return (
-        <Stage label="Completing a search took 27% less time with the new homepage, on average. Tracked in Amplitude over one month." size={[1000, 340]} phoneSize={[400, 420]} build={build} className="zi-time">
+        <Stage label="Completing a search took 27% less time with the new homepage, on average across 15 pilot customers. Tracked in Amplitude." size={[1000, 340]} phoneSize={[400, 420]} build={build} say={ZOOMINFO_MOMENTS.faster} className="zi-time">
             <div data-k="count" className="zi-count"><strong>27%<sup>*</sup></strong><p>less time to complete a search</p></div>
-            <p data-k="source" className="zi-source">* On average, tracked in Amplitude over one month</p>
+            <p data-k="source" className="zi-source">* Average across 15 pilot customers, tracked in Amplitude</p>
             <div className="zi-lanes">
                 <div data-k="lane"><small>Old homepage</small><span className="zi-lane"><i data-k="bar" className="is-old" /></span></div>
                 <div data-k="lane"><small>New homepage</small><span className="zi-lane"><i data-k="bar" className="is-new" /><b data-k="saved">27% faster</b></span></div>

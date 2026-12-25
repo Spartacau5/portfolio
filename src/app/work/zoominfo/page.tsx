@@ -20,7 +20,7 @@ export default function ZoominfoPage() {
         <Story
             theme="zoominfo"
             facts={[
-                ['Role', ['UX/UI Designer III']],
+                ['Role', ['UX/UI Designer III, one of four designers']],
                 ['Timeline', ['June to August 2023']],
                 ['With', ['Product and Data at ZoomInfo']],
                 ['Result', [<><strong>87%</strong> of tested customers preferred our solution</>]],
@@ -36,12 +36,14 @@ export default function ZoominfoPage() {
                 <p>
                     Then ChatGPT took off, and natural language search was suddenly what customers wanted. Our data team
                     built a <Term info={TERMS.model}>model</Term> that could turn a plain sentence into a search. I was one of
-                    the first designers on it, and led the design that turned the homepage of{' '}
-                    <Term info={TERMS.salesos}>SalesOS</Term>, our flagship product, into one search box.
+                    four designers who turned the homepage of <Term info={TERMS.salesos}>SalesOS</Term>, our flagship
+                    product, into one search box. I focused on the UX of the search flows, researching how other AI search
+                    tools worked and where ours could fill the gaps, along with the suggestion cards and how people give
+                    feedback when the AI gets it wrong.
                 </p>
                 <p>
-                    Three other designers and I worked through many concepts with our engineers, then ran a pilot with 15
-                    enterprise customers. <strong>13 of them preferred the new homepage, and searches got 27% faster.</strong>
+                    We worked through many concepts with our engineers, then ran a two-week pilot with 15 enterprise
+                    customers. <strong>13 of them preferred the new homepage, and searches got 27% faster.</strong>
                 </p>
             </Chapter>
 
@@ -53,6 +55,12 @@ export default function ZoominfoPage() {
                 <p>
                     So people ignored it and used the search bar at the top.{' '}
                     <strong>If search is what they came for, search should be the homepage.</strong>
+                </p>
+                <p>
+                    Some of the team wanted to keep a few widgets on the new homepage, and we didn&apos;t have test data yet
+                    to settle it. Another designer and I <Term info={TERMS.argued}>argued for a single search box</Term>.
+                    Yahoo&apos;s homepage once offered everything at once, then Google won people over with one clean search
+                    bar. ChatGPT had just done the same, and our own homepage already showed us that people skip the clutter.
                 </p>
             </Chapter>
             <OldHome />
@@ -86,7 +94,7 @@ export default function ZoominfoPage() {
 
             <Chapter title="Two ideas that didn’t make it">
                 <p>
-                    I also tried AI in other parts of search. <strong>Both gave people more to look at, when
+                    We also tried AI in other parts of search. <strong>Both gave people more to look at, when
                     the whole point was less.</strong>
                 </p>
             </Chapter>
@@ -107,11 +115,12 @@ export default function ZoominfoPage() {
             </Chapter>
             <Testers />
 
-            <Chapter title="Then it got adopted, and search got faster">
+            <Chapter title="It was faster too, so it became the new homepage">
                 <p>
-                    After the pilot, leadership adopted the new homepage. We tested it for a month, and found that{' '}
-                    <strong>completing a search took 27% less time on average</strong>. The feedback from sales was very
-                    positive, too.
+                    During the pilot, we timed customers running the same search both ways, and{' '}
+                    <strong>the new homepage took 27% less time on average</strong>. I&apos;d expected even more, but people
+                    often left details out of their prompts. That finding shaped our later work on auto-suggestions, and the
+                    new homepage went on to launch to everyone.
                 </p>
             </Chapter>
             <TimeSaved />
@@ -128,7 +137,7 @@ export default function ZoominfoPage() {
                 </p>
                 <p>
                     Getting to design something that hasn&apos;t been done before is super rare, and that&apos;s the fun part.
-                    Doing it that early in AI still helps me stand out as a design engineer today.
+                    Doing it that early in AI still helps me stand out as a product designer today.
                 </p>
             </Chapter>
         </Story>

@@ -10,15 +10,15 @@
 
 export const CARD_LINES = {
   kalshi:
-    'Kalshi’s finance team was working through payment emails by hand, so I designed an agent that does the busywork and asks when it isn’t sure. Two weeks from first idea to pitch, and it **won us the contract**.',
+    'Kalshi’s finance team was working through payment emails by hand, so I designed an agent that does the busywork and asks when it isn’t sure. Two weeks from first idea to pitch, and it **helped us win the contract**.',
   meriton:
-    'Meriton’s invoice problems kept bouncing between finance and sales over email. I designed an agentic workspace right inside MS Teams, so review, PO matching and the back-and-forth all live in one place.',
+    'Meriton’s invoice problems kept bouncing between finance and sales over email. Now review, PO matching and the back-and-forth all live in one place, right inside MS Teams. It’s shipped, and their team is **using it now**.',
   standardChartered:
     'An AI co-advisor for the bank’s relationship managers: six agents behind one conversation that preps them for client meetings and coaches them live. It just got approved for a **15-person pilot**, which I’m pretty proud of.',
   zoominfo:
-    'This was right when ChatGPT landed. We asked, what if you could just type what you want instead of learning all our filters? **87% of testers preferred it**, and searches got **27% faster**.',
+    'This was right when ChatGPT landed. We asked, what if you could just type what you want instead of learning all our filters? In our timed test, people searched **27% faster**.',
   arrive:
-    'Arrive’s US and EU teams each had their own plan. I ran 25+ customer interviews and three workshops with product, sales and leadership, and turned it all into **one two-year roadmap**. So many sticky notes.',
+    'Arrive’s US and EU teams each had their own plan. We went in to test one product idea, and the interviews told us **not to build it**. That changed what went on the roadmap. So many sticky notes.',
   tashvi:
     'My own side project. Jewelers sketch on paper, so I built a tool that turns those sketches into photoreal renders in seconds. I designed it and wrote the code.',
   jnj:
@@ -62,7 +62,7 @@ export const MORE_LINES = {
 export const SITE_LINES = {
   name: 'Pronounced **R-pit A-ah-loo-wall-ya**.',
   available:
-    'As my contract’s ending soon, **I’m actively looking** for design engineer or forward-deployed engineer roles where I get to design and build.',
+    'I’m looking for a **full-time product design role** in New York.',
   // Two rows at CONNECT_WIDTH: the email finishes the second row instead of wrapping alone.
   connect:
     'Reach out to me on LinkedIn, it’s the fastest way to reach me.\nYou can also email me at **arpit.ahluwalia1@gmail.com**.',
@@ -85,7 +85,7 @@ export const ABOUT_LINES = {
   arrive:
     'My first time doing strategy at this scale: research that shaped a two-year roadmap for a **$1B+ mobility company** in 90+ countries. I loved every workshop of it.',
   zoominfo:
-    'Where I got serious about AI. I designed conversational search right as ChatGPT landed, for a platform **35,000 companies** use to sell.',
+    'Where I got serious about AI. I co-designed conversational search right as ChatGPT landed, for a platform **35,000 companies** use to sell.',
   jnj:
     'My first big enterprise client, right out of Drexel. A **Fortune 50** company, global ESG reporting, and a design system I grew by 30+ components.',
   hypex:
@@ -103,7 +103,7 @@ export const ABOUT_LINES = {
   artmate:
     'A meetup I co-founded for artists and design-curious people. Interactive sessions, a lot of making, zero pressure.',
   // Awards
-  figbuild: '**We won FigBuild 2025**, Figma’s first national hackathon, out of 54 teams. Still one of my proudest weekends.',
+  figbuild: '**We won at Parsons** and finished in the top 10 of 250+ teams at FigBuild 2025, Figma’s first national hackathon. Still one of my proudest weekends.',
   ideo: 'IDEO U’s AI × Design Thinking course: a structured way to bring AI into the design process without losing the human part.',
 } as const;
 
@@ -113,7 +113,7 @@ export const ABOUT_LINES = {
  */
 export const CASE_LINES = {
   zoominfoStat:
-    'These were **15 real customers** in our alpha pilot, with teams at places like Microsoft and Siemens. Not a hallway test.',
+    'The two who said no really loved their filters. Honestly, fair enough. Good thing we gave them a switch.',
   zoominfoFavorite:
     'My favorite detail: even turning the new homepage off asked you why. The people who opted out were data too.',
   arriveStat:
@@ -152,6 +152,19 @@ export const KALSHI_ADDON = [
 
 /** Words a visitor might not know. He explains them on hover; the ones with a link also go there. */
 export const KALSHI_TERMS = {
+  // Behind the scenes: what it was like to make, not what a word means
+  first: {
+    say: 'I built it over a weekend, then kept showing it to the team and changing it.',
+  },
+  panel: {
+    say: 'At first I wasn’t sure where Tally should live. A chat in the middle? An inbox they already knew made more sense.',
+  },
+  demo: {
+    say: 'Nothing was faked. Ramp was really connected, and it created **real bills** in our test accounts. I did a lot of practice runs.',
+  },
+  smaller: {
+    say: 'If I did it again, I’d start smaller. I was designing the whole product when the pitch only needed a few great flows.',
+  },
   kalshi: {
     say: 'Kalshi lets people trade on what happens next. Will it rain tomorrow? Will the Fed cut rates? Every market is a **yes or no** question.',
     href: 'https://kalshi.com',
@@ -269,7 +282,7 @@ export const CASE_DELAY_MS = '600';
 /** About page photo strip — the story behind each picture. */
 export const GALLERY_LINES = {
   aiga: 'AIGA NY picked me as a 2026 mentor. Helping early-career designers find their footing is honestly my favorite kind of work.',
-  figbuild: 'FigBuild, Figma’s first national hackathon. Our team **took first out of 54**. Click through for the whole story.',
+  figbuild: 'FigBuild, Figma’s first national hackathon. Our team **won at Parsons** and finished in the top 10 of 250+ teams. Click through for the whole story.',
   campus: 'As Figma’s Campus Leader at Parsons, I grew this into a community of **1,000+ designers**: workshops, events, and a lot of Figma help sessions.',
   prabhkiseva:
     'That’s Prabh Ki Seva, the nonprofit I started during COVID. Every month we serve **200+ hot meals** in Pottstown, six years and counting.',
@@ -310,6 +323,9 @@ export const MERITON_VIEWS = [
   { at: 8.3, say: 'It’s the same invoice, so the answer shows up for finance right away.' },
 ];
 export const MERITON_TERMS = {
+  northStar: { say: 'Ramp was my **north star** here. I spent hours studying how they make finance work feel simple.' },
+  teams: { say: 'A nice bonus: Teams already has a mobile app, so sales can answer from their phone.' },
+  pitched: { say: 'One of my first projects at Nuaav. It taught me to plan for the pitch first, then perfect the design.' },
   mars: { say: 'It stands for **M**eriton **A**gentic **R**econciliation **S**ystem. Reconciliation just means checking that what you’re billed matches what you ordered.' },
   meriton: { say: 'They connect the companies that make heating and cooling equipment with the people who put it in buildings.', href: 'https://meriton.com' },
   po: { say: 'That’s a **purchase order**, or PO. It’s the record of what was agreed, and at what price.' },
@@ -325,6 +341,8 @@ export const JNJ_MOMENTS = {
 } as const;
 
 export const JNJ_TERMS = {
+  lead: { say: 'The core design team was just the two of us, so I got to work on a bit of everything.' },
+  heavy: { say: 'This is what I’m proudest of: making **heavy material easy to follow**, without losing the detail experts need.' },
   health: { say: 'It’s how J&J reports on what it’s doing for people and the planet, with the data to back it up. They publish one **every year**.', href: 'https://healthforhumanityreport.jnj.com' },
   jk: { say: 'A design agency that has worked with J&J for a long time. I joined them for this project.', href: 'https://www.jkcommsagency.com' },
   covid: { say: 'J&J was working on a COVID vaccine at the time, so it was a huge part of the story. We wanted **the work to speak for itself**.' },
@@ -333,12 +351,14 @@ export const JNJ_TERMS = {
 
 /** HYPEX: one thought per picture, and the words he explains. */
 export const HYPEX_MOMENTS = {
-  blender: 'My first time using Blender after school. I could watch this thing spin all day.',
+  blender: 'I taught myself Blender for this project. I could watch this thing spin all day.',
   team: 'Look for the team page. That’s me at the bottom, with the beard.',
   final: 'Favorite part: our whole dev team was college students, and they shipped this space vibe in React. Scrappy in the best way.',
 } as const;
 
 export const HYPEX_TERMS = {
+  nights: { say: 'One of three jobs I had at the time. Some of the team was in China, so a lot of this was designed at night.' },
+  newTech: { say: 'NFTs get a lot of shade, but I love experimenting with new tech. This one taught me to learn a whole new world, fast.' },
   nft: { say: 'A digital item with proof that it’s yours. With HYPEX, each one was tied to a **real pair of sneakers**.' },
   miami: { say: 'One of the biggest startup events for crypto projects at the time.' },
   airmag: { say: 'The self-lacing sneakers from **Back to the Future Part II**. Nike released a real pair in 2011, and sneakerheads never got over it.' },
@@ -358,11 +378,12 @@ export const MICROSOFT_TERMS = {
 /** ZoomInfo: what he says over the recording, and the words he explains. */
 export const ZOOMINFO_FILM = [
   { at: 0.4, say: 'This is the old homepage. The switch at the top let people try the new one, and go back whenever they liked.' },
-  { at: 5, say: 'I cut it down to one box and two examples. The examples show you how to ask, so there’s nothing to learn first.' },
+  { at: 5, say: 'We cut it down to one box and two examples. The examples show you how to ask, so there’s nothing to learn first.' },
   { at: 12, say: 'It’s the same results page as before. The filters on the left were just filled in from the sentence.' },
 ];
 /** One per panel: what can go wrong when people can type anything. The fourth panel uses `zoominfoFavorite`. */
 export const ZOOMINFO_MOMENTS = {
+  faster: 'I was hoping for 40, maybe even **50%**. But it was early days, and we were all still learning how to talk to AI.',
   short: 'The easy part is when it works. If you can type anything, anything can go wrong, so **most of the design work** went into these moments.',
   close: 'Sometimes you’d ask for something too broad. The next step should be a small edit, not starting over.',
   wrong: 'And sometimes it just misunderstood you. Even then, I wanted people to have a clear next step.',
@@ -374,6 +395,7 @@ export const ZOOMINFO_OLD_HOME = [
   { at: 8.9, say: 'So we made search the new homepage, powered by an AI model that understands plain language.' },
 ];
 export const ZOOMINFO_TERMS = {
+  argued: { say: 'I was one of the least experienced designers in the room, so speaking up took some nerve. Next time, I’d do it sooner.' },
   zoominfo: { say: 'Think of it as a giant, searchable directory of companies and the people who work there.', href: 'https://www.zoominfo.com' },
   world: { say: 'About **35,000 companies** use it. When I joined in 2022, it was one of the biggest go-to-market tools out there, with more than **80 UX designers** across the globe.' },
   filters: { say: 'Industry, revenue, headcount, job title, buying signals, and plenty more. They’re powerful together, but it got complicated fast.' },
@@ -384,6 +406,10 @@ export const ZOOMINFO_TERMS = {
 
 /** Arrive: the words he explains. */
 export const ARRIVE_TERMS = {
+  interviews: { say: 'Field drivers are hard to reach, so we posted on **Craigslist**. More than 200 people replied, and I ran the whole thing, from surveys to gift cards.' },
+  workshops: { say: 'I planned these with our research director. I’d sat in on the interviews, so I could bring every side into the room.' },
+  polite: { say: 'When you’re paid for an interview, you tend to be polite. So I paid more attention to **what people did** than what they said.' },
+  space: { say: 'If I did it again, I’d leave more space between interviews. I packed them in, and leaned on the recordings to catch up.' },
   arrive: { say: 'It used to be called **EasyPark Group**. If you’ve paid for parking on your phone, it was probably through one of their apps.', href: 'https://arrive.com' },
   regional: { say: 'Cities decide who gets to run their parking. So the quickest way into a new place is to **buy the company** that already has the rights there.' },
   craft: { say: 'A product agency. I joined them as a contractor for this project, on a team of two researchers and two designers.', href: 'https://www.madebycraft.co' },

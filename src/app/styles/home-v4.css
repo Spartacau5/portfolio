@@ -13,7 +13,6 @@
   .wg-cat {
     right: clamp(16px, 4vw, 48px);
     width: clamp(96px, 22vw, 116px);
-    transform: translateY(calc(-88% - 1px));
   }
   .wg-meta-row {
     flex-wrap: wrap;
@@ -52,9 +51,9 @@
 .wg-tagline {
   font-family: var(--font-sans);
   font-size: clamp(13px, 1.15vw, 15px);
-  line-height: 1.45;
+  line-height: 1.7;
   color: #6b6b6b;
-  margin: 10px 0 0;
+  margin: calc(10px - 0.125em) 0 -0.125em; /* cancels the taller line, so only the gap between wrapped lines grows */
 }
 .wg-chip-trail {
   display: inline-flex;
@@ -311,13 +310,13 @@
 /* Cat always perches on the top edge of the FIRST card (top-right), every size */
 .wg-cat {
   position: absolute;
-  top: 0;
+  bottom: 100%;   /* feet rest exactly on the card edge */
   right: clamp(64px, 9vw, 132px);
   width: clamp(116px, 12vw, 150px);
-  transform: translateY(calc(-94% - 1px));   /* lift a few px off the card edge */
   pointer-events: auto;   /* let the cat be petted / hovered */
   z-index: 5;
 }
+.wg-cat .cat-animation-container { height: auto !important; }   /* no spare space under the feet */
 
 .wg-grid {
   display: grid;

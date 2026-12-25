@@ -20,8 +20,8 @@ export default function JnjPage() {
         <Story
             theme="jnj"
             facts={[
-                ['Role', ['UI and communication designer']],
-                ['Timeline', ['October 2021 to February 2022']],
+                ['Role', ['UX Designer (Contract)']],
+                ['Timeline', ['September 2021 to February 2022']],
                 ['With', [<><a key="chris" href="https://www.linkedin.com/in/christopher-holewski-06745b59/" target="_blank" rel="noreferrer">Christopher Holewski</a>, design lead at JK Design</>]],
                 ['Result', [<><strong>8 of 11 people</strong> picked the new menu</>]],
             ]}
@@ -31,16 +31,15 @@ export default function JnjPage() {
                 <p>
                     Every year, Johnson &amp; Johnson publishes its{' '}
                     <Term info={TERMS.health}>Health for Humanity Report</Term> and a review of its work on diversity,
-                    equity and inclusion. They&apos;re really big websites, with a lot of data inside.
+                    equity and inclusion. They&apos;re really big websites, with <Term info={TERMS.heavy}>a lot of data inside</Term>.
                 </p>
                 <p>
                     I&apos;d just graduated when I joined <Term info={TERMS.jk}>JK Design</Term>, the agency that makes
-                    them. I led the redesign of both reports for 2021, working closely with their design lead: the
-                    research, how each site is organized, and the wireframes for every main page.
+                    them. I redesigned both reports for 2021 in partnership with <Term info={TERMS.lead}>their design
+                    lead</Term>, covering the research, how each site is organized, and the wireframes for every main page.
                 </p>
                 <p>
-                    <strong>8 of the 11 people we tested with picked the new menu, and both designs were approved for
-                    development.</strong>
+                    <strong>8 of the 11 people we tested with picked the new menu, and both reports shipped.</strong>
                 </p>
             </Chapter>
 
@@ -100,6 +99,10 @@ export default function JnjPage() {
                     goes where, and then I worked with JK&apos;s designers as they added the photos, color and final
                     polish.
                 </p>
+                <p>
+                    Along the way, I created 30+ reusable, accessible components, so future reports wouldn&apos;t have to
+                    start from scratch.
+                </p>
             </Chapter>
             <Steps>
                 <Step n={1} title="The data comes early" note="Investors and ranking bodies can download it near the top of the homepage. No digging.">
@@ -116,7 +119,7 @@ export default function JnjPage() {
                 </Step>
             </Steps>
 
-            <Chapter title="Both reports were approved for development">
+            <Chapter title="Both reports shipped">
                 <p>
                     This was one of my first big projects, for one of the biggest companies in the world. The designers at
                     JK and J&amp;J gave me feedback the whole way through, and I learned so much from them.
