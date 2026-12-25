@@ -9,7 +9,7 @@ const IMG = '/images/vaapsi';
 // eslint-disable-next-line @next/next/no-img-element
 const Pic = ({ src, k, className }: { src: string; k?: string; className?: string }) => <img src={`${IMG}/${src}.webp`} alt="" data-k={k} className={className} />;
 
-/** The guide's cover: the logo draws itself over the campaign photo. Also the home card. */
+/** The guide's cover: the logo draws itself over the campaign photo. Also the More page card, which is a touch taller than square. */
 export function Hero({ card }: { card?: boolean }) {
     const build = ({ tl, $ }: Kit) => {
         const ink = $('ink');
@@ -21,7 +21,7 @@ export function Hero({ card }: { card?: boolean }) {
             .to({}, { duration: 0.5 });
     };
     return (
-        <Stage bare={card} className="vp-hero" size={card ? [800, 550] : [1200, 675]} phoneSize={card ? [400, 275] : [390, 460]} build={build}
+        <Stage bare={card} className="vp-hero" size={card ? [400, 412] : [1200, 675]} phoneSize={card ? undefined : [390, 460]} build={build}
             label="The Vaapsi logo draws itself in white over a campaign photo: two people in denim on a bright olive green set">
             <Pic src="campaign" k="photo" className="vp-fill" />
             <Wordmark />

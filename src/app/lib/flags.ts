@@ -5,7 +5,6 @@
 export const SHOW_TASHVI = false;
 
 // Standard Chartered is still in progress, so its card stays off the home grid.
-// HYPEX lives on the More page either way.
 export const SHOW_CLIENT_WORK = false;
 
 // The Kalshi and Meriton cards on the home grid.

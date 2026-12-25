@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import CatAnimation from './CatAnimation';
 import { MusicPlayer } from './MusicPlayer';
@@ -14,7 +14,10 @@ import { StudyBuddyCover } from './StudyBuddyCover';
 import { EkkoCover } from './EkkoCover';
 import { MicrosoftCover } from './MicrosoftCover';
 import { OffprintCover } from './OffprintCover';
+import { Hero as VaapsiHero } from '../work/vaapsi/Scenes';
+import { openStory } from './story/openStory';
 import '../styles/story.css';
+import '../styles/vaapsi.css';
 import '../styles/covers.css';
 import { CARD_LINES, CARD_DELAY_MS, MORE_LINES } from '../lib/buddyLines';
 
@@ -23,7 +26,7 @@ import { CARD_LINES, CARD_DELAY_MS, MORE_LINES } from '../lib/buddyLines';
 
 const GRAD = {
   offprint: 'linear-gradient(180deg, #BDEBD5 0%, #EAF8F1 100%)',
-  hypex: 'linear-gradient(180deg, #D6D7FE 0%, #F1F0FE 100%)',
+  vaapsi: '#55702A',
 };
 
 const YT_SHORT = 'Iuxt6Z8Trxs';
@@ -57,6 +60,7 @@ function Meta({ title, sub, tag, buddy }: { title: string; sub: string; tag?: st
 }
 
 export function MoreGrid() {
+  const router = useRouter();
   return (
     <div className="mg-home">
       {/* Animated intro */}
@@ -98,24 +102,21 @@ export function MoreGrid() {
         <div className="mg-grid">
         <ScrollReveal as="article" className="mg-card mg-span-2">
           <Link
-            href="/work/hypex"
-            className="mg-cover mg-cover--square"
-            style={{ background: GRAD.hypex }}
+            href="/work/vaapsi"
+            className="mg-cover mg-cover--bleed mg-cover--square"
+            style={{ background: GRAD.vaapsi }}
             data-cursor-label="View Case Study"
-            data-buddy={MORE_LINES.hypex}
+            data-buddy={CARD_LINES.vaapsi}
             data-buddy-delay={CARD_DELAY_MS}
-            aria-label="HYPEX case study"
-            onClick={() => analytics.trackCaseStudyView('HYPEX')}
+            aria-label="Vaapsi case study"
+            onClick={(e) => {
+              analytics.trackCaseStudyView('Vaapsi');
+              openStory(e, () => router.push('/work/vaapsi'));
+            }}
           >
-            <Image
-              src="/images/hypex-mockup.png"
-              alt="HYPEX"
-              width={500}
-              height={400}
-              className="mg-cover-img mg-cover-img--hypex"
-            />
+            <div className="st-cover mg-scene"><VaapsiHero card /></div>
           </Link>
-          <Meta title="HYPEX" sub="Led design and marketing at my first startup, an NFT game for sneakerheads to trade sneakers." tag="UI Design" />
+          <Meta title="Vaapsi" sub="Shaping the brand and building the store for a Dutch label where clothes get repaired and resold." tag="Brand & Product Design" />
         </ScrollReveal>
 
         <ScrollReveal as="article" className="mg-card mg-span-2">
